@@ -1,15 +1,15 @@
 ﻿
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Data.SQLite;
 using System.Drawing;
-using System.Linq;
 using System.Windows.Forms;
 
 namespace LoginApp
 {
     public partial class Form2 : Form
     {
-        private Panel dashboardPage;
         private Button btnMenu;
         private bool sidebarCollapsed = false;
 
@@ -20,32 +20,186 @@ namespace LoginApp
         {
             InitializeComponent();
 
-            InitializeDashboard();
             InitializeMenuButton();
             InitializeNavigation();
+
+            this.Load += Form2_Load;
         }
 
-        // Preserve the existing dashboard controls
-        private void InitializeDashboard()
+        // Load dashboard data when the form opens
+        private void Form2_Load(object sender, EventArgs e)
         {
-            dashboardPage = new Panel();
-            dashboardPage.Dock = DockStyle.Fill;
-            dashboardPage.BackColor = contentPanel.BackColor;
+            lblDate.Text = DateTime.Now.ToString("MMMM dd, yyyy");
+            LoadDashboardData();
+        }
 
-            List<Control> dashboardControls =
-                contentPanel.Controls.Cast<Control>().ToList();
-
-            contentPanel.Controls.Clear();
-
-            foreach (Control control in dashboardControls)
+        // Load all dashboard information from SQLite
+        private void LoadDashboardData()
+        {
+            try
             {
-                dashboardPage.Controls.Add(control);
+                using (SQLiteConnection connection =
+                    DatabaseHelper.GetConnection())
+                {
+                    connection.Open();
+
+                    // Total equipment quantity
+                    lblTotalValue.Text = GetCount(connection, @"
+                        SELECT COUNT(*)
+                        FROM Equipment;
+                    ").ToString();
+
+                    // Available equipment quantity
+                    lblAvailableValue.Text = GetCount(connection, @"
+                        SELECT COALESCE(SUM(AvailableQuantity), 0)
+                        FROM Equipment;
+                    ").ToString();
+
+                    // Currently borrowed quantity
+                    lblBorrowedValue.Text = GetCount(connection, @"
+                        SELECT COALESCE(SUM(
+                            CASE
+                                WHEN b.Quantity -
+                                    COALESCE((
+                                        SELECT SUM(r.QuantityReturned)
+                                        FROM ReturnRecords r
+                                        WHERE r.BorrowID = b.BorrowID
+                                    ), 0) > 0
+                                THEN b.Quantity -
+                                    COALESCE((
+                                        SELECT SUM(r.QuantityReturned)
+                                        FROM ReturnRecords r
+                                        WHERE r.BorrowID = b.BorrowID
+                                    ), 0)
+                                ELSE 0
+                            END
+                        ), 0)
+                        FROM BorrowRecords b
+                        WHERE b.Status IN (
+                            'Borrowed',
+                            'Partially Returned',
+                            'Overdue'
+                        );
+                    ").ToString();
+
+                    // Overdue borrowing records
+                    lblOverdueValue.Text = GetCount(connection, @"
+                        SELECT COUNT(*)
+                        FROM BorrowRecords b
+                        WHERE b.Status IN (
+                            'Borrowed',
+                            'Partially Returned',
+                            'Overdue'
+                        )
+                        AND date(b.ExpectedReturnDate) <
+                            date('now', 'localtime')
+                        AND b.Quantity >
+                            COALESCE((
+                                SELECT SUM(r.QuantityReturned)
+                                FROM ReturnRecords r
+                                WHERE r.BorrowID = b.BorrowID
+                            ), 0);
+                    ").ToString();
+
+                    // Load recent transactions
+                    LoadRecentTransactions(connection);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to load dashboard data:\n" + ex.Message,
+                    "Dashboard Database Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
+        }
+
+        // Execute a count or sum query
+        private int GetCount(
+            SQLiteConnection connection,
+            string query)
+        {
+            using (SQLiteCommand command =
+                new SQLiteCommand(query, connection))
+            {
+                return Convert.ToInt32(command.ExecuteScalar());
+            }
+        }
+
+        // Load the latest borrowing records
+        private void LoadRecentTransactions(
+            SQLiteConnection connection)
+        {
+            string query = @"
+                SELECT
+                    b.BorrowID AS [Borrow ID],
+
+                    s.StudentNumber || ' - ' ||
+                    s.FirstName || ' ' || s.LastName
+                    AS [Student],
+
+                    e.EquipmentCode || ' - ' ||
+                    e.EquipmentName
+                    AS [Equipment],
+
+                    b.Quantity AS [Quantity],
+
+                    b.BorrowDate AS [Borrow Date],
+
+                    b.ExpectedReturnDate AS [Expected Return],
+
+                    CASE
+                        WHEN b.Status IN (
+                            'Borrowed',
+                            'Partially Returned',
+                            'Overdue'
+                        )
+                        AND date(b.ExpectedReturnDate) <
+                            date('now', 'localtime')
+                        AND b.Quantity >
+                            COALESCE((
+                                SELECT SUM(r.QuantityReturned)
+                                FROM ReturnRecords r
+                                WHERE r.BorrowID = b.BorrowID
+                            ), 0)
+                        THEN 'Overdue'
+                        ELSE b.Status
+                    END AS [Status]
+
+                FROM BorrowRecords b
+
+                INNER JOIN Students s
+                    ON b.StudentID = s.StudentID
+
+                INNER JOIN Equipment e
+                    ON b.EquipmentID = e.EquipmentID
+
+                ORDER BY b.CreatedAt DESC, b.BorrowID DESC
+
+                LIMIT 10;
+            ";
+
+            DataTable table = new DataTable();
+
+            using (SQLiteDataAdapter adapter =
+                new SQLiteDataAdapter(query, connection))
+            {
+                adapter.Fill(table);
             }
 
-            contentPanel.Controls.Add(dashboardPage);
+            dgvRecentTransactions.DataSource = null;
+            dgvRecentTransactions.Columns.Clear();
+
+            dgvRecentTransactions.AutoGenerateColumns = true;
+            dgvRecentTransactions.DataSource = table;
+
+            dgvRecentTransactions.AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnsMode.Fill;
         }
 
-        // Create the sidebar toggle button
+        // Sidebar menu button
         private void InitializeMenuButton()
         {
             btnMenu = new Button();
@@ -54,10 +208,8 @@ namespace LoginApp
             btnMenu.Font = new Font("Segoe UI", 15F);
             btnMenu.ForeColor = Color.FromArgb(30, 41, 59);
             btnMenu.BackColor = Color.White;
-
             btnMenu.FlatStyle = FlatStyle.Flat;
             btnMenu.FlatAppearance.BorderSize = 0;
-
             btnMenu.Size = new Size(40, 40);
             btnMenu.Location = new Point(12, 18);
 
@@ -67,51 +219,46 @@ namespace LoginApp
             btnMenu.BringToFront();
 
             lblPageTitle.Location = new Point(65, 12);
-            
         }
 
-        // Connect sidebar buttons
+        // Sidebar navigation
         private void InitializeNavigation()
         {
             btnDashboard.Click += (s, e) =>
-                ShowDashboard();
-
-            btnStudents.Click += (s, e) =>
             {
-                Form3 studentsForm = new Form3();
-                studentsForm.Show();
-                this.Hide();
+                lblPageTitle.Text = "Dashboard";
+                LoadDashboardData();
             };
 
+            btnStudents.Click += (s, e) =>
+                OpenForm(new Form3());
+
             btnStaff.Click += (s, e) =>
-                ShowPage("Staff");
+                OpenForm(new Form4());
 
             btnEquipment.Click += (s, e) =>
-                ShowPage("Equipment");
+                OpenForm(new Form5());
 
             btnBorrow.Click += (s, e) =>
-                ShowPage("Borrow Equipment");
+                OpenForm(new Form6());
 
-            btnReturn.Click += (s, e) =>
-                ShowPage("Return Equipment");
+            button2.Click += (s, e) =>
+                OpenForm(new Form8());
 
-            btnReports.Click += (s, e) =>
-                ShowPage("Reports");
-
-            btnSettings.Click += (s, e) =>
-                ShowPage("Settings");
+            button3.Click += (s, e) =>
+                OpenForm(new Form9());
 
             btnQuickBorrow.Click += (s, e) =>
-                ShowPage("Borrow Equipment");
+                OpenForm(new Form6());
 
             btnQuickReturn.Click += (s, e) =>
-                ShowPage("Return Equipment");
+                OpenForm(new Form6());
 
             btnQuickAdd.Click += (s, e) =>
-                ShowPage("Equipment");
+                OpenForm(new Form5());
 
             btnQuickReports.Click += (s, e) =>
-                ShowPage("Reports");
+                OpenForm(new Form8());
 
             btnLogout.Click += (s, e) =>
             {
@@ -119,28 +266,40 @@ namespace LoginApp
                     "Are you sure you want to log out?",
                     "Logout",
                     MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
+                    MessageBoxIcon.Question
+                );
 
                 if (result == DialogResult.Yes)
                 {
                     Form1 loginForm = new Form1();
                     loginForm.Show();
-
                     this.Hide();
                 }
             };
 
             Button[] navButtons =
             {
-                btnDashboard, btnStudents, btnStaff,
-                btnEquipment, btnBorrow, btnReturn,
-                btnReports, btnSettings, btnLogout
+                btnDashboard,
+                btnStudents,
+                btnStaff,
+                btnEquipment,
+                btnBorrow,
+                button2,
+                button3,
+                btnLogout
             };
 
             foreach (Button button in navButtons)
             {
                 buttonLabels[button] = button.Text;
             }
+        }
+
+        // Open another form
+        private void OpenForm(Form form)
+        {
+            form.Show();
+            this.Hide();
         }
 
         // Collapse or expand sidebar
@@ -180,6 +339,7 @@ namespace LoginApp
             }
         }
 
+        // Sidebar icons
         private string GetIcon(Button button)
         {
             if (button == btnDashboard) return "▦";
@@ -187,116 +347,11 @@ namespace LoginApp
             if (button == btnStaff) return "♙";
             if (button == btnEquipment) return "▣";
             if (button == btnBorrow) return "↗";
-            if (button == btnReturn) return "↙";
-            if (button == btnReports) return "▤";
-            if (button == btnSettings) return "⚙";
+            if (button == button2) return "▤";
+            if (button == button3) return "⚙";
             if (button == btnLogout) return "⇥";
 
             return "?";
-        }
-
-        // Display dashboard
-        private void ShowDashboard()
-        {
-            contentPanel.Controls.Clear();
-
-            dashboardPage.Dock = DockStyle.Fill;
-            contentPanel.Controls.Add(dashboardPage);
-
-            lblPageTitle.Text = "Dashboard";
-            
-        }
-
-        // Display another page
-        private void ShowPage(string pageName)
-        {
-            contentPanel.Controls.Clear();
-
-            if (pageName == "Students")
-            {
-                StudentControl studentPage = new StudentControl();
-                studentPage.Dock = DockStyle.Fill;
-                contentPanel.Controls.Add(studentPage);
-            }
-            else
-            {
-                Panel page = CreatePlaceholderPage(pageName);
-                contentPanel.Controls.Add(page);
-            }
-
-            lblPageTitle.Text = pageName;
-        }
-
-        // Temporary pages until their interfaces are created
-        private Panel CreatePlaceholderPage(string pageName)
-        {
-            Panel panel = new Panel();
-            panel.Dock = DockStyle.Fill;
-            panel.BackColor = Color.FromArgb(245, 247, 251);
-
-            Label title = new Label();
-            title.Text = pageName;
-            title.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
-            title.ForeColor = Color.FromArgb(30, 41, 59);
-            title.Location = new Point(25, 25);
-            title.AutoSize = true;
-
-            Label description = new Label();
-            description.Text = pageName + " management page";
-            description.Font = new Font("Segoe UI", 10F);
-            description.ForeColor = Color.Gray;
-            description.Location = new Point(28, 70);
-            description.AutoSize = true;
-
-            panel.Controls.Add(title);
-            panel.Controls.Add(description);
-
-            return panel;
-        }
-
-        private void lblWelcome_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnDashboard_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnStudents_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnStaff_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnEquipment_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnBorrow_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnReturn_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnReports_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnSettings_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

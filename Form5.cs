@@ -1,11 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿
+using System;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Data.SQLite;
 using System.Windows.Forms;
 
 namespace LoginApp
@@ -15,7 +11,509 @@ namespace LoginApp
         public Form5()
         {
             InitializeComponent();
+
+            // Connect buttons to their functions
+            btnAdd.Click += btnAdd_Click;
+            btnUpdate.Click += btnUpdate_Click;
+            btnDelete.Click += btnDelete_Click;
+            btnClear.Click += btnClear_Click;
+            btnSearch.Click += btnSearch_Click;
+
+            // Configure DataGridView
+            dgvEquipment.AutoGenerateColumns = false;
+
+            EquipmentID.DataPropertyName = "EquipmentCode";
+            EquipmentName.DataPropertyName = "EquipmentName";
+            Category.DataPropertyName = "Category";
+            Description.DataPropertyName = "Description";
+            Quantity.DataPropertyName = "Quantity";
+            AvailableQuantity.DataPropertyName = "AvailableQuantity";
+            Condition.DataPropertyName = "EquipmentCondition";
+            Location.DataPropertyName = "Location";
+
+            // Hidden database ID column
+            if (!dgvEquipment.Columns.Contains("dbEquipmentID"))
+            {
+                DataGridViewTextBoxColumn hiddenID =
+                    new DataGridViewTextBoxColumn();
+
+                hiddenID.Name = "dbEquipmentID";
+                hiddenID.DataPropertyName = "EquipmentID";
+                hiddenID.Visible = false;
+
+                dgvEquipment.Columns.Add(hiddenID);
+            }
+
+            dgvEquipment.SelectionChanged += dgvEquipment_SelectionChanged;
+
+            LoadEquipment();
         }
+
+        // =====================================
+        // LOAD EQUIPMENT
+        // =====================================
+
+        private void LoadEquipment(string search = "")
+        {
+            try
+            {
+                using (SQLiteConnection connection =
+                    DatabaseHelper.GetConnection())
+                {
+                    connection.Open();
+
+                    string query = @"
+                        SELECT
+                            EquipmentID,
+                            EquipmentCode,
+                            EquipmentName,
+                            Category,
+                            Description,
+                            Quantity,
+                            AvailableQuantity,
+                            EquipmentCondition,
+                            Location
+                        FROM Equipment
+                        WHERE EquipmentCode LIKE @search
+                           OR EquipmentName LIKE @search
+                           OR Category LIKE @search
+                        ORDER BY EquipmentID DESC";
+
+                    using (SQLiteCommand command =
+                        new SQLiteCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue(
+                            "@search", "%" + search + "%");
+
+                        using (SQLiteDataAdapter adapter =
+                            new SQLiteDataAdapter(command))
+                        {
+                            DataTable table = new DataTable();
+                            adapter.Fill(table);
+
+                            dgvEquipment.DataSource = table;
+                        }
+                    }
+                }
+
+                lblRecords.Text =
+                    "Equipment Records (" +
+                    dgvEquipment.Rows.Count + ")";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error loading equipment: " + ex.Message,
+                    "Database Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        // =====================================
+        // VALIDATE INPUTS
+        // =====================================
+
+        private bool ValidateInputs()
+        {
+            if (string.IsNullOrWhiteSpace(txtEquipmentID.Text))
+            {
+                MessageBox.Show("Please enter an Equipment ID.");
+                txtEquipmentID.Focus();
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtEquipmentName.Text))
+            {
+                MessageBox.Show("Please enter the Equipment Name.");
+                txtEquipmentName.Focus();
+                return false;
+            }
+
+            if (cmbCategory.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select a Category.");
+                cmbCategory.Focus();
+                return false;
+            }
+
+            if (!int.TryParse(txtQuantity.Text, out int quantity)
+                || quantity < 0)
+            {
+                MessageBox.Show(
+                    "Please enter a valid Quantity (0 or higher).");
+                txtQuantity.Focus();
+                return false;
+            }
+
+            if (!int.TryParse(
+                txtAvailableQuantity.Text, out int availableQuantity)
+                || availableQuantity < 0)
+            {
+                MessageBox.Show(
+                    "Please enter a valid Available Quantity.");
+                txtAvailableQuantity.Focus();
+                return false;
+            }
+
+            if (availableQuantity > quantity)
+            {
+                MessageBox.Show(
+                    "Available Quantity cannot exceed Total Quantity.");
+                txtAvailableQuantity.Focus();
+                return false;
+            }
+
+            if (cmbCondition.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select the Equipment Condition.");
+                cmbCondition.Focus();
+                return false;
+            }
+
+            return true;
+        }
+
+        // =====================================
+        // ADD EQUIPMENT
+        // =====================================
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            if (!ValidateInputs())
+                return;
+
+            try
+            {
+                using (SQLiteConnection connection =
+                    DatabaseHelper.GetConnection())
+                {
+                    connection.Open();
+
+                    string query = @"
+                        INSERT INTO Equipment
+                        (
+                            EquipmentCode,
+                            EquipmentName,
+                            Category,
+                            Description,
+                            Quantity,
+                            AvailableQuantity,
+                            EquipmentCondition,
+                            Location
+                        )
+                        VALUES
+                        (
+                            @code,
+                            @name,
+                            @category,
+                            @description,
+                            @quantity,
+                            @available,
+                            @condition,
+                            @location
+                        )";
+
+                    using (SQLiteCommand command =
+                        new SQLiteCommand(query, connection))
+                    {
+                        AddEquipmentParameters(command);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+
+                MessageBox.Show(
+                    "Equipment added successfully!",
+                    "Success",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                LoadEquipment();
+                ClearFields();
+            }
+            catch (SQLiteException ex)
+            {
+                if (ex.Message.Contains("UNIQUE"))
+                {
+                    MessageBox.Show(
+                        "This Equipment ID already exists.");
+                }
+                else
+                {
+                    MessageBox.Show(
+                        "Database Error: " + ex.Message);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error adding equipment: " + ex.Message);
+            }
+        }
+
+        // =====================================
+        // UPDATE EQUIPMENT
+        // =====================================
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            if (dgvEquipment.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select an equipment record first.");
+                return;
+            }
+
+            if (!ValidateInputs())
+                return;
+
+            try
+            {
+                int databaseID = Convert.ToInt32(
+                    dgvEquipment.SelectedRows[0]
+                    .Cells["dbEquipmentID"].Value);
+
+                using (SQLiteConnection connection =
+                    DatabaseHelper.GetConnection())
+                {
+                    connection.Open();
+
+                    string query = @"
+                        UPDATE Equipment
+                        SET
+                            EquipmentCode = @code,
+                            EquipmentName = @name,
+                            Category = @category,
+                            Description = @description,
+                            Quantity = @quantity,
+                            AvailableQuantity = @available,
+                            EquipmentCondition = @condition,
+                            Location = @location
+                        WHERE EquipmentID = @id";
+
+                    using (SQLiteCommand command =
+                        new SQLiteCommand(query, connection))
+                    {
+                        AddEquipmentParameters(command);
+
+                        command.Parameters.AddWithValue(
+                            "@id", databaseID);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+
+                MessageBox.Show(
+                    "Equipment updated successfully!",
+                    "Success",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                LoadEquipment();
+                ClearFields();
+            }
+            catch (SQLiteException ex)
+            {
+                if (ex.Message.Contains("UNIQUE"))
+                {
+                    MessageBox.Show(
+                        "This Equipment ID is already being used.");
+                }
+                else
+                {
+                    MessageBox.Show(
+                        "Database Error: " + ex.Message);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error updating equipment: " + ex.Message);
+            }
+        }
+
+        // =====================================
+        // DELETE EQUIPMENT
+        // =====================================
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (dgvEquipment.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select an equipment record first.");
+                return;
+            }
+
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to delete this equipment?",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (result != DialogResult.Yes)
+                return;
+
+            try
+            {
+                int databaseID = Convert.ToInt32(
+                    dgvEquipment.SelectedRows[0]
+                    .Cells["dbEquipmentID"].Value);
+
+                using (SQLiteConnection connection =
+                    DatabaseHelper.GetConnection())
+                {
+                    connection.Open();
+
+                    string query =
+                        "DELETE FROM Equipment WHERE EquipmentID = @id";
+
+                    using (SQLiteCommand command =
+                        new SQLiteCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue(
+                            "@id", databaseID);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+
+                MessageBox.Show(
+                    "Equipment deleted successfully!",
+                    "Success",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                LoadEquipment();
+                ClearFields();
+            }
+            catch (SQLiteException ex)
+            {
+                MessageBox.Show(
+                    "This equipment cannot be deleted because it may " +
+                    "already be linked to borrowing records.\n\n" +
+                    ex.Message,
+                    "Unable to Delete",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error deleting equipment: " + ex.Message);
+            }
+        }
+
+        // =====================================
+        // SEARCH EQUIPMENT
+        // =====================================
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            LoadEquipment(txtSearch.Text.Trim());
+        }
+
+        // =====================================
+        // CLEAR BUTTON
+        // =====================================
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            LoadEquipment();
+            ClearFields();
+        }
+
+        private void ClearFields()
+        {
+            txtEquipmentID.Clear();
+            txtEquipmentName.Clear();
+            txtDescription.Clear();
+            txtQuantity.Clear();
+            txtAvailableQuantity.Clear();
+            txtLocation.Clear();
+            txtSearch.Clear();
+
+            cmbCategory.SelectedIndex = -1;
+            cmbCondition.SelectedIndex = -1;
+
+            dgvEquipment.ClearSelection();
+            dgvEquipment.CurrentCell = null;
+        }
+
+        // =====================================
+        // SELECT EQUIPMENT FROM DATAGRIDVIEW
+        // =====================================
+
+        private void dgvEquipment_SelectionChanged(
+            object sender, EventArgs e)
+        {
+            if (dgvEquipment.SelectedRows.Count == 0)
+                return;
+
+            DataGridViewRow row =
+                dgvEquipment.SelectedRows[0];
+
+            if (row.Cells["EquipmentID"].Value == null)
+                return;
+
+            txtEquipmentID.Text =
+                row.Cells["EquipmentID"].Value.ToString();
+
+            txtEquipmentName.Text =
+                row.Cells["EquipmentName"].Value?.ToString();
+
+            cmbCategory.Text =
+                row.Cells["Category"].Value?.ToString();
+
+            txtDescription.Text =
+                row.Cells["Description"].Value?.ToString();
+
+            txtQuantity.Text =
+                row.Cells["Quantity"].Value?.ToString();
+
+            txtAvailableQuantity.Text =
+                row.Cells["AvailableQuantity"].Value?.ToString();
+
+            cmbCondition.Text =
+                row.Cells["Condition"].Value?.ToString();
+
+            txtLocation.Text =
+                row.Cells["Location"].Value?.ToString();
+        }
+
+        // =====================================
+        // EQUIPMENT PARAMETERS
+        // =====================================
+
+        private void AddEquipmentParameters(SQLiteCommand command)
+        {
+            command.Parameters.AddWithValue(
+                "@code", txtEquipmentID.Text.Trim());
+
+            command.Parameters.AddWithValue(
+                "@name", txtEquipmentName.Text.Trim());
+
+            command.Parameters.AddWithValue(
+                "@category", cmbCategory.Text);
+
+            command.Parameters.AddWithValue(
+                "@description", txtDescription.Text.Trim());
+
+            command.Parameters.AddWithValue(
+                "@quantity", int.Parse(txtQuantity.Text));
+
+            command.Parameters.AddWithValue(
+                "@available", int.Parse(txtAvailableQuantity.Text));
+
+            command.Parameters.AddWithValue(
+                "@condition", cmbCondition.Text);
+
+            command.Parameters.AddWithValue(
+                "@location", txtLocation.Text.Trim());
+        }
+
+        // =====================================
+        // SIDEBAR NAVIGATION
+        // =====================================
 
         private void btnDashboard_Click(object sender, EventArgs e)
         {
@@ -40,9 +538,7 @@ namespace LoginApp
 
         private void btnEquipment_Click(object sender, EventArgs e)
         {
-            Form5 equipment = new Form5();
-            equipment.Show();
-            this.Hide();
+            // Already on Equipment page.
         }
 
         private void btnBorrow_Click(object sender, EventArgs e)
@@ -54,9 +550,6 @@ namespace LoginApp
 
         private void btnReturn_Click(object sender, EventArgs e)
         {
-            Form7 returnEquipment = new Form7();
-            returnEquipment.Show();
-            this.Hide();
         }
 
         private void btnReports_Click(object sender, EventArgs e)
@@ -71,6 +564,11 @@ namespace LoginApp
             Form9 settings = new Form9();
             settings.Show();
             this.Hide();
+        }
+
+        private void sidebar_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

@@ -8,6 +8,21 @@ namespace LoginApp
         public Form1()
         {
             InitializeComponent();
+
+            if (DatabaseHelper.TestConnection())
+            {
+                MessageBox.Show(
+                    "Database connected successfully!",
+                    "LEBS Database"
+                );
+            }
+            else
+            {
+                MessageBox.Show(
+                    "Database connection failed. Please check LEBS.db.",
+                    "Database Error"
+                );
+            }
         }
 
         private void btnSignIn_Click(object sender, EventArgs e)

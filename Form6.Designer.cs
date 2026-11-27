@@ -11,6 +11,7 @@ namespace LoginApp
             {
                 components.Dispose();
             }
+
             base.Dispose(disposing);
         }
 
@@ -18,8 +19,8 @@ namespace LoginApp
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
             this.sidebar = new System.Windows.Forms.Panel();
             this.lblSystemName = new System.Windows.Forms.Label();
             this.lblSidebarSubtitle = new System.Windows.Forms.Label();
@@ -28,17 +29,17 @@ namespace LoginApp
             this.btnStaff = new System.Windows.Forms.Button();
             this.btnEquipment = new System.Windows.Forms.Button();
             this.btnBorrow = new System.Windows.Forms.Button();
-            this.btnReturn = new System.Windows.Forms.Button();
-            this.btnReports = new System.Windows.Forms.Button();
-            this.btnSettings = new System.Windows.Forms.Button();
             this.btnLogout = new System.Windows.Forms.Button();
             this.mainPanel = new System.Windows.Forms.Panel();
             this.contentPanel = new System.Windows.Forms.Panel();
-            this.searchPanel = new System.Windows.Forms.Panel();
-            this.lblSearch = new System.Windows.Forms.Label();
-            this.txtSearch = new System.Windows.Forms.TextBox();
-            this.btnSearch = new System.Windows.Forms.Button();
-            this.formPanel = new System.Windows.Forms.Panel();
+            this.grpRecords = new System.Windows.Forms.GroupBox();
+            this.lblSearchRecords = new System.Windows.Forms.Label();
+            this.txtSearchRecords = new System.Windows.Forms.TextBox();
+            this.btnRefresh = new System.Windows.Forms.Button();
+            this.dgvBorrowRecords = new System.Windows.Forms.DataGridView();
+            this.tabControl = new System.Windows.Forms.TabControl();
+            this.tabBorrow = new System.Windows.Forms.TabPage();
+            this.grpBorrowDetails = new System.Windows.Forms.GroupBox();
             this.lblBorrowID = new System.Windows.Forms.Label();
             this.txtBorrowID = new System.Windows.Forms.TextBox();
             this.lblStudentID = new System.Windows.Forms.Label();
@@ -59,25 +60,44 @@ namespace LoginApp
             this.btnUpdate = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnClear = new System.Windows.Forms.Button();
-            this.lblRecords = new System.Windows.Forms.Label();
-            this.dgvBorrowRecords = new System.Windows.Forms.DataGridView();
-            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn8 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn9 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tabReturn = new System.Windows.Forms.TabPage();
+            this.grpReturnDetails = new System.Windows.Forms.GroupBox();
+            this.lblReturnBorrowID = new System.Windows.Forms.Label();
+            this.txtReturnBorrowID = new System.Windows.Forms.TextBox();
+            this.lblReturnStudent = new System.Windows.Forms.Label();
+            this.txtReturnStudent = new System.Windows.Forms.TextBox();
+            this.lblReturnEquipment = new System.Windows.Forms.Label();
+            this.txtReturnEquipment = new System.Windows.Forms.TextBox();
+            this.lblBorrowedQuantity = new System.Windows.Forms.Label();
+            this.txtBorrowedQuantity = new System.Windows.Forms.TextBox();
+            this.lblAlreadyReturned = new System.Windows.Forms.Label();
+            this.txtAlreadyReturned = new System.Windows.Forms.TextBox();
+            this.lblRemainingQuantity = new System.Windows.Forms.Label();
+            this.txtRemainingQuantity = new System.Windows.Forms.TextBox();
+            this.lblQuantityReturning = new System.Windows.Forms.Label();
+            this.txtQuantityReturning = new System.Windows.Forms.TextBox();
+            this.lblCondition = new System.Windows.Forms.Label();
+            this.cmbCondition = new System.Windows.Forms.ComboBox();
+            this.lblActualReturnDate = new System.Windows.Forms.Label();
+            this.dtpActualReturnDate = new System.Windows.Forms.DateTimePicker();
+            this.lblReturnRemarks = new System.Windows.Forms.Label();
+            this.txtReturnRemarks = new System.Windows.Forms.TextBox();
+            this.btnProcessReturn = new System.Windows.Forms.Button();
+            this.btnClearReturn = new System.Windows.Forms.Button();
             this.headerPanel = new System.Windows.Forms.Panel();
             this.lblTitle = new System.Windows.Forms.Label();
+            this.button1 = new System.Windows.Forms.Button();
+            this.button2 = new System.Windows.Forms.Button();
             this.sidebar.SuspendLayout();
             this.mainPanel.SuspendLayout();
             this.contentPanel.SuspendLayout();
-            this.searchPanel.SuspendLayout();
-            this.formPanel.SuspendLayout();
+            this.grpRecords.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBorrowRecords)).BeginInit();
+            this.tabControl.SuspendLayout();
+            this.tabBorrow.SuspendLayout();
+            this.grpBorrowDetails.SuspendLayout();
+            this.tabReturn.SuspendLayout();
+            this.grpReturnDetails.SuspendLayout();
             this.headerPanel.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -91,15 +111,14 @@ namespace LoginApp
             this.sidebar.Controls.Add(this.btnStaff);
             this.sidebar.Controls.Add(this.btnEquipment);
             this.sidebar.Controls.Add(this.btnBorrow);
-            this.sidebar.Controls.Add(this.btnReturn);
-            this.sidebar.Controls.Add(this.btnReports);
-            this.sidebar.Controls.Add(this.btnSettings);
+            this.sidebar.Controls.Add(this.button1);
+            this.sidebar.Controls.Add(this.button2);
             this.sidebar.Controls.Add(this.btnLogout);
             this.sidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.sidebar.Location = new System.Drawing.Point(0, 0);
             this.sidebar.Name = "sidebar";
             this.sidebar.Size = new System.Drawing.Size(225, 800);
-            this.sidebar.TabIndex = 0;
+            this.sidebar.TabIndex = 1;
             // 
             // lblSystemName
             // 
@@ -196,58 +215,10 @@ namespace LoginApp
             this.btnBorrow.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
             this.btnBorrow.Size = new System.Drawing.Size(195, 43);
             this.btnBorrow.TabIndex = 6;
-            this.btnBorrow.Text = "↗   Borrow Equipment";
+            this.btnBorrow.Text = "↗   Borrow & Return";
             this.btnBorrow.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnBorrow.UseVisualStyleBackColor = false;
             this.btnBorrow.Click += new System.EventHandler(this.btnBorrow_Click);
-            // 
-            // btnReturn
-            // 
-            this.btnReturn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
-            this.btnReturn.FlatAppearance.BorderSize = 0;
-            this.btnReturn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReturn.ForeColor = System.Drawing.Color.White;
-            this.btnReturn.Location = new System.Drawing.Point(10, 370);
-            this.btnReturn.Name = "btnReturn";
-            this.btnReturn.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.btnReturn.Size = new System.Drawing.Size(195, 43);
-            this.btnReturn.TabIndex = 7;
-            this.btnReturn.Text = "↙   Return Equipment";
-            this.btnReturn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnReturn.UseVisualStyleBackColor = false;
-            this.btnReturn.Click += new System.EventHandler(this.btnReturn_Click);
-            // 
-            // btnReports
-            // 
-            this.btnReports.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
-            this.btnReports.FlatAppearance.BorderSize = 0;
-            this.btnReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReports.ForeColor = System.Drawing.Color.White;
-            this.btnReports.Location = new System.Drawing.Point(10, 419);
-            this.btnReports.Name = "btnReports";
-            this.btnReports.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.btnReports.Size = new System.Drawing.Size(195, 43);
-            this.btnReports.TabIndex = 8;
-            this.btnReports.Text = "▤   Reports";
-            this.btnReports.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnReports.UseVisualStyleBackColor = false;
-            this.btnReports.Click += new System.EventHandler(this.btnReports_Click);
-            // 
-            // btnSettings
-            // 
-            this.btnSettings.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
-            this.btnSettings.FlatAppearance.BorderSize = 0;
-            this.btnSettings.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSettings.ForeColor = System.Drawing.Color.White;
-            this.btnSettings.Location = new System.Drawing.Point(10, 468);
-            this.btnSettings.Name = "btnSettings";
-            this.btnSettings.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.btnSettings.Size = new System.Drawing.Size(195, 43);
-            this.btnSettings.TabIndex = 9;
-            this.btnSettings.Text = "⚙   Settings";
-            this.btnSettings.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSettings.UseVisualStyleBackColor = false;
-            this.btnSettings.Click += new System.EventHandler(this.btnSettings_Click);
             // 
             // btnLogout
             // 
@@ -260,10 +231,11 @@ namespace LoginApp
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
             this.btnLogout.Size = new System.Drawing.Size(195, 43);
-            this.btnLogout.TabIndex = 10;
+            this.btnLogout.TabIndex = 9;
             this.btnLogout.Text = "⇥   Logout";
             this.btnLogout.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnLogout.UseVisualStyleBackColor = false;
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
             // 
             // mainPanel
             // 
@@ -274,300 +246,69 @@ namespace LoginApp
             this.mainPanel.Location = new System.Drawing.Point(225, 0);
             this.mainPanel.Name = "mainPanel";
             this.mainPanel.Size = new System.Drawing.Size(1100, 800);
-            this.mainPanel.TabIndex = 1;
+            this.mainPanel.TabIndex = 0;
             // 
             // contentPanel
             // 
             this.contentPanel.AutoScroll = true;
             this.contentPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.contentPanel.Controls.Add(this.searchPanel);
-            this.contentPanel.Controls.Add(this.formPanel);
-            this.contentPanel.Controls.Add(this.lblRecords);
-            this.contentPanel.Controls.Add(this.dgvBorrowRecords);
+            this.contentPanel.Controls.Add(this.grpRecords);
+            this.contentPanel.Controls.Add(this.tabControl);
             this.contentPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.contentPanel.Location = new System.Drawing.Point(0, 80);
             this.contentPanel.Name = "contentPanel";
+            this.contentPanel.Padding = new System.Windows.Forms.Padding(20);
             this.contentPanel.Size = new System.Drawing.Size(1100, 720);
-            this.contentPanel.TabIndex = 1;
+            this.contentPanel.TabIndex = 0;
             // 
-            // searchPanel
+            // grpRecords
             // 
-            this.searchPanel.BackColor = System.Drawing.Color.White;
-            this.searchPanel.Controls.Add(this.lblSearch);
-            this.searchPanel.Controls.Add(this.txtSearch);
-            this.searchPanel.Controls.Add(this.btnSearch);
-            this.searchPanel.Location = new System.Drawing.Point(25, 25);
-            this.searchPanel.Name = "searchPanel";
-            this.searchPanel.Size = new System.Drawing.Size(1050, 60);
-            this.searchPanel.TabIndex = 0;
+            this.grpRecords.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpRecords.Controls.Add(this.lblSearchRecords);
+            this.grpRecords.Controls.Add(this.txtSearchRecords);
+            this.grpRecords.Controls.Add(this.btnRefresh);
+            this.grpRecords.Controls.Add(this.dgvBorrowRecords);
+            this.grpRecords.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.grpRecords.Location = new System.Drawing.Point(20, 380);
+            this.grpRecords.Name = "grpRecords";
+            this.grpRecords.Size = new System.Drawing.Size(1960, 360);
+            this.grpRecords.TabIndex = 0;
+            this.grpRecords.TabStop = false;
+            this.grpRecords.Text = "Borrowing and Return Records";
             // 
-            // lblSearch
+            // lblSearchRecords
             // 
-            this.lblSearch.AutoSize = true;
-            this.lblSearch.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblSearch.Location = new System.Drawing.Point(20, 20);
-            this.lblSearch.Name = "lblSearch";
-            this.lblSearch.Size = new System.Drawing.Size(164, 19);
-            this.lblSearch.TabIndex = 0;
-            this.lblSearch.Text = "Search Borrow Record:";
+            this.lblSearchRecords.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSearchRecords.Location = new System.Drawing.Point(20, 30);
+            this.lblSearchRecords.Name = "lblSearchRecords";
+            this.lblSearchRecords.Size = new System.Drawing.Size(110, 23);
+            this.lblSearchRecords.TabIndex = 0;
+            this.lblSearchRecords.Text = "Search Records:";
             // 
-            // txtSearch
+            // txtSearchRecords
             // 
-            this.txtSearch.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtSearch.Location = new System.Drawing.Point(180, 16);
-            this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(350, 25);
-            this.txtSearch.TabIndex = 1;
+            this.txtSearchRecords.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtSearchRecords.Location = new System.Drawing.Point(130, 27);
+            this.txtSearchRecords.Name = "txtSearchRecords";
+            this.txtSearchRecords.Size = new System.Drawing.Size(300, 23);
+            this.txtSearchRecords.TabIndex = 1;
+            this.txtSearchRecords.TextChanged += new System.EventHandler(this.txtSearchRecords_TextChanged);
             // 
-            // btnSearch
+            // btnRefresh
             // 
-            this.btnSearch.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
-            this.btnSearch.FlatAppearance.BorderSize = 0;
-            this.btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSearch.ForeColor = System.Drawing.Color.White;
-            this.btnSearch.Location = new System.Drawing.Point(550, 12);
-            this.btnSearch.Name = "btnSearch";
-            this.btnSearch.Size = new System.Drawing.Size(110, 34);
-            this.btnSearch.TabIndex = 2;
-            this.btnSearch.Text = "Search";
-            this.btnSearch.UseVisualStyleBackColor = false;
-            // 
-            // formPanel
-            // 
-            this.formPanel.BackColor = System.Drawing.Color.White;
-            this.formPanel.Controls.Add(this.lblBorrowID);
-            this.formPanel.Controls.Add(this.txtBorrowID);
-            this.formPanel.Controls.Add(this.lblStudentID);
-            this.formPanel.Controls.Add(this.txtStudentID);
-            this.formPanel.Controls.Add(this.lblStudentName);
-            this.formPanel.Controls.Add(this.txtStudentName);
-            this.formPanel.Controls.Add(this.lblEquipmentID);
-            this.formPanel.Controls.Add(this.txtEquipmentID);
-            this.formPanel.Controls.Add(this.lblEquipmentName);
-            this.formPanel.Controls.Add(this.txtEquipmentName);
-            this.formPanel.Controls.Add(this.lblQuantity);
-            this.formPanel.Controls.Add(this.txtQuantity);
-            this.formPanel.Controls.Add(this.lblBorrowDate);
-            this.formPanel.Controls.Add(this.dtpBorrowDate);
-            this.formPanel.Controls.Add(this.lblReturnDate);
-            this.formPanel.Controls.Add(this.dtpReturnDate);
-            this.formPanel.Controls.Add(this.btnBorrowEquipment);
-            this.formPanel.Controls.Add(this.btnUpdate);
-            this.formPanel.Controls.Add(this.btnCancel);
-            this.formPanel.Controls.Add(this.btnClear);
-            this.formPanel.Location = new System.Drawing.Point(25, 100);
-            this.formPanel.Name = "formPanel";
-            this.formPanel.Size = new System.Drawing.Size(1050, 240);
-            this.formPanel.TabIndex = 1;
-            // 
-            // lblBorrowID
-            // 
-            this.lblBorrowID.AutoSize = true;
-            this.lblBorrowID.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblBorrowID.Location = new System.Drawing.Point(20, 15);
-            this.lblBorrowID.Name = "lblBorrowID";
-            this.lblBorrowID.Size = new System.Drawing.Size(65, 15);
-            this.lblBorrowID.TabIndex = 0;
-            this.lblBorrowID.Text = "Borrow ID";
-            // 
-            // txtBorrowID
-            // 
-            this.txtBorrowID.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtBorrowID.Location = new System.Drawing.Point(20, 38);
-            this.txtBorrowID.Name = "txtBorrowID";
-            this.txtBorrowID.Size = new System.Drawing.Size(180, 23);
-            this.txtBorrowID.TabIndex = 1;
-            // 
-            // lblStudentID
-            // 
-            this.lblStudentID.AutoSize = true;
-            this.lblStudentID.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblStudentID.Location = new System.Drawing.Point(220, 15);
-            this.lblStudentID.Name = "lblStudentID";
-            this.lblStudentID.Size = new System.Drawing.Size(68, 15);
-            this.lblStudentID.TabIndex = 2;
-            this.lblStudentID.Text = "Student ID";
-            // 
-            // txtStudentID
-            // 
-            this.txtStudentID.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtStudentID.Location = new System.Drawing.Point(220, 38);
-            this.txtStudentID.Name = "txtStudentID";
-            this.txtStudentID.Size = new System.Drawing.Size(180, 23);
-            this.txtStudentID.TabIndex = 3;
-            // 
-            // lblStudentName
-            // 
-            this.lblStudentName.AutoSize = true;
-            this.lblStudentName.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblStudentName.Location = new System.Drawing.Point(420, 15);
-            this.lblStudentName.Name = "lblStudentName";
-            this.lblStudentName.Size = new System.Drawing.Size(88, 15);
-            this.lblStudentName.TabIndex = 4;
-            this.lblStudentName.Text = "Student Name";
-            // 
-            // txtStudentName
-            // 
-            this.txtStudentName.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtStudentName.Location = new System.Drawing.Point(420, 38);
-            this.txtStudentName.Name = "txtStudentName";
-            this.txtStudentName.Size = new System.Drawing.Size(180, 23);
-            this.txtStudentName.TabIndex = 5;
-            // 
-            // lblEquipmentID
-            // 
-            this.lblEquipmentID.AutoSize = true;
-            this.lblEquipmentID.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblEquipmentID.Location = new System.Drawing.Point(620, 15);
-            this.lblEquipmentID.Name = "lblEquipmentID";
-            this.lblEquipmentID.Size = new System.Drawing.Size(83, 15);
-            this.lblEquipmentID.TabIndex = 6;
-            this.lblEquipmentID.Text = "Equipment ID";
-            // 
-            // txtEquipmentID
-            // 
-            this.txtEquipmentID.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtEquipmentID.Location = new System.Drawing.Point(620, 38);
-            this.txtEquipmentID.Name = "txtEquipmentID";
-            this.txtEquipmentID.Size = new System.Drawing.Size(180, 23);
-            this.txtEquipmentID.TabIndex = 7;
-            // 
-            // lblEquipmentName
-            // 
-            this.lblEquipmentName.AutoSize = true;
-            this.lblEquipmentName.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblEquipmentName.Location = new System.Drawing.Point(820, 15);
-            this.lblEquipmentName.Name = "lblEquipmentName";
-            this.lblEquipmentName.Size = new System.Drawing.Size(103, 15);
-            this.lblEquipmentName.TabIndex = 8;
-            this.lblEquipmentName.Text = "Equipment Name";
-            // 
-            // txtEquipmentName
-            // 
-            this.txtEquipmentName.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtEquipmentName.Location = new System.Drawing.Point(820, 38);
-            this.txtEquipmentName.Name = "txtEquipmentName";
-            this.txtEquipmentName.Size = new System.Drawing.Size(180, 23);
-            this.txtEquipmentName.TabIndex = 9;
-            // 
-            // lblQuantity
-            // 
-            this.lblQuantity.AutoSize = true;
-            this.lblQuantity.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblQuantity.Location = new System.Drawing.Point(20, 85);
-            this.lblQuantity.Name = "lblQuantity";
-            this.lblQuantity.Size = new System.Drawing.Size(55, 15);
-            this.lblQuantity.TabIndex = 10;
-            this.lblQuantity.Text = "Quantity";
-            // 
-            // txtQuantity
-            // 
-            this.txtQuantity.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtQuantity.Location = new System.Drawing.Point(20, 108);
-            this.txtQuantity.Name = "txtQuantity";
-            this.txtQuantity.Size = new System.Drawing.Size(180, 23);
-            this.txtQuantity.TabIndex = 11;
-            // 
-            // lblBorrowDate
-            // 
-            this.lblBorrowDate.AutoSize = true;
-            this.lblBorrowDate.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblBorrowDate.Location = new System.Drawing.Point(220, 85);
-            this.lblBorrowDate.Name = "lblBorrowDate";
-            this.lblBorrowDate.Size = new System.Drawing.Size(79, 15);
-            this.lblBorrowDate.TabIndex = 12;
-            this.lblBorrowDate.Text = "Borrow Date";
-            // 
-            // dtpBorrowDate
-            // 
-            this.dtpBorrowDate.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.dtpBorrowDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpBorrowDate.Location = new System.Drawing.Point(220, 108);
-            this.dtpBorrowDate.Name = "dtpBorrowDate";
-            this.dtpBorrowDate.Size = new System.Drawing.Size(250, 23);
-            this.dtpBorrowDate.TabIndex = 13;
-            // 
-            // lblReturnDate
-            // 
-            this.lblReturnDate.AutoSize = true;
-            this.lblReturnDate.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblReturnDate.Location = new System.Drawing.Point(500, 85);
-            this.lblReturnDate.Name = "lblReturnDate";
-            this.lblReturnDate.Size = new System.Drawing.Size(131, 15);
-            this.lblReturnDate.TabIndex = 14;
-            this.lblReturnDate.Text = "Expected Return Date";
-            // 
-            // dtpReturnDate
-            // 
-            this.dtpReturnDate.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.dtpReturnDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpReturnDate.Location = new System.Drawing.Point(500, 108);
-            this.dtpReturnDate.Name = "dtpReturnDate";
-            this.dtpReturnDate.Size = new System.Drawing.Size(250, 23);
-            this.dtpReturnDate.TabIndex = 15;
-            // 
-            // btnBorrowEquipment
-            // 
-            this.btnBorrowEquipment.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(163)))), ((int)(((byte)(74)))));
-            this.btnBorrowEquipment.FlatAppearance.BorderSize = 0;
-            this.btnBorrowEquipment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnBorrowEquipment.ForeColor = System.Drawing.Color.White;
-            this.btnBorrowEquipment.Location = new System.Drawing.Point(500, 178);
-            this.btnBorrowEquipment.Name = "btnBorrowEquipment";
-            this.btnBorrowEquipment.Size = new System.Drawing.Size(110, 38);
-            this.btnBorrowEquipment.TabIndex = 16;
-            this.btnBorrowEquipment.Text = "Borrow";
-            this.btnBorrowEquipment.UseVisualStyleBackColor = false;
-            // 
-            // btnUpdate
-            // 
-            this.btnUpdate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
-            this.btnUpdate.FlatAppearance.BorderSize = 0;
-            this.btnUpdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnUpdate.ForeColor = System.Drawing.Color.White;
-            this.btnUpdate.Location = new System.Drawing.Point(620, 178);
-            this.btnUpdate.Name = "btnUpdate";
-            this.btnUpdate.Size = new System.Drawing.Size(110, 38);
-            this.btnUpdate.TabIndex = 17;
-            this.btnUpdate.Text = "Update";
-            this.btnUpdate.UseVisualStyleBackColor = false;
-            // 
-            // btnCancel
-            // 
-            this.btnCancel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
-            this.btnCancel.FlatAppearance.BorderSize = 0;
-            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCancel.ForeColor = System.Drawing.Color.White;
-            this.btnCancel.Location = new System.Drawing.Point(740, 178);
-            this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(110, 38);
-            this.btnCancel.TabIndex = 18;
-            this.btnCancel.Text = "Cancel";
-            this.btnCancel.UseVisualStyleBackColor = false;
-            // 
-            // btnClear
-            // 
-            this.btnClear.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.btnClear.FlatAppearance.BorderSize = 0;
-            this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClear.ForeColor = System.Drawing.Color.White;
-            this.btnClear.Location = new System.Drawing.Point(870, 178);
-            this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(110, 38);
-            this.btnClear.TabIndex = 19;
-            this.btnClear.Text = "Clear";
-            this.btnClear.UseVisualStyleBackColor = false;
-            // 
-            // lblRecords
-            // 
-            this.lblRecords.AutoSize = true;
-            this.lblRecords.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblRecords.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            this.lblRecords.Location = new System.Drawing.Point(25, 365);
-            this.lblRecords.Name = "lblRecords";
-            this.lblRecords.Size = new System.Drawing.Size(154, 21);
-            this.lblRecords.TabIndex = 2;
-            this.lblRecords.Text = "Borrowing Records";
+            this.btnRefresh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
+            this.btnRefresh.FlatAppearance.BorderSize = 0;
+            this.btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRefresh.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnRefresh.ForeColor = System.Drawing.Color.White;
+            this.btnRefresh.Location = new System.Drawing.Point(445, 25);
+            this.btnRefresh.Name = "btnRefresh";
+            this.btnRefresh.Size = new System.Drawing.Size(85, 28);
+            this.btnRefresh.TabIndex = 2;
+            this.btnRefresh.Text = "Refresh";
+            this.btnRefresh.UseVisualStyleBackColor = false;
+            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
             // 
             // dgvBorrowRecords
             // 
@@ -576,95 +317,506 @@ namespace LoginApp
             this.dgvBorrowRecords.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvBorrowRecords.BackgroundColor = System.Drawing.Color.White;
             this.dgvBorrowRecords.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle15.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle15.Font = new System.Drawing.Font("Segoe UI", 9F);
-            dataGridViewCellStyle15.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvBorrowRecords.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle15;
-            this.dgvBorrowRecords.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.dataGridViewTextBoxColumn1,
-            this.dataGridViewTextBoxColumn2,
-            this.dataGridViewTextBoxColumn3,
-            this.dataGridViewTextBoxColumn4,
-            this.dataGridViewTextBoxColumn5,
-            this.dataGridViewTextBoxColumn6,
-            this.dataGridViewTextBoxColumn7,
-            this.dataGridViewTextBoxColumn8,
-            this.dataGridViewTextBoxColumn9});
-            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle16.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle16.Font = new System.Drawing.Font("Segoe UI", 9F);
-            dataGridViewCellStyle16.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle16.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(234)))), ((int)(((byte)(254)))));
-            dataGridViewCellStyle16.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle16.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvBorrowRecords.DefaultCellStyle = dataGridViewCellStyle16;
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle9.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvBorrowRecords.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle9;
+            this.dgvBorrowRecords.ColumnHeadersHeight = 38;
+            this.dgvBorrowRecords.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle10.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle10.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(234)))), ((int)(((byte)(254)))));
+            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvBorrowRecords.DefaultCellStyle = dataGridViewCellStyle10;
             this.dgvBorrowRecords.EnableHeadersVisualStyles = false;
-            this.dgvBorrowRecords.Location = new System.Drawing.Point(25, 400);
+            this.dgvBorrowRecords.Location = new System.Drawing.Point(20, 65);
             this.dgvBorrowRecords.MultiSelect = false;
             this.dgvBorrowRecords.Name = "dgvBorrowRecords";
             this.dgvBorrowRecords.ReadOnly = true;
             this.dgvBorrowRecords.RowHeadersVisible = false;
             this.dgvBorrowRecords.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvBorrowRecords.Size = new System.Drawing.Size(1050, 300);
+            this.dgvBorrowRecords.Size = new System.Drawing.Size(1020, 270);
             this.dgvBorrowRecords.TabIndex = 3;
+            this.dgvBorrowRecords.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvBorrowRecords_CellClick);
             // 
-            // dataGridViewTextBoxColumn1
+            // tabControl
             // 
-            this.dataGridViewTextBoxColumn1.HeaderText = "Borrow ID";
-            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-            this.dataGridViewTextBoxColumn1.ReadOnly = true;
+            this.tabControl.Controls.Add(this.tabBorrow);
+            this.tabControl.Controls.Add(this.tabReturn);
+            this.tabControl.Dock = System.Windows.Forms.DockStyle.Top;
+            this.tabControl.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.tabControl.Location = new System.Drawing.Point(20, 20);
+            this.tabControl.Name = "tabControl";
+            this.tabControl.SelectedIndex = 0;
+            this.tabControl.Size = new System.Drawing.Size(1043, 345);
+            this.tabControl.TabIndex = 1;
             // 
-            // dataGridViewTextBoxColumn2
+            // tabBorrow
             // 
-            this.dataGridViewTextBoxColumn2.HeaderText = "Student ID";
-            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
-            this.dataGridViewTextBoxColumn2.ReadOnly = true;
+            this.tabBorrow.Controls.Add(this.grpBorrowDetails);
+            this.tabBorrow.Location = new System.Drawing.Point(4, 24);
+            this.tabBorrow.Name = "tabBorrow";
+            this.tabBorrow.Padding = new System.Windows.Forms.Padding(12);
+            this.tabBorrow.Size = new System.Drawing.Size(1035, 317);
+            this.tabBorrow.TabIndex = 0;
+            this.tabBorrow.Text = "Borrow Equipment";
             // 
-            // dataGridViewTextBoxColumn3
+            // grpBorrowDetails
             // 
-            this.dataGridViewTextBoxColumn3.HeaderText = "Student Name";
-            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
-            this.dataGridViewTextBoxColumn3.ReadOnly = true;
+            this.grpBorrowDetails.Controls.Add(this.lblBorrowID);
+            this.grpBorrowDetails.Controls.Add(this.txtBorrowID);
+            this.grpBorrowDetails.Controls.Add(this.lblStudentID);
+            this.grpBorrowDetails.Controls.Add(this.txtStudentID);
+            this.grpBorrowDetails.Controls.Add(this.lblStudentName);
+            this.grpBorrowDetails.Controls.Add(this.txtStudentName);
+            this.grpBorrowDetails.Controls.Add(this.lblEquipmentID);
+            this.grpBorrowDetails.Controls.Add(this.txtEquipmentID);
+            this.grpBorrowDetails.Controls.Add(this.lblEquipmentName);
+            this.grpBorrowDetails.Controls.Add(this.txtEquipmentName);
+            this.grpBorrowDetails.Controls.Add(this.lblQuantity);
+            this.grpBorrowDetails.Controls.Add(this.txtQuantity);
+            this.grpBorrowDetails.Controls.Add(this.lblBorrowDate);
+            this.grpBorrowDetails.Controls.Add(this.dtpBorrowDate);
+            this.grpBorrowDetails.Controls.Add(this.lblReturnDate);
+            this.grpBorrowDetails.Controls.Add(this.dtpReturnDate);
+            this.grpBorrowDetails.Controls.Add(this.btnBorrowEquipment);
+            this.grpBorrowDetails.Controls.Add(this.btnUpdate);
+            this.grpBorrowDetails.Controls.Add(this.btnCancel);
+            this.grpBorrowDetails.Controls.Add(this.btnClear);
+            this.grpBorrowDetails.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.grpBorrowDetails.Location = new System.Drawing.Point(15, 15);
+            this.grpBorrowDetails.Name = "grpBorrowDetails";
+            this.grpBorrowDetails.Size = new System.Drawing.Size(1000, 265);
+            this.grpBorrowDetails.TabIndex = 0;
+            this.grpBorrowDetails.TabStop = false;
+            this.grpBorrowDetails.Text = "Borrowing Information";
             // 
-            // dataGridViewTextBoxColumn4
+            // lblBorrowID
             // 
-            this.dataGridViewTextBoxColumn4.HeaderText = "Equipment ID";
-            this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
-            this.dataGridViewTextBoxColumn4.ReadOnly = true;
+            this.lblBorrowID.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblBorrowID.Location = new System.Drawing.Point(25, 35);
+            this.lblBorrowID.Name = "lblBorrowID";
+            this.lblBorrowID.Size = new System.Drawing.Size(130, 20);
+            this.lblBorrowID.TabIndex = 0;
+            this.lblBorrowID.Text = "Borrow ID";
             // 
-            // dataGridViewTextBoxColumn5
+            // txtBorrowID
             // 
-            this.dataGridViewTextBoxColumn5.HeaderText = "Equipment Name";
-            this.dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
-            this.dataGridViewTextBoxColumn5.ReadOnly = true;
+            this.txtBorrowID.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.txtBorrowID.Location = new System.Drawing.Point(25, 58);
+            this.txtBorrowID.Name = "txtBorrowID";
+            this.txtBorrowID.ReadOnly = true;
+            this.txtBorrowID.Size = new System.Drawing.Size(200, 25);
+            this.txtBorrowID.TabIndex = 1;
+            this.txtBorrowID.Text = "Auto-generated";
             // 
-            // dataGridViewTextBoxColumn6
+            // lblStudentID
             // 
-            this.dataGridViewTextBoxColumn6.HeaderText = "Quantity";
-            this.dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
-            this.dataGridViewTextBoxColumn6.ReadOnly = true;
+            this.lblStudentID.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblStudentID.Location = new System.Drawing.Point(260, 35);
+            this.lblStudentID.Name = "lblStudentID";
+            this.lblStudentID.Size = new System.Drawing.Size(200, 20);
+            this.lblStudentID.TabIndex = 2;
+            this.lblStudentID.Text = "Student Number";
             // 
-            // dataGridViewTextBoxColumn7
+            // txtStudentID
             // 
-            this.dataGridViewTextBoxColumn7.HeaderText = "Borrow Date";
-            this.dataGridViewTextBoxColumn7.Name = "dataGridViewTextBoxColumn7";
-            this.dataGridViewTextBoxColumn7.ReadOnly = true;
+            this.txtStudentID.Location = new System.Drawing.Point(260, 58);
+            this.txtStudentID.Name = "txtStudentID";
+            this.txtStudentID.Size = new System.Drawing.Size(280, 25);
+            this.txtStudentID.TabIndex = 3;
             // 
-            // dataGridViewTextBoxColumn8
+            // lblStudentName
             // 
-            this.dataGridViewTextBoxColumn8.HeaderText = "Expected Return Date";
-            this.dataGridViewTextBoxColumn8.Name = "dataGridViewTextBoxColumn8";
-            this.dataGridViewTextBoxColumn8.ReadOnly = true;
+            this.lblStudentName.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblStudentName.Location = new System.Drawing.Point(575, 35);
+            this.lblStudentName.Name = "lblStudentName";
+            this.lblStudentName.Size = new System.Drawing.Size(200, 20);
+            this.lblStudentName.TabIndex = 4;
+            this.lblStudentName.Text = "Student Name";
             // 
-            // dataGridViewTextBoxColumn9
+            // txtStudentName
             // 
-            this.dataGridViewTextBoxColumn9.HeaderText = "Status";
-            this.dataGridViewTextBoxColumn9.Name = "dataGridViewTextBoxColumn9";
-            this.dataGridViewTextBoxColumn9.ReadOnly = true;
+            this.txtStudentName.Location = new System.Drawing.Point(575, 58);
+            this.txtStudentName.Name = "txtStudentName";
+            this.txtStudentName.Size = new System.Drawing.Size(280, 25);
+            this.txtStudentName.TabIndex = 5;
+            // 
+            // lblEquipmentID
+            // 
+            this.lblEquipmentID.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblEquipmentID.Location = new System.Drawing.Point(25, 105);
+            this.lblEquipmentID.Name = "lblEquipmentID";
+            this.lblEquipmentID.Size = new System.Drawing.Size(200, 20);
+            this.lblEquipmentID.TabIndex = 6;
+            this.lblEquipmentID.Text = "Equipment Code";
+            // 
+            // txtEquipmentID
+            // 
+            this.txtEquipmentID.Location = new System.Drawing.Point(25, 128);
+            this.txtEquipmentID.Name = "txtEquipmentID";
+            this.txtEquipmentID.Size = new System.Drawing.Size(280, 25);
+            this.txtEquipmentID.TabIndex = 7;
+            // 
+            // lblEquipmentName
+            // 
+            this.lblEquipmentName.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblEquipmentName.Location = new System.Drawing.Point(340, 105);
+            this.lblEquipmentName.Name = "lblEquipmentName";
+            this.lblEquipmentName.Size = new System.Drawing.Size(200, 20);
+            this.lblEquipmentName.TabIndex = 8;
+            this.lblEquipmentName.Text = "Equipment Name";
+            // 
+            // txtEquipmentName
+            // 
+            this.txtEquipmentName.Location = new System.Drawing.Point(340, 128);
+            this.txtEquipmentName.Name = "txtEquipmentName";
+            this.txtEquipmentName.Size = new System.Drawing.Size(280, 25);
+            this.txtEquipmentName.TabIndex = 9;
+            // 
+            // lblQuantity
+            // 
+            this.lblQuantity.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblQuantity.Location = new System.Drawing.Point(655, 105);
+            this.lblQuantity.Name = "lblQuantity";
+            this.lblQuantity.Size = new System.Drawing.Size(100, 20);
+            this.lblQuantity.TabIndex = 10;
+            this.lblQuantity.Text = "Quantity";
+            // 
+            // txtQuantity
+            // 
+            this.txtQuantity.Location = new System.Drawing.Point(655, 128);
+            this.txtQuantity.Name = "txtQuantity";
+            this.txtQuantity.Size = new System.Drawing.Size(200, 25);
+            this.txtQuantity.TabIndex = 11;
+            // 
+            // lblBorrowDate
+            // 
+            this.lblBorrowDate.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblBorrowDate.Location = new System.Drawing.Point(25, 175);
+            this.lblBorrowDate.Name = "lblBorrowDate";
+            this.lblBorrowDate.Size = new System.Drawing.Size(150, 20);
+            this.lblBorrowDate.TabIndex = 12;
+            this.lblBorrowDate.Text = "Borrow Date";
+            // 
+            // dtpBorrowDate
+            // 
+            this.dtpBorrowDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpBorrowDate.Location = new System.Drawing.Point(25, 198);
+            this.dtpBorrowDate.Name = "dtpBorrowDate";
+            this.dtpBorrowDate.Size = new System.Drawing.Size(200, 25);
+            this.dtpBorrowDate.TabIndex = 13;
+            // 
+            // lblReturnDate
+            // 
+            this.lblReturnDate.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblReturnDate.Location = new System.Drawing.Point(260, 175);
+            this.lblReturnDate.Name = "lblReturnDate";
+            this.lblReturnDate.Size = new System.Drawing.Size(200, 20);
+            this.lblReturnDate.TabIndex = 14;
+            this.lblReturnDate.Text = "Expected Return Date";
+            // 
+            // dtpReturnDate
+            // 
+            this.dtpReturnDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpReturnDate.Location = new System.Drawing.Point(260, 198);
+            this.dtpReturnDate.Name = "dtpReturnDate";
+            this.dtpReturnDate.Size = new System.Drawing.Size(280, 25);
+            this.dtpReturnDate.TabIndex = 15;
+            // 
+            // btnBorrowEquipment
+            // 
+            this.btnBorrowEquipment.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
+            this.btnBorrowEquipment.FlatAppearance.BorderSize = 0;
+            this.btnBorrowEquipment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBorrowEquipment.ForeColor = System.Drawing.Color.White;
+            this.btnBorrowEquipment.Location = new System.Drawing.Point(575, 195);
+            this.btnBorrowEquipment.Name = "btnBorrowEquipment";
+            this.btnBorrowEquipment.Size = new System.Drawing.Size(135, 32);
+            this.btnBorrowEquipment.TabIndex = 16;
+            this.btnBorrowEquipment.Text = "Borrow Equipment";
+            this.btnBorrowEquipment.UseVisualStyleBackColor = false;
+            this.btnBorrowEquipment.Click += new System.EventHandler(this.btnBorrowEquipment_Click);
+            // 
+            // btnUpdate
+            // 
+            this.btnUpdate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(163)))), ((int)(((byte)(74)))));
+            this.btnUpdate.FlatAppearance.BorderSize = 0;
+            this.btnUpdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUpdate.ForeColor = System.Drawing.Color.White;
+            this.btnUpdate.Location = new System.Drawing.Point(720, 195);
+            this.btnUpdate.Name = "btnUpdate";
+            this.btnUpdate.Size = new System.Drawing.Size(85, 32);
+            this.btnUpdate.TabIndex = 17;
+            this.btnUpdate.Text = "Update";
+            this.btnUpdate.UseVisualStyleBackColor = false;
+            this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
+            // 
+            // btnCancel
+            // 
+            this.btnCancel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
+            this.btnCancel.FlatAppearance.BorderSize = 0;
+            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCancel.ForeColor = System.Drawing.Color.White;
+            this.btnCancel.Location = new System.Drawing.Point(815, 195);
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(75, 32);
+            this.btnCancel.TabIndex = 18;
+            this.btnCancel.Text = "Cancel";
+            this.btnCancel.UseVisualStyleBackColor = false;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
+            // 
+            // btnClear
+            // 
+            this.btnClear.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.btnClear.FlatAppearance.BorderSize = 0;
+            this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClear.ForeColor = System.Drawing.Color.White;
+            this.btnClear.Location = new System.Drawing.Point(900, 195);
+            this.btnClear.Name = "btnClear";
+            this.btnClear.Size = new System.Drawing.Size(75, 32);
+            this.btnClear.TabIndex = 19;
+            this.btnClear.Text = "Clear";
+            this.btnClear.UseVisualStyleBackColor = false;
+            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
+            // 
+            // tabReturn
+            // 
+            this.tabReturn.Controls.Add(this.grpReturnDetails);
+            this.tabReturn.Location = new System.Drawing.Point(4, 24);
+            this.tabReturn.Name = "tabReturn";
+            this.tabReturn.Padding = new System.Windows.Forms.Padding(12);
+            this.tabReturn.Size = new System.Drawing.Size(1052, 317);
+            this.tabReturn.TabIndex = 1;
+            this.tabReturn.Text = "Return Equipment";
+            // 
+            // grpReturnDetails
+            // 
+            this.grpReturnDetails.Controls.Add(this.lblReturnBorrowID);
+            this.grpReturnDetails.Controls.Add(this.txtReturnBorrowID);
+            this.grpReturnDetails.Controls.Add(this.lblReturnStudent);
+            this.grpReturnDetails.Controls.Add(this.txtReturnStudent);
+            this.grpReturnDetails.Controls.Add(this.lblReturnEquipment);
+            this.grpReturnDetails.Controls.Add(this.txtReturnEquipment);
+            this.grpReturnDetails.Controls.Add(this.lblBorrowedQuantity);
+            this.grpReturnDetails.Controls.Add(this.txtBorrowedQuantity);
+            this.grpReturnDetails.Controls.Add(this.lblAlreadyReturned);
+            this.grpReturnDetails.Controls.Add(this.txtAlreadyReturned);
+            this.grpReturnDetails.Controls.Add(this.lblRemainingQuantity);
+            this.grpReturnDetails.Controls.Add(this.txtRemainingQuantity);
+            this.grpReturnDetails.Controls.Add(this.lblQuantityReturning);
+            this.grpReturnDetails.Controls.Add(this.txtQuantityReturning);
+            this.grpReturnDetails.Controls.Add(this.lblCondition);
+            this.grpReturnDetails.Controls.Add(this.cmbCondition);
+            this.grpReturnDetails.Controls.Add(this.lblActualReturnDate);
+            this.grpReturnDetails.Controls.Add(this.dtpActualReturnDate);
+            this.grpReturnDetails.Controls.Add(this.lblReturnRemarks);
+            this.grpReturnDetails.Controls.Add(this.txtReturnRemarks);
+            this.grpReturnDetails.Controls.Add(this.btnProcessReturn);
+            this.grpReturnDetails.Controls.Add(this.btnClearReturn);
+            this.grpReturnDetails.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.grpReturnDetails.Location = new System.Drawing.Point(15, 15);
+            this.grpReturnDetails.Name = "grpReturnDetails";
+            this.grpReturnDetails.Size = new System.Drawing.Size(1000, 220);
+            this.grpReturnDetails.TabIndex = 0;
+            this.grpReturnDetails.TabStop = false;
+            this.grpReturnDetails.Text = "Return Information";
+            // 
+            // lblReturnBorrowID
+            // 
+            this.lblReturnBorrowID.Location = new System.Drawing.Point(20, 30);
+            this.lblReturnBorrowID.Name = "lblReturnBorrowID";
+            this.lblReturnBorrowID.Size = new System.Drawing.Size(150, 20);
+            this.lblReturnBorrowID.TabIndex = 0;
+            this.lblReturnBorrowID.Text = "Borrow ID";
+            // 
+            // txtReturnBorrowID
+            // 
+            this.txtReturnBorrowID.Location = new System.Drawing.Point(20, 53);
+            this.txtReturnBorrowID.Name = "txtReturnBorrowID";
+            this.txtReturnBorrowID.ReadOnly = true;
+            this.txtReturnBorrowID.Size = new System.Drawing.Size(140, 25);
+            this.txtReturnBorrowID.TabIndex = 1;
+            // 
+            // lblReturnStudent
+            // 
+            this.lblReturnStudent.Location = new System.Drawing.Point(180, 30);
+            this.lblReturnStudent.Name = "lblReturnStudent";
+            this.lblReturnStudent.Size = new System.Drawing.Size(200, 20);
+            this.lblReturnStudent.TabIndex = 2;
+            this.lblReturnStudent.Text = "Student";
+            // 
+            // txtReturnStudent
+            // 
+            this.txtReturnStudent.Location = new System.Drawing.Point(180, 53);
+            this.txtReturnStudent.Name = "txtReturnStudent";
+            this.txtReturnStudent.ReadOnly = true;
+            this.txtReturnStudent.Size = new System.Drawing.Size(240, 25);
+            this.txtReturnStudent.TabIndex = 3;
+            // 
+            // lblReturnEquipment
+            // 
+            this.lblReturnEquipment.Location = new System.Drawing.Point(440, 30);
+            this.lblReturnEquipment.Name = "lblReturnEquipment";
+            this.lblReturnEquipment.Size = new System.Drawing.Size(200, 20);
+            this.lblReturnEquipment.TabIndex = 4;
+            this.lblReturnEquipment.Text = "Equipment";
+            // 
+            // txtReturnEquipment
+            // 
+            this.txtReturnEquipment.Location = new System.Drawing.Point(440, 53);
+            this.txtReturnEquipment.Name = "txtReturnEquipment";
+            this.txtReturnEquipment.ReadOnly = true;
+            this.txtReturnEquipment.Size = new System.Drawing.Size(250, 25);
+            this.txtReturnEquipment.TabIndex = 5;
+            // 
+            // lblBorrowedQuantity
+            // 
+            this.lblBorrowedQuantity.Location = new System.Drawing.Point(710, 30);
+            this.lblBorrowedQuantity.Name = "lblBorrowedQuantity";
+            this.lblBorrowedQuantity.Size = new System.Drawing.Size(100, 20);
+            this.lblBorrowedQuantity.TabIndex = 6;
+            this.lblBorrowedQuantity.Text = "Borrowed Qty";
+            // 
+            // txtBorrowedQuantity
+            // 
+            this.txtBorrowedQuantity.Location = new System.Drawing.Point(710, 53);
+            this.txtBorrowedQuantity.Name = "txtBorrowedQuantity";
+            this.txtBorrowedQuantity.ReadOnly = true;
+            this.txtBorrowedQuantity.Size = new System.Drawing.Size(100, 25);
+            this.txtBorrowedQuantity.TabIndex = 7;
+            // 
+            // lblAlreadyReturned
+            // 
+            this.lblAlreadyReturned.Location = new System.Drawing.Point(20, 95);
+            this.lblAlreadyReturned.Name = "lblAlreadyReturned";
+            this.lblAlreadyReturned.Size = new System.Drawing.Size(140, 20);
+            this.lblAlreadyReturned.TabIndex = 8;
+            this.lblAlreadyReturned.Text = "Already Returned";
+            // 
+            // txtAlreadyReturned
+            // 
+            this.txtAlreadyReturned.Location = new System.Drawing.Point(20, 118);
+            this.txtAlreadyReturned.Name = "txtAlreadyReturned";
+            this.txtAlreadyReturned.ReadOnly = true;
+            this.txtAlreadyReturned.Size = new System.Drawing.Size(140, 25);
+            this.txtAlreadyReturned.TabIndex = 9;
+            // 
+            // lblRemainingQuantity
+            // 
+            this.lblRemainingQuantity.Location = new System.Drawing.Point(180, 95);
+            this.lblRemainingQuantity.Name = "lblRemainingQuantity";
+            this.lblRemainingQuantity.Size = new System.Drawing.Size(150, 20);
+            this.lblRemainingQuantity.TabIndex = 10;
+            this.lblRemainingQuantity.Text = "Remaining Qty";
+            // 
+            // txtRemainingQuantity
+            // 
+            this.txtRemainingQuantity.Location = new System.Drawing.Point(180, 118);
+            this.txtRemainingQuantity.Name = "txtRemainingQuantity";
+            this.txtRemainingQuantity.ReadOnly = true;
+            this.txtRemainingQuantity.Size = new System.Drawing.Size(140, 25);
+            this.txtRemainingQuantity.TabIndex = 11;
+            // 
+            // lblQuantityReturning
+            // 
+            this.lblQuantityReturning.Location = new System.Drawing.Point(340, 95);
+            this.lblQuantityReturning.Name = "lblQuantityReturning";
+            this.lblQuantityReturning.Size = new System.Drawing.Size(150, 20);
+            this.lblQuantityReturning.TabIndex = 12;
+            this.lblQuantityReturning.Text = "Quantity Returning";
+            // 
+            // txtQuantityReturning
+            // 
+            this.txtQuantityReturning.Location = new System.Drawing.Point(340, 118);
+            this.txtQuantityReturning.Name = "txtQuantityReturning";
+            this.txtQuantityReturning.Size = new System.Drawing.Size(140, 25);
+            this.txtQuantityReturning.TabIndex = 13;
+            // 
+            // lblCondition
+            // 
+            this.lblCondition.Location = new System.Drawing.Point(500, 95);
+            this.lblCondition.Name = "lblCondition";
+            this.lblCondition.Size = new System.Drawing.Size(160, 20);
+            this.lblCondition.TabIndex = 14;
+            this.lblCondition.Text = "Condition on Return";
+            // 
+            // cmbCondition
+            // 
+            this.cmbCondition.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbCondition.Items.AddRange(new object[] {
+            "Good",
+            "Damaged"});
+            this.cmbCondition.Location = new System.Drawing.Point(500, 118);
+            this.cmbCondition.Name = "cmbCondition";
+            this.cmbCondition.Size = new System.Drawing.Size(160, 25);
+            this.cmbCondition.TabIndex = 15;
+            // 
+            // lblActualReturnDate
+            // 
+            this.lblActualReturnDate.Location = new System.Drawing.Point(680, 95);
+            this.lblActualReturnDate.Name = "lblActualReturnDate";
+            this.lblActualReturnDate.Size = new System.Drawing.Size(140, 20);
+            this.lblActualReturnDate.TabIndex = 16;
+            this.lblActualReturnDate.Text = "Return Date";
+            // 
+            // dtpActualReturnDate
+            // 
+            this.dtpActualReturnDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpActualReturnDate.Location = new System.Drawing.Point(680, 118);
+            this.dtpActualReturnDate.Name = "dtpActualReturnDate";
+            this.dtpActualReturnDate.Size = new System.Drawing.Size(140, 25);
+            this.dtpActualReturnDate.TabIndex = 17;
+            // 
+            // lblReturnRemarks
+            // 
+            this.lblReturnRemarks.Location = new System.Drawing.Point(20, 155);
+            this.lblReturnRemarks.Name = "lblReturnRemarks";
+            this.lblReturnRemarks.Size = new System.Drawing.Size(100, 20);
+            this.lblReturnRemarks.TabIndex = 18;
+            this.lblReturnRemarks.Text = "Remarks";
+            // 
+            // txtReturnRemarks
+            // 
+            this.txtReturnRemarks.Location = new System.Drawing.Point(20, 178);
+            this.txtReturnRemarks.Name = "txtReturnRemarks";
+            this.txtReturnRemarks.Size = new System.Drawing.Size(450, 25);
+            this.txtReturnRemarks.TabIndex = 19;
+            // 
+            // btnProcessReturn
+            // 
+            this.btnProcessReturn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
+            this.btnProcessReturn.FlatAppearance.BorderSize = 0;
+            this.btnProcessReturn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnProcessReturn.ForeColor = System.Drawing.Color.White;
+            this.btnProcessReturn.Location = new System.Drawing.Point(680, 172);
+            this.btnProcessReturn.Name = "btnProcessReturn";
+            this.btnProcessReturn.Size = new System.Drawing.Size(140, 32);
+            this.btnProcessReturn.TabIndex = 20;
+            this.btnProcessReturn.Text = "Process Return";
+            this.btnProcessReturn.UseVisualStyleBackColor = false;
+            this.btnProcessReturn.Click += new System.EventHandler(this.btnProcessReturn_Click);
+            // 
+            // btnClearReturn
+            // 
+            this.btnClearReturn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.btnClearReturn.FlatAppearance.BorderSize = 0;
+            this.btnClearReturn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClearReturn.ForeColor = System.Drawing.Color.White;
+            this.btnClearReturn.Location = new System.Drawing.Point(835, 172);
+            this.btnClearReturn.Name = "btnClearReturn";
+            this.btnClearReturn.Size = new System.Drawing.Size(85, 32);
+            this.btnClearReturn.TabIndex = 21;
+            this.btnClearReturn.Text = "Clear";
+            this.btnClearReturn.UseVisualStyleBackColor = false;
+            this.btnClearReturn.Click += new System.EventHandler(this.btnClearReturn_Click);
             // 
             // headerPanel
             // 
@@ -674,7 +826,7 @@ namespace LoginApp
             this.headerPanel.Location = new System.Drawing.Point(0, 0);
             this.headerPanel.Name = "headerPanel";
             this.headerPanel.Size = new System.Drawing.Size(1100, 80);
-            this.headerPanel.TabIndex = 0;
+            this.headerPanel.TabIndex = 1;
             // 
             // lblTitle
             // 
@@ -683,14 +835,47 @@ namespace LoginApp
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
             this.lblTitle.Location = new System.Drawing.Point(25, 22);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(229, 32);
+            this.lblTitle.Size = new System.Drawing.Size(347, 32);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "Borrow Equipment";
+            this.lblTitle.Text = "Borrow & Return Management";
+            // 
+            // button1
+            // 
+            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
+            this.button1.FlatAppearance.BorderSize = 0;
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.ForeColor = System.Drawing.Color.White;
+            this.button1.Location = new System.Drawing.Point(10, 370);
+            this.button1.Name = "button1";
+            this.button1.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.button1.Size = new System.Drawing.Size(195, 43);
+            this.button1.TabIndex = 7;
+            this.button1.Text = "▤   Reports";
+            this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button1.UseVisualStyleBackColor = false;
+            this.button1.Click += new System.EventHandler(this.btnReports_Click);
+            // 
+            // button2
+            // 
+            this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
+            this.button2.FlatAppearance.BorderSize = 0;
+            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button2.ForeColor = System.Drawing.Color.White;
+            this.button2.Location = new System.Drawing.Point(10, 419);
+            this.button2.Name = "button2";
+            this.button2.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.button2.Size = new System.Drawing.Size(195, 43);
+            this.button2.TabIndex = 8;
+            this.button2.Text = "⚙   Settings";
+            this.button2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button2.UseVisualStyleBackColor = false;
+            this.button2.Click += new System.EventHandler(this.btnSettings_Click);
             // 
             // Form6
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.ClientSize = new System.Drawing.Size(1325, 800);
             this.Controls.Add(this.mainPanel);
             this.Controls.Add(this.sidebar);
@@ -698,16 +883,20 @@ namespace LoginApp
             this.MinimumSize = new System.Drawing.Size(1100, 700);
             this.Name = "Form6";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Borrow Equipment";
+            this.Text = "LEBS - Borrow & Return";
             this.sidebar.ResumeLayout(false);
             this.mainPanel.ResumeLayout(false);
             this.contentPanel.ResumeLayout(false);
-            this.contentPanel.PerformLayout();
-            this.searchPanel.ResumeLayout(false);
-            this.searchPanel.PerformLayout();
-            this.formPanel.ResumeLayout(false);
-            this.formPanel.PerformLayout();
+            this.grpRecords.ResumeLayout(false);
+            this.grpRecords.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBorrowRecords)).EndInit();
+            this.tabControl.ResumeLayout(false);
+            this.tabBorrow.ResumeLayout(false);
+            this.grpBorrowDetails.ResumeLayout(false);
+            this.grpBorrowDetails.PerformLayout();
+            this.tabReturn.ResumeLayout(false);
+            this.grpReturnDetails.ResumeLayout(false);
+            this.grpReturnDetails.PerformLayout();
             this.headerPanel.ResumeLayout(false);
             this.headerPanel.PerformLayout();
             this.ResumeLayout(false);
@@ -724,22 +913,18 @@ namespace LoginApp
         private System.Windows.Forms.Button btnStaff;
         private System.Windows.Forms.Button btnEquipment;
         private System.Windows.Forms.Button btnBorrow;
-        private System.Windows.Forms.Button btnReturn;
-        private System.Windows.Forms.Button btnReports;
-        private System.Windows.Forms.Button btnSettings;
         private System.Windows.Forms.Button btnLogout;
 
         private System.Windows.Forms.Panel mainPanel;
+        private System.Windows.Forms.Panel contentPanel;
         private System.Windows.Forms.Panel headerPanel;
         private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.Panel contentPanel;
 
-        private System.Windows.Forms.Panel searchPanel;
-        private System.Windows.Forms.Label lblSearch;
-        private System.Windows.Forms.TextBox txtSearch;
-        private System.Windows.Forms.Button btnSearch;
+        private System.Windows.Forms.TabControl tabControl;
+        private System.Windows.Forms.TabPage tabBorrow;
+        private System.Windows.Forms.TabPage tabReturn;
 
-        private System.Windows.Forms.Panel formPanel;
+        private System.Windows.Forms.GroupBox grpBorrowDetails;
         private System.Windows.Forms.Label lblBorrowID;
         private System.Windows.Forms.TextBox txtBorrowID;
         private System.Windows.Forms.Label lblStudentID;
@@ -756,22 +941,41 @@ namespace LoginApp
         private System.Windows.Forms.DateTimePicker dtpBorrowDate;
         private System.Windows.Forms.Label lblReturnDate;
         private System.Windows.Forms.DateTimePicker dtpReturnDate;
-
         private System.Windows.Forms.Button btnBorrowEquipment;
         private System.Windows.Forms.Button btnUpdate;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Button btnClear;
 
-        private System.Windows.Forms.Label lblRecords;
+        private System.Windows.Forms.GroupBox grpReturnDetails;
+        private System.Windows.Forms.Label lblReturnBorrowID;
+        private System.Windows.Forms.TextBox txtReturnBorrowID;
+        private System.Windows.Forms.Label lblReturnStudent;
+        private System.Windows.Forms.TextBox txtReturnStudent;
+        private System.Windows.Forms.Label lblReturnEquipment;
+        private System.Windows.Forms.TextBox txtReturnEquipment;
+        private System.Windows.Forms.Label lblBorrowedQuantity;
+        private System.Windows.Forms.TextBox txtBorrowedQuantity;
+        private System.Windows.Forms.Label lblAlreadyReturned;
+        private System.Windows.Forms.TextBox txtAlreadyReturned;
+        private System.Windows.Forms.Label lblRemainingQuantity;
+        private System.Windows.Forms.TextBox txtRemainingQuantity;
+        private System.Windows.Forms.Label lblQuantityReturning;
+        private System.Windows.Forms.TextBox txtQuantityReturning;
+        private System.Windows.Forms.Label lblCondition;
+        private System.Windows.Forms.ComboBox cmbCondition;
+        private System.Windows.Forms.Label lblActualReturnDate;
+        private System.Windows.Forms.DateTimePicker dtpActualReturnDate;
+        private System.Windows.Forms.Label lblReturnRemarks;
+        private System.Windows.Forms.TextBox txtReturnRemarks;
+        private System.Windows.Forms.Button btnProcessReturn;
+        private System.Windows.Forms.Button btnClearReturn;
+
+        private System.Windows.Forms.GroupBox grpRecords;
+        private System.Windows.Forms.Label lblSearchRecords;
+        private System.Windows.Forms.TextBox txtSearchRecords;
+        private System.Windows.Forms.Button btnRefresh;
         private System.Windows.Forms.DataGridView dgvBorrowRecords;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn6;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn7;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn8;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn9;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button button2;
     }
 }

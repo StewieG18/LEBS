@@ -17,8 +17,8 @@
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.sidebar = new System.Windows.Forms.Panel();
             this.lblSystemName = new System.Windows.Forms.Label();
             this.lblSubtitle = new System.Windows.Forms.Label();
@@ -99,7 +99,7 @@
             this.sidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.sidebar.Location = new System.Drawing.Point(0, 0);
             this.sidebar.Name = "sidebar";
-            this.sidebar.Size = new System.Drawing.Size(193, 693);
+            this.sidebar.Size = new System.Drawing.Size(193, 800);
             this.sidebar.TabIndex = 1;
             // 
             // lblSystemName
@@ -257,7 +257,7 @@
             this.btnLogout.FlatAppearance.BorderSize = 0;
             this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLogout.ForeColor = System.Drawing.Color.White;
-            this.btnLogout.Location = new System.Drawing.Point(9, 615);
+            this.btnLogout.Location = new System.Drawing.Point(9, 722);
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.btnLogout.Size = new System.Drawing.Size(167, 37);
@@ -274,7 +274,7 @@
             this.mainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.mainPanel.Location = new System.Drawing.Point(193, 0);
             this.mainPanel.Name = "mainPanel";
-            this.mainPanel.Size = new System.Drawing.Size(943, 693);
+            this.mainPanel.Size = new System.Drawing.Size(1132, 800);
             this.mainPanel.TabIndex = 0;
             // 
             // contentPanel
@@ -287,7 +287,7 @@
             this.contentPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.contentPanel.Location = new System.Drawing.Point(0, 69);
             this.contentPanel.Name = "contentPanel";
-            this.contentPanel.Size = new System.Drawing.Size(943, 624);
+            this.contentPanel.Size = new System.Drawing.Size(1132, 731);
             this.contentPanel.TabIndex = 1;
             // 
             // searchPanel
@@ -298,7 +298,7 @@
             this.searchPanel.Controls.Add(this.btnSearch);
             this.searchPanel.Location = new System.Drawing.Point(21, 82);
             this.searchPanel.Name = "searchPanel";
-            this.searchPanel.Size = new System.Drawing.Size(900, 52);
+            this.searchPanel.Size = new System.Drawing.Size(962, 52);
             this.searchPanel.TabIndex = 0;
             // 
             // lblSearch
@@ -359,7 +359,7 @@
             this.formPanel.Controls.Add(this.btnClear);
             this.formPanel.Location = new System.Drawing.Point(21, 147);
             this.formPanel.Name = "formPanel";
-            this.formPanel.Size = new System.Drawing.Size(900, 208);
+            this.formPanel.Size = new System.Drawing.Size(962, 208);
             this.formPanel.TabIndex = 1;
             // 
             // lblStudentID
@@ -576,14 +576,14 @@
             this.dgvStudents.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvStudents.BackgroundColor = System.Drawing.Color.White;
             this.dgvStudents.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle15.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle15.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle15.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvStudents.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvStudents.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dgvStudents.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.StudentID,
             this.FirstName,
@@ -594,14 +594,14 @@
             this.Section,
             this.Contact,
             this.Email});
-            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle16.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle16.Font = new System.Drawing.Font("Segoe UI", 9F);
-            dataGridViewCellStyle16.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle16.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(234)))), ((int)(((byte)(254)))));
-            dataGridViewCellStyle16.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle16.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvStudents.DefaultCellStyle = dataGridViewCellStyle16;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(234)))), ((int)(((byte)(254)))));
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvStudents.DefaultCellStyle = dataGridViewCellStyle4;
             this.dgvStudents.EnableHeadersVisualStyles = false;
             this.dgvStudents.Location = new System.Drawing.Point(21, 446);
             this.dgvStudents.MultiSelect = false;
@@ -609,59 +609,68 @@
             this.dgvStudents.ReadOnly = true;
             this.dgvStudents.RowHeadersVisible = false;
             this.dgvStudents.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvStudents.Size = new System.Drawing.Size(900, 199);
+            this.dgvStudents.Size = new System.Drawing.Size(962, 199);
             this.dgvStudents.TabIndex = 3;
             // 
             // StudentID
             // 
+            this.StudentID.FillWeight = 95.36802F;
             this.StudentID.HeaderText = "Student ID";
             this.StudentID.Name = "StudentID";
             this.StudentID.ReadOnly = true;
             // 
             // FirstName
             // 
+            this.FirstName.FillWeight = 95.36802F;
             this.FirstName.HeaderText = "First Name";
             this.FirstName.Name = "FirstName";
             this.FirstName.ReadOnly = true;
             // 
             // LastName
             // 
+            this.LastName.FillWeight = 95.36802F;
             this.LastName.HeaderText = "Last Name";
             this.LastName.Name = "LastName";
             this.LastName.ReadOnly = true;
             // 
             // MiddleName
             // 
+            this.MiddleName.FillWeight = 95.36802F;
             this.MiddleName.HeaderText = "Middle Name";
             this.MiddleName.Name = "MiddleName";
             this.MiddleName.ReadOnly = true;
             // 
             // Course
             // 
+            this.Course.FillWeight = 95.36802F;
             this.Course.HeaderText = "Course";
             this.Course.Name = "Course";
             this.Course.ReadOnly = true;
             // 
             // YearLevel
             // 
+            this.YearLevel.FillWeight = 95.36802F;
             this.YearLevel.HeaderText = "Year Level";
             this.YearLevel.Name = "YearLevel";
             this.YearLevel.ReadOnly = true;
             // 
             // Section
             // 
+            this.Section.FillWeight = 95.36802F;
             this.Section.HeaderText = "Section";
             this.Section.Name = "Section";
             this.Section.ReadOnly = true;
             // 
             // Contact
             // 
+            this.Contact.FillWeight = 95.36802F;
             this.Contact.HeaderText = "Contact Number";
             this.Contact.Name = "Contact";
             this.Contact.ReadOnly = true;
             // 
             // Email
             // 
+            this.Email.FillWeight = 137.0558F;
             this.Email.HeaderText = "Email Address";
             this.Email.Name = "Email";
             this.Email.ReadOnly = true;
@@ -673,7 +682,7 @@
             this.headerPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.headerPanel.Location = new System.Drawing.Point(0, 0);
             this.headerPanel.Name = "headerPanel";
-            this.headerPanel.Size = new System.Drawing.Size(943, 69);
+            this.headerPanel.Size = new System.Drawing.Size(1132, 69);
             this.headerPanel.TabIndex = 0;
             // 
             // lblTitle
@@ -689,11 +698,15 @@
             // 
             // Form3
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1136, 693);
+            this.ClientSize = new System.Drawing.Size(1325, 800);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.MinimumSize = new System.Drawing.Size(1100, 700);
+            this.WindowState = System.Windows.Forms.FormWindowState.Normal;
             this.Controls.Add(this.mainPanel);
             this.Controls.Add(this.sidebar);
+            this.MinimumSize = new System.Drawing.Size(1100, 700);
             this.Name = "Form3";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Student Registration";
