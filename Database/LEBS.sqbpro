@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="LEBS.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="4189"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="BorrowRecords" custom_title="0" dock_id="1" table="4,13:mainBorrowRecords"/><dock_state state="000000ff00000000fd00000001000000020000000000000000fc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000011e00ffffff000000000000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1*">
+PRAGMA foreign_keys = ON;
+
+-- 1. USERS TABLE
+CREATE TABLE IF NOT EXISTS Users (
+    UserID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Username TEXT NOT NULL UNIQUE,
+    PasswordHash TEXT NOT NULL,
+    FullName TEXT NOT NULL,
+    Email TEXT,
+    Contact TEXT,
+    Role TEXT NOT NULL DEFAULT 'Admin'
+        CHECK (Role IN ('Admin', 'Staff')),
+    IsActive INTEGER NOT NULL DEFAULT 1
+        CHECK (IsActive IN (0, 1)),
+    CreatedAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 2. STUDENTS TABLE
+CREATE TABLE IF NOT EXISTS Students (
+    StudentID INTEGER PRIMARY KEY AUTOINCREMENT,
+    StudentNumber TEXT NOT NULL UNIQUE,
+    FirstName TEXT NOT NULL,
+    LastName TEXT NOT NULL,
+    Course TEXT,
+    YearLevel TEXT,
+    Section TEXT,
+    Email TEXT,
+    Contact TEXT,
+    Address TEXT,
+    Status TEXT NOT NULL DEFAULT 'Active'
+        CHECK (Status IN ('Active', 'Inactive')),
+    DateAdded TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 3. STAFF TABLE
+CREATE TABLE IF NOT EXISTS Staff (
+    StaffID INTEGER PRIMARY KEY AUTOINCREMENT,
+    StaffNumber TEXT NOT NULL UNIQUE,
+    FirstName TEXT NOT NULL,
+    LastName TEXT NOT NULL,
+    Position TEXT,
+    Department TEXT,
+    Email TEXT,
+    Contact TEXT,
+    Status TEXT NOT NULL DEFAULT 'Active'
+        CHECK (Status IN ('Active', 'Inactive')),
+    DateAdded TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 4. EQUIPMENT TABLE
+CREATE TABLE IF NOT EXISTS Equipment (
+    EquipmentID INTEGER PRIMARY KEY AUTOINCREMENT,
+    EquipmentCode TEXT NOT NULL UNIQUE,
+    EquipmentName TEXT NOT NULL,
+    Category TEXT,
+    Description TEXT,
+    Quantity INTEGER NOT NULL DEFAULT 0
+        CHECK (Quantity &gt;= 0),
+    AvailableQuantity INTEGER NOT NULL DEFAULT 0
+        CHECK (AvailableQuantity &gt;= 0),
+    EquipmentCondition TEXT NOT NULL DEFAULT 'Good'
+        CHECK (EquipmentCondition IN ('Good', 'Damaged', 'Under Maintenance')),
+    Location TEXT,
+    DateAdded TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CHECK (AvailableQuantity &lt;= Quantity)
+);
+
+-- 5. BORROW RECORDS TABLE
+CREATE TABLE IF NOT EXISTS BorrowRecords (
+    BorrowID INTEGER PRIMARY KEY AUTOINCREMENT,
+    StudentID INTEGER NOT NULL,
+    EquipmentID INTEGER NOT NULL,
+    Quantity INTEGER NOT NULL CHECK (Quantity &gt; 0),
+    BorrowDate TEXT NOT NULL,
+    ExpectedReturnDate TEXT NOT NULL,
+    Purpose TEXT,
+    Status TEXT NOT NULL DEFAULT 'Borrowed'
+        CHECK (Status IN (
+            'Pending',
+            'Approved',
+            'Borrowed',
+            'Partially Returned',
+            'Returned',
+            'Overdue',
+            'Rejected'
+        )),
+    ProcessedBy INTEGER,
+    Remarks TEXT,
+    CreatedAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (StudentID) REFERENCES Students(StudentID),
+    FOREIGN KEY (EquipmentID) REFERENCES Equipment(EquipmentID),
+    FOREIGN KEY (ProcessedBy) REFERENCES Staff(StaffID)
+);
+
+-- 6. RETURN RECORDS TABLE
+CREATE TABLE IF NOT EXISTS ReturnRecords (
+    ReturnID INTEGER PRIMARY KEY AUTOINCREMENT,
+    BorrowID INTEGER NOT NULL,
+    QuantityReturned INTEGER NOT NULL CHECK (QuantityReturned &gt; 0),
+    ReturnDate TEXT NOT NULL,
+    ConditionOnReturn TEXT NOT NULL DEFAULT 'Good'
+        CHECK (ConditionOnReturn IN ('Good', 'Damaged')),
+    Remarks TEXT,
+    ProcessedBy INTEGER,
+
+    FOREIGN KEY (BorrowID) REFERENCES BorrowRecords(BorrowID),
+    FOREIGN KEY (ProcessedBy) REFERENCES Staff(StaffID)
+);
+
+-- 7. SYSTEM SETTINGS TABLE
+CREATE TABLE IF NOT EXISTS SystemSettings (
+    SettingID INTEGER PRIMARY KEY AUTOINCREMENT,
+    SettingName TEXT NOT NULL UNIQUE,
+    SettingValue TEXT
+);
+
+-- INDEXES FOR FASTER SEARCHING
+CREATE INDEX IF NOT EXISTS idx_borrow_student
+ON BorrowRecords(StudentID);
+
+CREATE INDEX IF NOT EXISTS idx_borrow_equipment
+ON BorrowRecords(EquipmentID);
+
+CREATE INDEX IF NOT EXISTS idx_borrow_status
+ON BorrowRecords(Status);
+
+CREATE INDEX IF NOT EXISTS idx_return_borrow
+ON ReturnRecords(BorrowID);
+
+-- DEFAULT SYSTEM SETTINGS
+INSERT OR IGNORE INTO SystemSettings (SettingName, SettingValue)
+VALUES
+    ('SystemName', 'LEBS'),
+    ('LaboratoryName', ''),
+    ('LaboratoryLocation', ''),
+    ('MaxBorrowQuantity', '5'),
+    ('BorrowPeriodDays', '7'),
+    ('AllowMultipleBorrow', '1'),
+    ('RequireStaffApproval', '0'),
+    ('OverdueNotification', '1'),
+    ('ReturnedNotification', '1'),
+    ('DamagedNotification', '1'),
+    ('LowStockNotification', '1');
+</sql><current_tab id="0"/></tab_sql></sqlb_project>

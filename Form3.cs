@@ -9,68 +9,61 @@ namespace LoginApp
         public Form3()
         {
             InitializeComponent();
-            InitializeNavigation();
+        }
+        private void btnDashboard_Click(object sender, EventArgs e)
+        {
+            Form2 dashboard = new Form2();
+            dashboard.Show();
+            this.Hide();
         }
 
-        private void InitializeNavigation()
+        private void btnStudents_Click(object sender, EventArgs e)
         {
-            btnDashboard.Click += (s, e) =>
-            {
-                Form2 dashboard = new Form2();
-                dashboard.Show();
-                this.Hide();
-            };
+            Form3 students = new Form3();
+            students.Show();
+            this.Hide();
+        }
 
-            btnStudents.Click += (s, e) =>
-            {
-                // Already on the Students page.
-            };
+        private void btnStaff_Click(object sender, EventArgs e)
+        {
+            Form4 staff = new Form4();
+            staff.Show();
+            this.Hide();
+        }
 
-            btnStaff.Click += (s, e) =>
-            {
-                MessageBox.Show("Staff Form is not yet connected.");
-            };
+        private void btnEquipment_Click(object sender, EventArgs e)
+        {
+            Form5 equipment = new Form5();
+            equipment.Show();
+            this.Hide();
+        }
 
-            btnEquipment.Click += (s, e) =>
-            {
-                MessageBox.Show("Equipment Form is not yet connected.");
-            };
+        private void btnBorrow_Click(object sender, EventArgs e)
+        {
+            Form6 borrow = new Form6();
+            borrow.Show();
+            this.Hide();
+        }
 
-            btnBorrow.Click += (s, e) =>
-            {
-                MessageBox.Show("Borrow Form is not yet connected.");
-            };
+        private void btnReturn_Click(object sender, EventArgs e)
+        {
+            Form7 returnEquipment = new Form7();
+            returnEquipment.Show();
+            this.Hide();
+        }
 
-            btnReturn.Click += (s, e) =>
-            {
-                MessageBox.Show("Return Form is not yet connected.");
-            };
+        private void btnReports_Click(object sender, EventArgs e)
+        {
+            Form8 reports = new Form8();
+            reports.Show();
+            this.Hide();
+        }
 
-            btnReports.Click += (s, e) =>
-            {
-                MessageBox.Show("Reports Form is not yet connected.");
-            };
-
-            btnSettings.Click += (s, e) =>
-            {
-                MessageBox.Show("Settings Form is not yet connected.");
-            };
-
-            btnLogout.Click += (s, e) =>
-            {
-                DialogResult result = MessageBox.Show(
-                    "Are you sure you want to log out?",
-                    "Logout",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
-
-                if (result == DialogResult.Yes)
-                {
-                    Form1 login = new Form1();
-                    login.Show();
-                    this.Hide();
-                }
-            };
+        private void btnSettings_Click(object sender, EventArgs e)
+        {
+            Form9 settings = new Form9();
+            settings.Show();
+            this.Hide();
         }
     }
 }

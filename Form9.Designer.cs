@@ -95,7 +95,7 @@ namespace LoginApp
             // 
             // sidebar
             // 
-            this.sidebar.BackColor = System.Drawing.Color.FromArgb(25, 39, 65);
+            this.sidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
             this.sidebar.Controls.Add(this.lblSystemName);
             this.sidebar.Controls.Add(this.lblSidebarSubtitle);
             this.sidebar.Controls.Add(this.btnDashboard);
@@ -115,7 +115,6 @@ namespace LoginApp
             // 
             // lblSystemName
             // 
-            this.lblSystemName.AutoSize = false;
             this.lblSystemName.Font = new System.Drawing.Font("Segoe UI", 23F, System.Drawing.FontStyle.Bold);
             this.lblSystemName.ForeColor = System.Drawing.Color.White;
             this.lblSystemName.Location = new System.Drawing.Point(20, 20);
@@ -126,7 +125,6 @@ namespace LoginApp
             // 
             // lblSidebarSubtitle
             // 
-            this.lblSidebarSubtitle.AutoSize = false;
             this.lblSidebarSubtitle.Font = new System.Drawing.Font("Segoe UI", 7.5F);
             this.lblSidebarSubtitle.ForeColor = System.Drawing.Color.Silver;
             this.lblSidebarSubtitle.Location = new System.Drawing.Point(23, 65);
@@ -137,7 +135,7 @@ namespace LoginApp
             // 
             // btnDashboard
             // 
-            this.btnDashboard.BackColor = System.Drawing.Color.FromArgb(25, 39, 65);
+            this.btnDashboard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
             this.btnDashboard.FlatAppearance.BorderSize = 0;
             this.btnDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDashboard.ForeColor = System.Drawing.Color.White;
@@ -149,10 +147,11 @@ namespace LoginApp
             this.btnDashboard.Text = "▦   Dashboard";
             this.btnDashboard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnDashboard.UseVisualStyleBackColor = false;
+            this.btnDashboard.Click += new System.EventHandler(this.btnDashboard_Click);
             // 
             // btnStudents
             // 
-            this.btnStudents.BackColor = System.Drawing.Color.FromArgb(25, 39, 65);
+            this.btnStudents.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
             this.btnStudents.FlatAppearance.BorderSize = 0;
             this.btnStudents.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnStudents.ForeColor = System.Drawing.Color.White;
@@ -164,10 +163,11 @@ namespace LoginApp
             this.btnStudents.Text = "♙   Students";
             this.btnStudents.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnStudents.UseVisualStyleBackColor = false;
+            this.btnStudents.Click += new System.EventHandler(this.btnStudents_Click);
             // 
             // btnStaff
             // 
-            this.btnStaff.BackColor = System.Drawing.Color.FromArgb(25, 39, 65);
+            this.btnStaff.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
             this.btnStaff.FlatAppearance.BorderSize = 0;
             this.btnStaff.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnStaff.ForeColor = System.Drawing.Color.White;
@@ -179,10 +179,11 @@ namespace LoginApp
             this.btnStaff.Text = "♙   Staff";
             this.btnStaff.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnStaff.UseVisualStyleBackColor = false;
+            this.btnStaff.Click += new System.EventHandler(this.btnStaff_Click);
             // 
             // btnEquipment
             // 
-            this.btnEquipment.BackColor = System.Drawing.Color.FromArgb(25, 39, 65);
+            this.btnEquipment.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
             this.btnEquipment.FlatAppearance.BorderSize = 0;
             this.btnEquipment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnEquipment.ForeColor = System.Drawing.Color.White;
@@ -194,10 +195,11 @@ namespace LoginApp
             this.btnEquipment.Text = "▣   Equipment";
             this.btnEquipment.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnEquipment.UseVisualStyleBackColor = false;
+            this.btnEquipment.Click += new System.EventHandler(this.btnEquipment_Click);
             // 
             // btnBorrow
             // 
-            this.btnBorrow.BackColor = System.Drawing.Color.FromArgb(25, 39, 65);
+            this.btnBorrow.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
             this.btnBorrow.FlatAppearance.BorderSize = 0;
             this.btnBorrow.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBorrow.ForeColor = System.Drawing.Color.White;
@@ -209,10 +211,11 @@ namespace LoginApp
             this.btnBorrow.Text = "↗   Borrow Equipment";
             this.btnBorrow.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnBorrow.UseVisualStyleBackColor = false;
+            this.btnBorrow.Click += new System.EventHandler(this.btnBorrow_Click);
             // 
             // btnReturn
             // 
-            this.btnReturn.BackColor = System.Drawing.Color.FromArgb(25, 39, 65);
+            this.btnReturn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
             this.btnReturn.FlatAppearance.BorderSize = 0;
             this.btnReturn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReturn.ForeColor = System.Drawing.Color.White;
@@ -224,10 +227,11 @@ namespace LoginApp
             this.btnReturn.Text = "↙   Return Equipment";
             this.btnReturn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnReturn.UseVisualStyleBackColor = false;
+            this.btnReturn.Click += new System.EventHandler(this.btnReturn_Click);
             // 
             // btnReports
             // 
-            this.btnReports.BackColor = System.Drawing.Color.FromArgb(25, 39, 65);
+            this.btnReports.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
             this.btnReports.FlatAppearance.BorderSize = 0;
             this.btnReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReports.ForeColor = System.Drawing.Color.White;
@@ -239,10 +243,11 @@ namespace LoginApp
             this.btnReports.Text = "▤   Reports";
             this.btnReports.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnReports.UseVisualStyleBackColor = false;
+            this.btnReports.Click += new System.EventHandler(this.btnReports_Click);
             // 
             // btnSettings
             // 
-            this.btnSettings.BackColor = System.Drawing.Color.FromArgb(43, 67, 105);
+            this.btnSettings.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(67)))), ((int)(((byte)(105)))));
             this.btnSettings.FlatAppearance.BorderSize = 0;
             this.btnSettings.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSettings.ForeColor = System.Drawing.Color.White;
@@ -254,11 +259,12 @@ namespace LoginApp
             this.btnSettings.Text = "⚙   Settings";
             this.btnSettings.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSettings.UseVisualStyleBackColor = false;
+            this.btnSettings.Click += new System.EventHandler(this.btnSettings_Click);
             // 
             // btnLogout
             // 
             this.btnLogout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnLogout.BackColor = System.Drawing.Color.FromArgb(25, 39, 65);
+            this.btnLogout.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
             this.btnLogout.FlatAppearance.BorderSize = 0;
             this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLogout.ForeColor = System.Drawing.Color.White;
@@ -273,7 +279,7 @@ namespace LoginApp
             // 
             // mainPanel
             // 
-            this.mainPanel.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.mainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.mainPanel.Controls.Add(this.contentPanel);
             this.mainPanel.Controls.Add(this.headerPanel);
             this.mainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -285,7 +291,7 @@ namespace LoginApp
             // contentPanel
             // 
             this.contentPanel.AutoScroll = true;
-            this.contentPanel.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.contentPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.contentPanel.Controls.Add(this.accountPanel);
             this.contentPanel.Controls.Add(this.systemPanel);
             this.contentPanel.Controls.Add(this.borrowingPanel);
@@ -323,10 +329,10 @@ namespace LoginApp
             // 
             this.lblAccountSection.AutoSize = true;
             this.lblAccountSection.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblAccountSection.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.lblAccountSection.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
             this.lblAccountSection.Location = new System.Drawing.Point(20, 12);
             this.lblAccountSection.Name = "lblAccountSection";
-            this.lblAccountSection.Size = new System.Drawing.Size(143, 21);
+            this.lblAccountSection.Size = new System.Drawing.Size(169, 21);
             this.lblAccountSection.TabIndex = 0;
             this.lblAccountSection.Text = "Account Information";
             // 
@@ -336,7 +342,7 @@ namespace LoginApp
             this.lblUsername.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblUsername.Location = new System.Drawing.Point(20, 48);
             this.lblUsername.Name = "lblUsername";
-            this.lblUsername.Size = new System.Drawing.Size(62, 15);
+            this.lblUsername.Size = new System.Drawing.Size(64, 15);
             this.lblUsername.TabIndex = 1;
             this.lblUsername.Text = "Username";
             // 
@@ -372,7 +378,7 @@ namespace LoginApp
             this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblEmail.Location = new System.Drawing.Point(420, 48);
             this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(81, 15);
+            this.lblEmail.Size = new System.Drawing.Size(83, 15);
             this.lblEmail.TabIndex = 5;
             this.lblEmail.Text = "Email Address";
             // 
@@ -390,7 +396,7 @@ namespace LoginApp
             this.lblContact.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblContact.Location = new System.Drawing.Point(620, 48);
             this.lblContact.Name = "lblContact";
-            this.lblContact.Size = new System.Drawing.Size(94, 15);
+            this.lblContact.Size = new System.Drawing.Size(99, 15);
             this.lblContact.TabIndex = 7;
             this.lblContact.Text = "Contact Number";
             // 
@@ -408,7 +414,7 @@ namespace LoginApp
             this.lblRole.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblRole.Location = new System.Drawing.Point(820, 48);
             this.lblRole.Name = "lblRole";
-            this.lblRole.Size = new System.Drawing.Size(29, 15);
+            this.lblRole.Size = new System.Drawing.Size(32, 15);
             this.lblRole.TabIndex = 9;
             this.lblRole.Text = "Role";
             // 
@@ -423,7 +429,7 @@ namespace LoginApp
             // 
             // btnChangePassword
             // 
-            this.btnChangePassword.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnChangePassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
             this.btnChangePassword.FlatAppearance.BorderSize = 0;
             this.btnChangePassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnChangePassword.ForeColor = System.Drawing.Color.White;
@@ -457,10 +463,10 @@ namespace LoginApp
             // 
             this.lblSystemSection.AutoSize = true;
             this.lblSystemSection.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblSystemSection.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.lblSystemSection.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
             this.lblSystemSection.Location = new System.Drawing.Point(20, 12);
             this.lblSystemSection.Name = "lblSystemSection";
-            this.lblSystemSection.Size = new System.Drawing.Size(118, 21);
+            this.lblSystemSection.Size = new System.Drawing.Size(131, 21);
             this.lblSystemSection.TabIndex = 0;
             this.lblSystemSection.Text = "System Settings";
             // 
@@ -470,7 +476,7 @@ namespace LoginApp
             this.lblSystem.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblSystem.Location = new System.Drawing.Point(20, 48);
             this.lblSystem.Name = "lblSystem";
-            this.lblSystem.Size = new System.Drawing.Size(77, 15);
+            this.lblSystem.Size = new System.Drawing.Size(84, 15);
             this.lblSystem.TabIndex = 1;
             this.lblSystem.Text = "System Name";
             // 
@@ -489,7 +495,7 @@ namespace LoginApp
             this.lblLaboratory.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblLaboratory.Location = new System.Drawing.Point(220, 48);
             this.lblLaboratory.Name = "lblLaboratory";
-            this.lblLaboratory.Size = new System.Drawing.Size(97, 15);
+            this.lblLaboratory.Size = new System.Drawing.Size(103, 15);
             this.lblLaboratory.TabIndex = 3;
             this.lblLaboratory.Text = "Laboratory Name";
             // 
@@ -507,7 +513,7 @@ namespace LoginApp
             this.lblLocation.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblLocation.Location = new System.Drawing.Point(420, 48);
             this.lblLocation.Name = "lblLocation";
-            this.lblLocation.Size = new System.Drawing.Size(53, 15);
+            this.lblLocation.Size = new System.Drawing.Size(54, 15);
             this.lblLocation.TabIndex = 5;
             this.lblLocation.Text = "Location";
             // 
@@ -525,7 +531,7 @@ namespace LoginApp
             this.lblSystemContact.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblSystemContact.Location = new System.Drawing.Point(620, 48);
             this.lblSystemContact.Name = "lblSystemContact";
-            this.lblSystemContact.Size = new System.Drawing.Size(94, 15);
+            this.lblSystemContact.Size = new System.Drawing.Size(99, 15);
             this.lblSystemContact.TabIndex = 7;
             this.lblSystemContact.Text = "Contact Number";
             // 
@@ -543,7 +549,7 @@ namespace LoginApp
             this.lblSystemEmail.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblSystemEmail.Location = new System.Drawing.Point(820, 48);
             this.lblSystemEmail.Name = "lblSystemEmail";
-            this.lblSystemEmail.Size = new System.Drawing.Size(81, 15);
+            this.lblSystemEmail.Size = new System.Drawing.Size(83, 15);
             this.lblSystemEmail.TabIndex = 9;
             this.lblSystemEmail.Text = "Email Address";
             // 
@@ -574,10 +580,10 @@ namespace LoginApp
             // 
             this.lblBorrowingSection.AutoSize = true;
             this.lblBorrowingSection.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblBorrowingSection.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.lblBorrowingSection.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
             this.lblBorrowingSection.Location = new System.Drawing.Point(20, 12);
             this.lblBorrowingSection.Name = "lblBorrowingSection";
-            this.lblBorrowingSection.Size = new System.Drawing.Size(142, 21);
+            this.lblBorrowingSection.Size = new System.Drawing.Size(156, 21);
             this.lblBorrowingSection.TabIndex = 0;
             this.lblBorrowingSection.Text = "Borrowing Settings";
             // 
@@ -587,7 +593,7 @@ namespace LoginApp
             this.lblMaxQuantity.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblMaxQuantity.Location = new System.Drawing.Point(20, 48);
             this.lblMaxQuantity.Name = "lblMaxQuantity";
-            this.lblMaxQuantity.Size = new System.Drawing.Size(155, 15);
+            this.lblMaxQuantity.Size = new System.Drawing.Size(159, 15);
             this.lblMaxQuantity.TabIndex = 1;
             this.lblMaxQuantity.Text = "Maximum Borrow Quantity";
             // 
@@ -595,11 +601,6 @@ namespace LoginApp
             // 
             this.nudMaxQuantity.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.nudMaxQuantity.Location = new System.Drawing.Point(20, 70);
-            this.nudMaxQuantity.Maximum = new decimal(new int[] {
-            100,
-            0,
-            0,
-            0});
             this.nudMaxQuantity.Minimum = new decimal(new int[] {
             1,
             0,
@@ -620,7 +621,7 @@ namespace LoginApp
             this.lblBorrowPeriod.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblBorrowPeriod.Location = new System.Drawing.Point(220, 48);
             this.lblBorrowPeriod.Name = "lblBorrowPeriod";
-            this.lblBorrowPeriod.Size = new System.Drawing.Size(146, 15);
+            this.lblBorrowPeriod.Size = new System.Drawing.Size(142, 15);
             this.lblBorrowPeriod.TabIndex = 3;
             this.lblBorrowPeriod.Text = "Borrowing Period (Days)";
             // 
@@ -653,7 +654,7 @@ namespace LoginApp
             this.chkMultipleBorrow.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.chkMultipleBorrow.Location = new System.Drawing.Point(450, 58);
             this.chkMultipleBorrow.Name = "chkMultipleBorrow";
-            this.chkMultipleBorrow.Size = new System.Drawing.Size(207, 19);
+            this.chkMultipleBorrow.Size = new System.Drawing.Size(222, 19);
             this.chkMultipleBorrow.TabIndex = 5;
             this.chkMultipleBorrow.Text = "Allow Multiple Equipment Borrowing";
             this.chkMultipleBorrow.UseVisualStyleBackColor = true;
@@ -664,7 +665,7 @@ namespace LoginApp
             this.chkStaffApproval.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.chkStaffApproval.Location = new System.Drawing.Point(700, 58);
             this.chkStaffApproval.Name = "chkStaffApproval";
-            this.chkStaffApproval.Size = new System.Drawing.Size(145, 19);
+            this.chkStaffApproval.Size = new System.Drawing.Size(144, 19);
             this.chkStaffApproval.TabIndex = 6;
             this.chkStaffApproval.Text = "Require Staff Approval";
             this.chkStaffApproval.UseVisualStyleBackColor = true;
@@ -686,10 +687,10 @@ namespace LoginApp
             // 
             this.lblNotificationSection.AutoSize = true;
             this.lblNotificationSection.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblNotificationSection.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.lblNotificationSection.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
             this.lblNotificationSection.Location = new System.Drawing.Point(20, 12);
             this.lblNotificationSection.Name = "lblNotificationSection";
-            this.lblNotificationSection.Size = new System.Drawing.Size(156, 21);
+            this.lblNotificationSection.Size = new System.Drawing.Size(169, 21);
             this.lblNotificationSection.TabIndex = 0;
             this.lblNotificationSection.Text = "Notification Settings";
             // 
@@ -699,7 +700,7 @@ namespace LoginApp
             this.chkOverdueNotification.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.chkOverdueNotification.Location = new System.Drawing.Point(20, 58);
             this.chkOverdueNotification.Name = "chkOverdueNotification";
-            this.chkOverdueNotification.Size = new System.Drawing.Size(155, 19);
+            this.chkOverdueNotification.Size = new System.Drawing.Size(209, 19);
             this.chkOverdueNotification.TabIndex = 1;
             this.chkOverdueNotification.Text = "Notify when equipment is overdue";
             this.chkOverdueNotification.UseVisualStyleBackColor = true;
@@ -710,7 +711,7 @@ namespace LoginApp
             this.chkReturnedNotification.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.chkReturnedNotification.Location = new System.Drawing.Point(280, 58);
             this.chkReturnedNotification.Name = "chkReturnedNotification";
-            this.chkReturnedNotification.Size = new System.Drawing.Size(155, 19);
+            this.chkReturnedNotification.Size = new System.Drawing.Size(211, 19);
             this.chkReturnedNotification.TabIndex = 2;
             this.chkReturnedNotification.Text = "Notify when equipment is returned";
             this.chkReturnedNotification.UseVisualStyleBackColor = true;
@@ -721,7 +722,7 @@ namespace LoginApp
             this.chkDamagedNotification.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.chkDamagedNotification.Location = new System.Drawing.Point(550, 58);
             this.chkDamagedNotification.Name = "chkDamagedNotification";
-            this.chkDamagedNotification.Size = new System.Drawing.Size(155, 19);
+            this.chkDamagedNotification.Size = new System.Drawing.Size(216, 19);
             this.chkDamagedNotification.TabIndex = 3;
             this.chkDamagedNotification.Text = "Notify when equipment is damaged";
             this.chkDamagedNotification.UseVisualStyleBackColor = true;
@@ -753,10 +754,10 @@ namespace LoginApp
             // 
             this.lblDataSection.AutoSize = true;
             this.lblDataSection.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblDataSection.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.lblDataSection.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
             this.lblDataSection.Location = new System.Drawing.Point(20, 12);
             this.lblDataSection.Name = "lblDataSection";
-            this.lblDataSection.Size = new System.Drawing.Size(125, 21);
+            this.lblDataSection.Size = new System.Drawing.Size(152, 21);
             this.lblDataSection.TabIndex = 0;
             this.lblDataSection.Text = "Data Management";
             // 
@@ -764,16 +765,16 @@ namespace LoginApp
             // 
             this.lblDataDescription.AutoSize = true;
             this.lblDataDescription.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            this.lblDataDescription.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblDataDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
             this.lblDataDescription.Location = new System.Drawing.Point(20, 48);
             this.lblDataDescription.Name = "lblDataDescription";
-            this.lblDataDescription.Size = new System.Drawing.Size(220, 15);
+            this.lblDataDescription.Size = new System.Drawing.Size(241, 15);
             this.lblDataDescription.TabIndex = 1;
             this.lblDataDescription.Text = "Create a backup or restore your system data.";
             // 
             // btnBackup
             // 
-            this.btnBackup.BackColor = System.Drawing.Color.FromArgb(22, 163, 74);
+            this.btnBackup.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(163)))), ((int)(((byte)(74)))));
             this.btnBackup.FlatAppearance.BorderSize = 0;
             this.btnBackup.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBackup.ForeColor = System.Drawing.Color.White;
@@ -786,7 +787,7 @@ namespace LoginApp
             // 
             // btnRestore
             // 
-            this.btnRestore.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnRestore.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
             this.btnRestore.FlatAppearance.BorderSize = 0;
             this.btnRestore.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRestore.ForeColor = System.Drawing.Color.White;
@@ -799,7 +800,7 @@ namespace LoginApp
             // 
             // btnReset
             // 
-            this.btnReset.BackColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.btnReset.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
             this.btnReset.FlatAppearance.BorderSize = 0;
             this.btnReset.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReset.ForeColor = System.Drawing.Color.White;
@@ -812,7 +813,7 @@ namespace LoginApp
             // 
             // btnSave
             // 
-            this.btnSave.BackColor = System.Drawing.Color.FromArgb(22, 163, 74);
+            this.btnSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(163)))), ((int)(((byte)(74)))));
             this.btnSave.FlatAppearance.BorderSize = 0;
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.ForeColor = System.Drawing.Color.White;
@@ -837,10 +838,10 @@ namespace LoginApp
             // 
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
             this.lblTitle.Location = new System.Drawing.Point(25, 22);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(94, 32);
+            this.lblTitle.Size = new System.Drawing.Size(106, 32);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Settings";
             // 
@@ -848,7 +849,7 @@ namespace LoginApp
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.ClientSize = new System.Drawing.Size(1325, 800);
             this.Controls.Add(this.mainPanel);
             this.Controls.Add(this.sidebar);
