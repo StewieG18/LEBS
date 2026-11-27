@@ -570,5 +570,12 @@ namespace LoginApp
         {
 
         }
+
+        private void btnUserMng_Click(object sender, EventArgs e)
+        {
+            Form10 usermng = new Form10();
+            usermng.Show();
+            this.Hide();
+        }
     }
 }

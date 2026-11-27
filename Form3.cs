@@ -90,7 +90,6 @@ namespace LoginApp
 
             // Hide the old separate Return button.
             // Borrow and Return are now combined in Form6.
-            btnReturn.Visible = false;
 
             btnLogout.Location = new System.Drawing.Point(10, 710);
             btnLogout.Size = new System.Drawing.Size(195, 43);
@@ -556,6 +555,20 @@ namespace LoginApp
         {
             Form9 settings = new Form9();
             settings.Show();
+            this.Hide();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Form10 usermanagement = new Form10();
+            usermanagement.Show();
+            this.Hide();
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            Form10 usermng = new Form10();
+            usermng.Show();
             this.Hide();
         }
     }

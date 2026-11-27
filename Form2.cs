@@ -353,5 +353,12 @@ namespace LoginApp
 
             return "?";
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Form10 usermng = new Form10();
+            usermng.Show();
+            this.Hide();
+        }
     }
 }

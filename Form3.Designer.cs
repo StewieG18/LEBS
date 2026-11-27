@@ -17,8 +17,8 @@
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.sidebar = new System.Windows.Forms.Panel();
             this.lblSystemName = new System.Windows.Forms.Label();
             this.lblSubtitle = new System.Windows.Forms.Label();
@@ -27,7 +27,6 @@
             this.btnStaff = new System.Windows.Forms.Button();
             this.btnEquipment = new System.Windows.Forms.Button();
             this.btnBorrow = new System.Windows.Forms.Button();
-            this.btnReturn = new System.Windows.Forms.Button();
             this.btnReports = new System.Windows.Forms.Button();
             this.btnSettings = new System.Windows.Forms.Button();
             this.btnLogout = new System.Windows.Forms.Button();
@@ -73,6 +72,7 @@
             this.Email = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.headerPanel = new System.Windows.Forms.Panel();
             this.lblTitle = new System.Windows.Forms.Label();
+            this.btnUserMng = new System.Windows.Forms.Button();
             this.sidebar.SuspendLayout();
             this.mainPanel.SuspendLayout();
             this.contentPanel.SuspendLayout();
@@ -85,6 +85,7 @@
             // sidebar
             // 
             this.sidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
+            this.sidebar.Controls.Add(this.btnUserMng);
             this.sidebar.Controls.Add(this.lblSystemName);
             this.sidebar.Controls.Add(this.lblSubtitle);
             this.sidebar.Controls.Add(this.btnDashboard);
@@ -92,7 +93,6 @@
             this.sidebar.Controls.Add(this.btnStaff);
             this.sidebar.Controls.Add(this.btnEquipment);
             this.sidebar.Controls.Add(this.btnBorrow);
-            this.sidebar.Controls.Add(this.btnReturn);
             this.sidebar.Controls.Add(this.btnReports);
             this.sidebar.Controls.Add(this.btnSettings);
             this.sidebar.Controls.Add(this.btnLogout);
@@ -202,29 +202,13 @@
             this.btnBorrow.UseVisualStyleBackColor = false;
             this.btnBorrow.Click += new System.EventHandler(this.btnBorrow_Click);
             // 
-            // btnReturn
-            // 
-            this.btnReturn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
-            this.btnReturn.FlatAppearance.BorderSize = 0;
-            this.btnReturn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReturn.ForeColor = System.Drawing.Color.White;
-            this.btnReturn.Location = new System.Drawing.Point(9, 321);
-            this.btnReturn.Name = "btnReturn";
-            this.btnReturn.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.btnReturn.Size = new System.Drawing.Size(167, 37);
-            this.btnReturn.TabIndex = 7;
-            this.btnReturn.Text = "↙   Return Equipment";
-            this.btnReturn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnReturn.UseVisualStyleBackColor = false;
-            this.btnReturn.Click += new System.EventHandler(this.btnReturn_Click);
-            // 
             // btnReports
             // 
             this.btnReports.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
             this.btnReports.FlatAppearance.BorderSize = 0;
             this.btnReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReports.ForeColor = System.Drawing.Color.White;
-            this.btnReports.Location = new System.Drawing.Point(9, 363);
+            this.btnReports.Location = new System.Drawing.Point(9, 321);
             this.btnReports.Name = "btnReports";
             this.btnReports.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.btnReports.Size = new System.Drawing.Size(167, 37);
@@ -240,7 +224,7 @@
             this.btnSettings.FlatAppearance.BorderSize = 0;
             this.btnSettings.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSettings.ForeColor = System.Drawing.Color.White;
-            this.btnSettings.Location = new System.Drawing.Point(9, 406);
+            this.btnSettings.Location = new System.Drawing.Point(9, 407);
             this.btnSettings.Name = "btnSettings";
             this.btnSettings.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.btnSettings.Size = new System.Drawing.Size(167, 37);
@@ -367,7 +351,7 @@
             this.lblStudentID.AutoSize = true;
             this.lblStudentID.Location = new System.Drawing.Point(17, 13);
             this.lblStudentID.Name = "lblStudentID";
-            this.lblStudentID.Size = new System.Drawing.Size(58, 13);
+            this.lblStudentID.Size = new System.Drawing.Size(62, 15);
             this.lblStudentID.TabIndex = 0;
             this.lblStudentID.Text = "Student ID";
             // 
@@ -375,7 +359,7 @@
             // 
             this.txtStudentID.Location = new System.Drawing.Point(17, 33);
             this.txtStudentID.Name = "txtStudentID";
-            this.txtStudentID.Size = new System.Drawing.Size(155, 20);
+            this.txtStudentID.Size = new System.Drawing.Size(155, 23);
             this.txtStudentID.TabIndex = 0;
             // 
             // lblFirstName
@@ -383,7 +367,7 @@
             this.lblFirstName.AutoSize = true;
             this.lblFirstName.Location = new System.Drawing.Point(189, 13);
             this.lblFirstName.Name = "lblFirstName";
-            this.lblFirstName.Size = new System.Drawing.Size(57, 13);
+            this.lblFirstName.Size = new System.Drawing.Size(64, 15);
             this.lblFirstName.TabIndex = 1;
             this.lblFirstName.Text = "First Name";
             // 
@@ -391,7 +375,7 @@
             // 
             this.txtFirstName.Location = new System.Drawing.Point(189, 33);
             this.txtFirstName.Name = "txtFirstName";
-            this.txtFirstName.Size = new System.Drawing.Size(155, 20);
+            this.txtFirstName.Size = new System.Drawing.Size(155, 23);
             this.txtFirstName.TabIndex = 1;
             // 
             // lblLastName
@@ -399,7 +383,7 @@
             this.lblLastName.AutoSize = true;
             this.lblLastName.Location = new System.Drawing.Point(360, 13);
             this.lblLastName.Name = "lblLastName";
-            this.lblLastName.Size = new System.Drawing.Size(58, 13);
+            this.lblLastName.Size = new System.Drawing.Size(63, 15);
             this.lblLastName.TabIndex = 2;
             this.lblLastName.Text = "Last Name";
             // 
@@ -407,7 +391,7 @@
             // 
             this.txtLastName.Location = new System.Drawing.Point(360, 33);
             this.txtLastName.Name = "txtLastName";
-            this.txtLastName.Size = new System.Drawing.Size(155, 20);
+            this.txtLastName.Size = new System.Drawing.Size(155, 23);
             this.txtLastName.TabIndex = 2;
             // 
             // lblMiddleName
@@ -415,7 +399,7 @@
             this.lblMiddleName.AutoSize = true;
             this.lblMiddleName.Location = new System.Drawing.Point(531, 13);
             this.lblMiddleName.Name = "lblMiddleName";
-            this.lblMiddleName.Size = new System.Drawing.Size(69, 13);
+            this.lblMiddleName.Size = new System.Drawing.Size(79, 15);
             this.lblMiddleName.TabIndex = 3;
             this.lblMiddleName.Text = "Middle Name";
             // 
@@ -423,7 +407,7 @@
             // 
             this.txtMiddleName.Location = new System.Drawing.Point(531, 33);
             this.txtMiddleName.Name = "txtMiddleName";
-            this.txtMiddleName.Size = new System.Drawing.Size(155, 20);
+            this.txtMiddleName.Size = new System.Drawing.Size(155, 23);
             this.txtMiddleName.TabIndex = 3;
             // 
             // lblCourse
@@ -431,7 +415,7 @@
             this.lblCourse.AutoSize = true;
             this.lblCourse.Location = new System.Drawing.Point(703, 13);
             this.lblCourse.Name = "lblCourse";
-            this.lblCourse.Size = new System.Drawing.Size(40, 13);
+            this.lblCourse.Size = new System.Drawing.Size(44, 15);
             this.lblCourse.TabIndex = 4;
             this.lblCourse.Text = "Course";
             // 
@@ -439,7 +423,7 @@
             // 
             this.txtCourse.Location = new System.Drawing.Point(703, 33);
             this.txtCourse.Name = "txtCourse";
-            this.txtCourse.Size = new System.Drawing.Size(155, 20);
+            this.txtCourse.Size = new System.Drawing.Size(155, 23);
             this.txtCourse.TabIndex = 4;
             // 
             // lblYearLevel
@@ -447,7 +431,7 @@
             this.lblYearLevel.AutoSize = true;
             this.lblYearLevel.Location = new System.Drawing.Point(17, 74);
             this.lblYearLevel.Name = "lblYearLevel";
-            this.lblYearLevel.Size = new System.Drawing.Size(58, 13);
+            this.lblYearLevel.Size = new System.Drawing.Size(59, 15);
             this.lblYearLevel.TabIndex = 5;
             this.lblYearLevel.Text = "Year Level";
             // 
@@ -455,7 +439,7 @@
             // 
             this.txtYearLevel.Location = new System.Drawing.Point(17, 94);
             this.txtYearLevel.Name = "txtYearLevel";
-            this.txtYearLevel.Size = new System.Drawing.Size(155, 20);
+            this.txtYearLevel.Size = new System.Drawing.Size(155, 23);
             this.txtYearLevel.TabIndex = 5;
             // 
             // lblSection
@@ -463,7 +447,7 @@
             this.lblSection.AutoSize = true;
             this.lblSection.Location = new System.Drawing.Point(189, 74);
             this.lblSection.Name = "lblSection";
-            this.lblSection.Size = new System.Drawing.Size(43, 13);
+            this.lblSection.Size = new System.Drawing.Size(46, 15);
             this.lblSection.TabIndex = 6;
             this.lblSection.Text = "Section";
             // 
@@ -471,7 +455,7 @@
             // 
             this.txtSection.Location = new System.Drawing.Point(189, 94);
             this.txtSection.Name = "txtSection";
-            this.txtSection.Size = new System.Drawing.Size(155, 20);
+            this.txtSection.Size = new System.Drawing.Size(155, 23);
             this.txtSection.TabIndex = 6;
             // 
             // lblContact
@@ -479,7 +463,7 @@
             this.lblContact.AutoSize = true;
             this.lblContact.Location = new System.Drawing.Point(360, 74);
             this.lblContact.Name = "lblContact";
-            this.lblContact.Size = new System.Drawing.Size(84, 13);
+            this.lblContact.Size = new System.Drawing.Size(96, 15);
             this.lblContact.TabIndex = 7;
             this.lblContact.Text = "Contact Number";
             // 
@@ -487,7 +471,7 @@
             // 
             this.txtContact.Location = new System.Drawing.Point(360, 94);
             this.txtContact.Name = "txtContact";
-            this.txtContact.Size = new System.Drawing.Size(155, 20);
+            this.txtContact.Size = new System.Drawing.Size(155, 23);
             this.txtContact.TabIndex = 7;
             // 
             // lblEmail
@@ -495,7 +479,7 @@
             this.lblEmail.AutoSize = true;
             this.lblEmail.Location = new System.Drawing.Point(531, 74);
             this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(73, 13);
+            this.lblEmail.Size = new System.Drawing.Size(81, 15);
             this.lblEmail.TabIndex = 8;
             this.lblEmail.Text = "Email Address";
             // 
@@ -503,7 +487,7 @@
             // 
             this.txtEmail.Location = new System.Drawing.Point(531, 94);
             this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Size = new System.Drawing.Size(326, 20);
+            this.txtEmail.Size = new System.Drawing.Size(326, 23);
             this.txtEmail.TabIndex = 8;
             // 
             // btnAdd
@@ -576,14 +560,14 @@
             this.dgvStudents.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvStudents.BackgroundColor = System.Drawing.Color.White;
             this.dgvStudents.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvStudents.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvStudents.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.dgvStudents.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.StudentID,
             this.FirstName,
@@ -594,14 +578,14 @@
             this.Section,
             this.Contact,
             this.Email});
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9F);
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(234)))), ((int)(((byte)(254)))));
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvStudents.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(234)))), ((int)(((byte)(254)))));
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvStudents.DefaultCellStyle = dataGridViewCellStyle6;
             this.dgvStudents.EnableHeadersVisualStyles = false;
             this.dgvStudents.Location = new System.Drawing.Point(21, 446);
             this.dgvStudents.MultiSelect = false;
@@ -696,16 +680,29 @@
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Student Registration";
             // 
+            // btnUserMng
+            // 
+            this.btnUserMng.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
+            this.btnUserMng.FlatAppearance.BorderSize = 0;
+            this.btnUserMng.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUserMng.ForeColor = System.Drawing.Color.White;
+            this.btnUserMng.Location = new System.Drawing.Point(0, 364);
+            this.btnUserMng.Name = "btnUserMng";
+            this.btnUserMng.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnUserMng.Size = new System.Drawing.Size(195, 43);
+            this.btnUserMng.TabIndex = 15;
+            this.btnUserMng.Text = "♙   Users Management";
+            this.btnUserMng.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnUserMng.UseVisualStyleBackColor = false;
+            // 
             // Form3
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1325, 800);
-            this.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.MinimumSize = new System.Drawing.Size(1100, 700);
-            this.WindowState = System.Windows.Forms.FormWindowState.Normal;
             this.Controls.Add(this.mainPanel);
             this.Controls.Add(this.sidebar);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.MinimumSize = new System.Drawing.Size(1100, 700);
             this.Name = "Form3";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -735,7 +732,6 @@
         private System.Windows.Forms.Button btnStaff;
         private System.Windows.Forms.Button btnEquipment;
         private System.Windows.Forms.Button btnBorrow;
-        private System.Windows.Forms.Button btnReturn;
         private System.Windows.Forms.Button btnReports;
         private System.Windows.Forms.Button btnSettings;
         private System.Windows.Forms.Button btnLogout;
@@ -790,5 +786,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Section;
         private System.Windows.Forms.DataGridViewTextBoxColumn Contact;
         private System.Windows.Forms.DataGridViewTextBoxColumn Email;
+        private System.Windows.Forms.Button btnUserMng;
     }
 }

@@ -19,6 +19,7 @@ namespace LoginApp
         private void InitializeComponent()
         {
             this.sidebar = new System.Windows.Forms.Panel();
+            this.btnUserMng = new System.Windows.Forms.Button();
             this.lblSystemName = new System.Windows.Forms.Label();
             this.lblSidebarSubtitle = new System.Windows.Forms.Label();
             this.btnDashboard = new System.Windows.Forms.Button();
@@ -95,6 +96,7 @@ namespace LoginApp
             // sidebar
             // 
             this.sidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
+            this.sidebar.Controls.Add(this.btnUserMng);
             this.sidebar.Controls.Add(this.lblSystemName);
             this.sidebar.Controls.Add(this.lblSidebarSubtitle);
             this.sidebar.Controls.Add(this.btnDashboard);
@@ -110,6 +112,22 @@ namespace LoginApp
             this.sidebar.Name = "sidebar";
             this.sidebar.Size = new System.Drawing.Size(225, 800);
             this.sidebar.TabIndex = 0;
+            // 
+            // btnUserMng
+            // 
+            this.btnUserMng.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
+            this.btnUserMng.FlatAppearance.BorderSize = 0;
+            this.btnUserMng.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUserMng.ForeColor = System.Drawing.Color.White;
+            this.btnUserMng.Location = new System.Drawing.Point(10, 419);
+            this.btnUserMng.Name = "btnUserMng";
+            this.btnUserMng.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnUserMng.Size = new System.Drawing.Size(195, 43);
+            this.btnUserMng.TabIndex = 11;
+            this.btnUserMng.Text = "♙   Users Management";
+            this.btnUserMng.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnUserMng.UseVisualStyleBackColor = false;
+            this.btnUserMng.Click += new System.EventHandler(this.button1_Click);
             // 
             // lblSystemName
             // 
@@ -233,7 +251,7 @@ namespace LoginApp
             this.btnSettings.FlatAppearance.BorderSize = 0;
             this.btnSettings.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSettings.ForeColor = System.Drawing.Color.White;
-            this.btnSettings.Location = new System.Drawing.Point(10, 419);
+            this.btnSettings.Location = new System.Drawing.Point(10, 468);
             this.btnSettings.Name = "btnSettings";
             this.btnSettings.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
             this.btnSettings.Size = new System.Drawing.Size(195, 43);
@@ -924,5 +942,6 @@ namespace LoginApp
         private System.Windows.Forms.Button btnRestore;
         private System.Windows.Forms.Button btnReset;
         private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.Button btnUserMng;
     }
 }

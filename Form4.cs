@@ -474,5 +474,12 @@ namespace LoginApp
             settings.Show();
             this.Hide();
         }
+
+        private void btnUserMng_Click(object sender, EventArgs e)
+        {
+            Form10 usermng = new Form10();
+            usermng.Show();
+            this.Hide();
+        }
     }
 }

@@ -130,7 +130,7 @@
             this.lblEmail.Name = "lblEmail";
             this.lblEmail.Size = new System.Drawing.Size(83, 15);
             this.lblEmail.TabIndex = 5;
-            this.lblEmail.Text = "Email Address";
+            this.lblEmail.Text = "Username";
             // 
             // txtEmail
             // 
