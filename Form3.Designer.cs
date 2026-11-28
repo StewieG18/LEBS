@@ -17,9 +17,10 @@
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.sidebar = new System.Windows.Forms.Panel();
+            this.btnUserMng = new System.Windows.Forms.Button();
             this.lblSystemName = new System.Windows.Forms.Label();
             this.lblSubtitle = new System.Windows.Forms.Label();
             this.btnDashboard = new System.Windows.Forms.Button();
@@ -72,7 +73,6 @@
             this.Email = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.headerPanel = new System.Windows.Forms.Panel();
             this.lblTitle = new System.Windows.Forms.Label();
-            this.btnUserMng = new System.Windows.Forms.Button();
             this.sidebar.SuspendLayout();
             this.mainPanel.SuspendLayout();
             this.contentPanel.SuspendLayout();
@@ -101,6 +101,22 @@
             this.sidebar.Name = "sidebar";
             this.sidebar.Size = new System.Drawing.Size(193, 800);
             this.sidebar.TabIndex = 1;
+            // 
+            // btnUserMng
+            // 
+            this.btnUserMng.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
+            this.btnUserMng.FlatAppearance.BorderSize = 0;
+            this.btnUserMng.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUserMng.ForeColor = System.Drawing.Color.White;
+            this.btnUserMng.Location = new System.Drawing.Point(10, 419);
+            this.btnUserMng.Name = "btnUserMng";
+            this.btnUserMng.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnUserMng.Size = new System.Drawing.Size(195, 43);
+            this.btnUserMng.TabIndex = 15;
+            this.btnUserMng.Text = "♙   Users Management";
+            this.btnUserMng.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnUserMng.UseVisualStyleBackColor = false;
+            this.btnUserMng.Click += new System.EventHandler(this.btnUserMng_Click);
             // 
             // lblSystemName
             // 
@@ -224,7 +240,7 @@
             this.btnSettings.FlatAppearance.BorderSize = 0;
             this.btnSettings.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSettings.ForeColor = System.Drawing.Color.White;
-            this.btnSettings.Location = new System.Drawing.Point(9, 407);
+            this.btnSettings.Location = new System.Drawing.Point(10, 468);
             this.btnSettings.Name = "btnSettings";
             this.btnSettings.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.btnSettings.Size = new System.Drawing.Size(167, 37);
@@ -560,14 +576,14 @@
             this.dgvStudents.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvStudents.BackgroundColor = System.Drawing.Color.White;
             this.dgvStudents.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 9F);
-            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvStudents.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvStudents.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dgvStudents.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.StudentID,
             this.FirstName,
@@ -578,14 +594,14 @@
             this.Section,
             this.Contact,
             this.Email});
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 9F);
-            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(234)))), ((int)(((byte)(254)))));
-            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvStudents.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(234)))), ((int)(((byte)(254)))));
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvStudents.DefaultCellStyle = dataGridViewCellStyle4;
             this.dgvStudents.EnableHeadersVisualStyles = false;
             this.dgvStudents.Location = new System.Drawing.Point(21, 446);
             this.dgvStudents.MultiSelect = false;
@@ -679,21 +695,6 @@
             this.lblTitle.Size = new System.Drawing.Size(248, 32);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Student Registration";
-            // 
-            // btnUserMng
-            // 
-            this.btnUserMng.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
-            this.btnUserMng.FlatAppearance.BorderSize = 0;
-            this.btnUserMng.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnUserMng.ForeColor = System.Drawing.Color.White;
-            this.btnUserMng.Location = new System.Drawing.Point(0, 364);
-            this.btnUserMng.Name = "btnUserMng";
-            this.btnUserMng.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.btnUserMng.Size = new System.Drawing.Size(195, 43);
-            this.btnUserMng.TabIndex = 15;
-            this.btnUserMng.Text = "♙   Users Management";
-            this.btnUserMng.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnUserMng.UseVisualStyleBackColor = false;
             // 
             // Form3
             // 

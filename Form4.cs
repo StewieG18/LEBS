@@ -8,6 +8,9 @@ namespace LoginApp
 {
     public partial class Form4 : Form
     {
+        // Prevents loading the grid from filling the input fields.
+        private bool suppressSelectionFill = false;
+
         public Form4()
         {
             InitializeComponent();
@@ -43,12 +46,18 @@ namespace LoginApp
 
             dgvStaff.SelectionChanged += dgvStaff_SelectionChanged;
 
+            // Only fill the inputs after the user selects a row.
+            dgvStaff.CellClick += dgvStaff_CellClick;
+            dgvStaff.KeyUp += dgvStaff_KeyUp;
+
             LoadStaff();
         }
 
         // LOAD STAFF RECORDS
         private void LoadStaff(string searchText = "")
         {
+            suppressSelectionFill = true;
+
             try
             {
                 using (SQLiteConnection connection =
@@ -93,6 +102,15 @@ namespace LoginApp
                     "Database Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+            }
+            finally
+            {
+                ClearInputs();
+
+                // Stay suppressed until the user picks a row. DataGridView
+                // raises SelectionChanged when it first displays, which
+                // would otherwise fill the empty inputs.
+                suppressSelectionFill = true;
             }
         }
 
@@ -348,6 +366,12 @@ namespace LoginApp
         // CLEAR INPUT FIELDS
         private void ClearFields()
         {
+            ClearInputs();
+            txtSearch.Clear();
+        }
+
+        private void ClearInputs()
+        {
             txtStaffID.Clear();
             txtFirstName.Clear();
             txtLastName.Clear();
@@ -356,15 +380,82 @@ namespace LoginApp
             txtDepartment.Clear();
             txtContact.Clear();
             txtEmail.Clear();
-            txtSearch.Clear();
 
             dgvStaff.ClearSelection();
             dgvStaff.CurrentCell = null;
+
+            // Only the ID field is auto-filled for a new record.
+            txtStaffID.Text = GetNextStaffNumber();
+        }
+
+        private string GetNextStaffNumber()
+        {
+            string prefix = "STF-";
+            int digits = 3;
+            int lastNumber = 0;
+
+            try
+            {
+                using (SQLiteConnection connection =
+                    DatabaseHelper.GetConnection())
+                {
+                    connection.Open();
+
+                    using (SQLiteCommand command =
+                        new SQLiteCommand(
+                            "SELECT StaffNumber FROM Staff " +
+                            "ORDER BY StaffID DESC LIMIT 1",
+                            connection))
+                    {
+                        object result = command.ExecuteScalar();
+
+                        if (result != null && result != DBNull.Value)
+                        {
+                            string last = result.ToString();
+                            int dash = last.LastIndexOf('-');
+
+                            if (dash >= 0)
+                            {
+                                prefix = last.Substring(0, dash + 1);
+
+                                string suffix = last.Substring(dash + 1);
+                                if (suffix.Length > 0)
+                                    digits = suffix.Length;
+
+                                int.TryParse(suffix, out lastNumber);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // Keep the default prefix if the database is unavailable.
+            }
+
+            return prefix + (lastNumber + 1).ToString("D" + digits);
+        }
+
+        private void dgvStaff_CellClick(
+            object sender, DataGridViewCellEventArgs e)
+        {
+            suppressSelectionFill = false;
+            dgvStaff_SelectionChanged(sender, e);
+        }
+
+        private void dgvStaff_KeyUp(
+            object sender, KeyEventArgs e)
+        {
+            suppressSelectionFill = false;
+            dgvStaff_SelectionChanged(sender, e);
         }
 
         // FILL INPUTS WHEN A ROW IS SELECTED
         private void dgvStaff_SelectionChanged(object sender, EventArgs e)
         {
+            if (suppressSelectionFill)
+                return;
+
             if (dgvStaff.SelectedRows.Count > 0)
             {
                 DataGridViewRow row = dgvStaff.SelectedRows[0];

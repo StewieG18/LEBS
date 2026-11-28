@@ -8,6 +8,9 @@ namespace LoginApp
 {
     public partial class Form5 : Form
     {
+        // Prevents loading the grid from filling the input fields.
+        private bool suppressSelectionFill = false;
+
         public Form5()
         {
             InitializeComponent();
@@ -46,6 +49,10 @@ namespace LoginApp
 
             dgvEquipment.SelectionChanged += dgvEquipment_SelectionChanged;
 
+            // Only fill the inputs after the user selects a row.
+            dgvEquipment.CellClick += dgvEquipment_CellClick;
+            dgvEquipment.KeyUp += dgvEquipment_KeyUp;
+
             LoadEquipment();
         }
 
@@ -55,6 +62,8 @@ namespace LoginApp
 
         private void LoadEquipment(string search = "")
         {
+            suppressSelectionFill = true;
+
             try
             {
                 using (SQLiteConnection connection =
@@ -107,6 +116,15 @@ namespace LoginApp
                     "Database Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+            }
+            finally
+            {
+                ClearInputs();
+
+                // Stay suppressed until the user picks a row. DataGridView
+                // raises SelectionChanged when it first displays, which
+                // would otherwise fill the empty inputs.
+                suppressSelectionFill = true;
             }
         }
 
@@ -424,28 +442,101 @@ namespace LoginApp
 
         private void ClearFields()
         {
+            ClearInputs();
+            txtSearch.Clear();
+        }
+
+        private void ClearInputs()
+        {
             txtEquipmentID.Clear();
             txtEquipmentName.Clear();
             txtDescription.Clear();
             txtQuantity.Clear();
             txtAvailableQuantity.Clear();
             txtLocation.Clear();
-            txtSearch.Clear();
 
             cmbCategory.SelectedIndex = -1;
             cmbCondition.SelectedIndex = -1;
 
             dgvEquipment.ClearSelection();
             dgvEquipment.CurrentCell = null;
+
+            // Only the ID field is auto-filled for a new record.
+            txtEquipmentID.Text = GetNextEquipmentCode();
+        }
+
+        private string GetNextEquipmentCode()
+        {
+            string prefix = "EQ-";
+            int digits = 3;
+            int lastNumber = 0;
+
+            try
+            {
+                using (SQLiteConnection connection =
+                    DatabaseHelper.GetConnection())
+                {
+                    connection.Open();
+
+                    using (SQLiteCommand command =
+                        new SQLiteCommand(
+                            "SELECT EquipmentCode FROM Equipment " +
+                            "ORDER BY EquipmentID DESC LIMIT 1",
+                            connection))
+                    {
+                        object result = command.ExecuteScalar();
+
+                        if (result != null && result != DBNull.Value)
+                        {
+                            string last = result.ToString();
+                            int dash = last.LastIndexOf('-');
+
+                            if (dash >= 0)
+                            {
+                                prefix = last.Substring(0, dash + 1);
+
+                                string suffix = last.Substring(dash + 1);
+                                if (suffix.Length > 0)
+                                    digits = suffix.Length;
+
+                                int.TryParse(suffix, out lastNumber);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // Keep the default prefix if the database is unavailable.
+            }
+
+            return prefix + (lastNumber + 1).ToString("D" + digits);
         }
 
         // =====================================
         // SELECT EQUIPMENT FROM DATAGRIDVIEW
         // =====================================
 
+        private void dgvEquipment_CellClick(
+            object sender, DataGridViewCellEventArgs e)
+        {
+            suppressSelectionFill = false;
+            dgvEquipment_SelectionChanged(sender, e);
+        }
+
+        private void dgvEquipment_KeyUp(
+            object sender, KeyEventArgs e)
+        {
+            suppressSelectionFill = false;
+            dgvEquipment_SelectionChanged(sender, e);
+        }
+
         private void dgvEquipment_SelectionChanged(
             object sender, EventArgs e)
         {
+            if (suppressSelectionFill)
+                return;
+
             if (dgvEquipment.SelectedRows.Count == 0)
                 return;
 

@@ -1,4 +1,6 @@
-﻿using System;
+﻿
+using System;
+using System.Data.SQLite;
 using System.Windows.Forms;
 
 namespace LoginApp
@@ -9,54 +11,192 @@ namespace LoginApp
         {
             InitializeComponent();
 
-            if (DatabaseHelper.TestConnection())
+            this.Shown += Form1_Shown;
+        }
+
+        private void Form1_Shown(object sender, EventArgs e)
+        {
+            try
             {
-                MessageBox.Show(
-                    "Database connected successfully!",
-                    "LEBS Database"
-                );
+                if (!DatabaseHelper.TestConnection())
+                {
+                    MessageBox.Show(
+                        "Database connection failed. Please check LEBS.db.",
+                        "Database Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
+                    );
+
+                    this.Close();
+                    return;
+                }
+
+                if (!HasAdminAccount())
+                {
+                    using (AdminSetupForm setupForm = new AdminSetupForm())
+                    {
+                        DialogResult result = setupForm.ShowDialog();
+
+                        if (result != DialogResult.OK)
+                        {
+                            this.Close();
+                            return;
+                        }
+                    }
+
+                    if (!HasAdminAccount())
+                    {
+                        MessageBox.Show(
+                            "Admin account was not created. Please try again."
+                        );
+
+                        this.Close();
+                        return;
+                    }
+                }
             }
-            else
+            catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Database connection failed. Please check LEBS.db.",
-                    "Database Error"
+                    "Startup error: " + ex.Message,
+                    "LEBS Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
                 );
+
+                this.Close();
+            }
+        }
+
+        private bool HasAdminAccount()
+        {
+            using (SQLiteConnection connection =
+                DatabaseHelper.GetConnection())
+            {
+                connection.Open();
+
+                string query =
+                    "SELECT COUNT(*) FROM Users WHERE Role = 'Admin'";
+
+                using (SQLiteCommand command =
+                    new SQLiteCommand(query, connection))
+                {
+                    int count = Convert.ToInt32(command.ExecuteScalar());
+                    return count > 0;
+                }
             }
         }
 
         private void btnSignIn_Click(object sender, EventArgs e)
         {
-            string email = txtEmail.Text.Trim();
+            string username = txtEmail.Text.Trim();
             string password = txtPassword.Text;
 
-            if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+            if (string.IsNullOrWhiteSpace(username) ||
+                string.IsNullOrWhiteSpace(password))
             {
-                MessageBox.Show("Please enter both email address and password.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Please enter your username and password.",
+                    "Validation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
                 return;
             }
 
-            // Example login verification logic
-            if (email == "admin@lebs.edu" && password == "password123")
+            try
             {
-                MessageBox.Show("Welcome back to LEBS!", "Login Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            else
-            {
-                MessageBox.Show("Invalid email address or password.", "Authentication Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                using (SQLiteConnection connection =
+                    DatabaseHelper.GetConnection())
+                {
+                    connection.Open();
+
+                    string query = @"
+                        SELECT PasswordHash, FullName, Role
+                        FROM Users
+                        WHERE Username = @Username
+                        AND IsActive = 1
+                        LIMIT 1";
+
+                    using (SQLiteCommand command =
+                        new SQLiteCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue(
+                            "@Username", username);
+
+                        using (SQLiteDataReader reader =
+                            command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                string storedHash =
+                                    reader["PasswordHash"].ToString();
+
+                                string fullName =
+                                    reader["FullName"].ToString();
+
+                                string role =
+                                    reader["Role"].ToString();
+
+                                if (PasswordHelper.VerifyPassword(
+                                    password, storedHash))
+                                {
+                                    MessageBox.Show(
+                                        "Welcome back, " + fullName + "!",
+                                        "Login Successful",
+                                        MessageBoxButtons.OK,
+                                        MessageBoxIcon.Information
+                                    );
+
+                                    Form2 dashboard = new Form2();
+                                    dashboard.Show();
+                                    this.Hide();
+
+                                    return;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                MessageBox.Show(
+                    "Invalid username or password.",
+                    "Authentication Failed",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+
                 txtPassword.Clear();
                 txtPassword.Focus();
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Login error: " + ex.Message,
+                    "Database Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
         }
 
-        private void lnkForgot_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        private void lnkForgot_LinkClicked(
+            object sender, LinkLabelLinkClickedEventArgs e)
         {
-            MessageBox.Show("Password reset link will be sent to your email.", "Forgot Password", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(
+                "Please contact your system administrator.",
+                "Forgot Password"
+            );
         }
 
-        private void lnkCreateAccount_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        private void lnkCreateAccount_LinkClicked(
+            object sender, LinkLabelLinkClickedEventArgs e)
         {
-            MessageBox.Show("Redirecting to Registration form...", "Create Account", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(
+                "Only the administrator can create system accounts.",
+                "Account Registration"
+            );
         }
     }
 }

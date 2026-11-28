@@ -61,6 +61,10 @@ namespace LoginApp
             {
                 if (auth.ShowDialog(this) != DialogResult.OK)
                 {
+                    // Return to Dashboard if authentication is cancelled.
+                    Form2 dashboard = new Form2();
+                    dashboard.Show();
+
                     this.Close();
                     return;
                 }

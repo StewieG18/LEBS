@@ -8,6 +8,9 @@ namespace LoginApp
 {
     public partial class Form3 : Form
     {
+        // Prevents loading the grid from filling the input fields.
+        private bool suppressSelectionFill = false;
+
         public Form3()
         {
             InitializeComponent();
@@ -44,6 +47,10 @@ namespace LoginApp
 
             dgvStudents.SelectionChanged +=
                 dgvStudents_SelectionChanged;
+
+            // Only fill the inputs after the user selects a row.
+            dgvStudents.CellClick += dgvStudents_CellClick;
+            dgvStudents.KeyUp += dgvStudents_KeyUp;
 
             LoadStudents();
             ApplyConsistentStyle();
@@ -86,7 +93,13 @@ namespace LoginApp
             StyleSidebarButton(btnEquipment, "▣   Equipment", 272);
             StyleSidebarButton(btnBorrow, "↗   Borrow & Return", 321);
             StyleSidebarButton(btnReports, "▤   Reports", 370);
-            StyleSidebarButton(btnSettings, "⚙   Settings", 419);
+            StyleSidebarButton(btnUserMng, "♙   Users Management", 419);
+            StyleSidebarButton(btnSettings, "⚙   Settings", 468);
+
+            // Keep the current page highlighted.
+            btnStudents.BackColor =
+                System.Drawing.Color.FromArgb(43, 67, 105);
+            btnStudents.UseVisualStyleBackColor = false;
 
             // Hide the old separate Return button.
             // Borrow and Return are now combined in Form6.
@@ -201,6 +214,8 @@ namespace LoginApp
         // LOAD STUDENTS
         private void LoadStudents(string search = "")
         {
+            suppressSelectionFill = true;
+
             try
             {
                 using (SQLiteConnection connection =
@@ -235,6 +250,15 @@ namespace LoginApp
             {
                 MessageBox.Show(
                     "Unable to load students: " + ex.Message);
+            }
+            finally
+            {
+                ClearInputs();
+
+                // Stay suppressed until the user picks a row. DataGridView
+                // raises SelectionChanged when it first displays, which
+                // would otherwise fill the empty inputs.
+                suppressSelectionFill = true;
             }
         }
 
@@ -419,6 +443,12 @@ namespace LoginApp
 
         private void ClearFields()
         {
+            ClearInputs();
+            txtStudentID.Focus();
+        }
+
+        private void ClearInputs()
+        {
             txtStudentID.Clear();
             txtFirstName.Clear();
             txtLastName.Clear();
@@ -430,13 +460,80 @@ namespace LoginApp
             txtEmail.Clear();
 
             dgvStudents.ClearSelection();
-            txtStudentID.Focus();
+
+            // Only the ID field is auto-filled for a new record.
+            txtStudentID.Text = GetNextStudentNumber();
+        }
+
+        private string GetNextStudentNumber()
+        {
+            string prefix = "2026-";
+            int digits = 4;
+            int lastNumber = 0;
+
+            try
+            {
+                using (SQLiteConnection connection =
+                    DatabaseHelper.GetConnection())
+                {
+                    connection.Open();
+
+                    using (SQLiteCommand command =
+                        new SQLiteCommand(
+                            "SELECT StudentNumber FROM Students " +
+                            "ORDER BY StudentID DESC LIMIT 1",
+                            connection))
+                    {
+                        object result = command.ExecuteScalar();
+
+                        if (result != null && result != DBNull.Value)
+                        {
+                            string last = result.ToString();
+                            int dash = last.LastIndexOf('-');
+
+                            if (dash >= 0)
+                            {
+                                prefix = last.Substring(0, dash + 1);
+
+                                string suffix = last.Substring(dash + 1);
+                                if (suffix.Length > 0)
+                                    digits = suffix.Length;
+
+                                int.TryParse(suffix, out lastNumber);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // Keep the default prefix if the database is unavailable.
+            }
+
+            return prefix + (lastNumber + 1).ToString("D" + digits);
+        }
+
+        private void dgvStudents_CellClick(
+            object sender, DataGridViewCellEventArgs e)
+        {
+            suppressSelectionFill = false;
+            dgvStudents_SelectionChanged(sender, e);
+        }
+
+        private void dgvStudents_KeyUp(
+            object sender, KeyEventArgs e)
+        {
+            suppressSelectionFill = false;
+            dgvStudents_SelectionChanged(sender, e);
         }
 
         // SELECT STUDENT FROM TABLE
         private void dgvStudents_SelectionChanged(
             object sender, EventArgs e)
         {
+            if (suppressSelectionFill)
+                return;
+
             if (dgvStudents.SelectedRows.Count == 0)
                 return;
 
@@ -558,14 +655,7 @@ namespace LoginApp
             this.Hide();
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-            Form10 usermanagement = new Form10();
-            usermanagement.Show();
-            this.Hide();
-        }
-
-        private void button1_Click_1(object sender, EventArgs e)
+        private void btnUserMng_Click(object sender, EventArgs e)
         {
             Form10 usermng = new Form10();
             usermng.Show();

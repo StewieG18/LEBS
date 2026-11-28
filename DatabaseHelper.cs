@@ -14,6 +14,11 @@ namespace LoginApp
                 "LEBS.db"
             );
 
+        public static string GetDatabasePath()
+        {
+            return databasePath;
+        }
+
         private static string connectionString =
             "Data Source=" + databasePath +
             ";Version=3;Foreign Keys=True;";
