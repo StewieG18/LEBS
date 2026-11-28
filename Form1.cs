@@ -7,6 +7,9 @@ namespace LoginApp
 {
     public partial class Form1 : Form
     {
+        private const int WM_SYSCOMMAND = 0x0112;
+        private const int SC_CLOSE = 0xF060;
+
         public Form1()
         {
             InitializeComponent();
@@ -197,6 +200,20 @@ namespace LoginApp
                 "Only the administrator can create system accounts.",
                 "Account Registration"
             );
+        }
+
+        // Confirm before closing with X / Alt+F4, then exit the whole app.
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == WM_SYSCOMMAND && m.WParam.ToInt32() == SC_CLOSE)
+            {
+                if (ExitHelper.ConfirmExit())
+                    Application.Exit();
+
+                return;
+            }
+
+            base.WndProc(ref m);
         }
     }
 }

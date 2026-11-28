@@ -6,7 +6,7 @@ using System.Windows.Forms;
 
 namespace LoginApp
 {
-    public partial class Form5 : Form
+    public partial class Form5 : AppForm
     {
         // Prevents loading the grid from filling the input fields.
         private bool suppressSelectionFill = false;
@@ -21,6 +21,7 @@ namespace LoginApp
             btnDelete.Click += btnDelete_Click;
             btnClear.Click += btnClear_Click;
             btnSearch.Click += btnSearch_Click;
+            btnLogout.Click += btnLogout_Click;
 
             // Configure DataGridView
             dgvEquipment.AutoGenerateColumns = false;
@@ -667,6 +668,11 @@ namespace LoginApp
             Form10 usermng = new Form10();
             usermng.Show();
             this.Hide();
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            LogoutHelper.Logout();
         }
     }
 }

@@ -6,7 +6,7 @@ using System.Windows.Forms;
 
 namespace LoginApp
 {
-    public partial class Form9 : Form
+    public partial class Form9 : AppForm
     {
         private readonly string databasePath =
             Path.Combine(

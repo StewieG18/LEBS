@@ -7,7 +7,7 @@ using System.Windows.Forms;
 
 namespace LoginApp
 {
-    public partial class Form6 : Form
+    public partial class Form6 : AppForm
     {
         private int selectedStudentID = 0;
         private int selectedEquipmentID = 0;

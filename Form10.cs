@@ -7,7 +7,7 @@ using System.Windows.Forms;
 
 namespace LoginApp
 {
-    public partial class Form10 : Form
+    public partial class Form10 : AppForm
     {
         private int selectedUserID = 0;
         private bool authenticationPassed = false;

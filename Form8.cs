@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace LoginApp
 {
-    public partial class Form8 : Form
+    public partial class Form8 : AppForm
     {
         private DataTable currentReport;
         private PrintDocument printDocument;

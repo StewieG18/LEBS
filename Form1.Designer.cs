@@ -27,11 +27,7 @@
             this.txtEmail = new System.Windows.Forms.TextBox();
             this.lblPassword = new System.Windows.Forms.Label();
             this.txtPassword = new System.Windows.Forms.TextBox();
-            this.chkRemember = new System.Windows.Forms.CheckBox();
-            this.lnkForgot = new System.Windows.Forms.LinkLabel();
             this.btnSignIn = new System.Windows.Forms.Button();
-            this.lblSignUpPrompt = new System.Windows.Forms.Label();
-            this.lnkCreateAccount = new System.Windows.Forms.LinkLabel();
             this.lblDividerText = new System.Windows.Forms.Label();
             this.pnlDividerLine = new System.Windows.Forms.Panel();
             this.lblFooterSystem = new System.Windows.Forms.Label();
@@ -51,11 +47,7 @@
             this.pnlCard.Controls.Add(this.txtEmail);
             this.pnlCard.Controls.Add(this.lblPassword);
             this.pnlCard.Controls.Add(this.txtPassword);
-            this.pnlCard.Controls.Add(this.chkRemember);
-            this.pnlCard.Controls.Add(this.lnkForgot);
             this.pnlCard.Controls.Add(this.btnSignIn);
-            this.pnlCard.Controls.Add(this.lblSignUpPrompt);
-            this.pnlCard.Controls.Add(this.lnkCreateAccount);
             this.pnlCard.Controls.Add(this.lblDividerText);
             this.pnlCard.Controls.Add(this.pnlDividerLine);
             this.pnlCard.Controls.Add(this.lblFooterSystem);
@@ -128,7 +120,7 @@
             this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
             this.lblEmail.Location = new System.Drawing.Point(40, 160);
             this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(83, 15);
+            this.lblEmail.Size = new System.Drawing.Size(64, 15);
             this.lblEmail.TabIndex = 5;
             this.lblEmail.Text = "Username";
             // 
@@ -162,33 +154,6 @@
             this.txtPassword.TabIndex = 8;
             this.txtPassword.UseSystemPasswordChar = true;
             // 
-            // chkRemember
-            // 
-            this.chkRemember.AutoSize = true;
-            this.chkRemember.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.chkRemember.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.chkRemember.Location = new System.Drawing.Point(40, 290);
-            this.chkRemember.Name = "chkRemember";
-            this.chkRemember.Size = new System.Drawing.Size(104, 19);
-            this.chkRemember.TabIndex = 9;
-            this.chkRemember.Text = "Remember me";
-            this.chkRemember.UseVisualStyleBackColor = true;
-            // 
-            // lnkForgot
-            // 
-            this.lnkForgot.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(79)))), ((int)(((byte)(70)))), ((int)(((byte)(229)))));
-            this.lnkForgot.AutoSize = true;
-            this.lnkForgot.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lnkForgot.LinkBehavior = System.Windows.Forms.LinkBehavior.NeverUnderline;
-            this.lnkForgot.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(108)))), ((int)(((byte)(56)))), ((int)(((byte)(232)))));
-            this.lnkForgot.Location = new System.Drawing.Point(275, 290);
-            this.lnkForgot.Name = "lnkForgot";
-            this.lnkForgot.Size = new System.Drawing.Size(104, 15);
-            this.lnkForgot.TabIndex = 10;
-            this.lnkForgot.TabStop = true;
-            this.lnkForgot.Text = "Forgot password?";
-            this.lnkForgot.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkForgot_LinkClicked);
-            // 
             // btnSignIn
             // 
             this.btnSignIn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(108)))), ((int)(((byte)(56)))), ((int)(((byte)(232)))));
@@ -203,32 +168,6 @@
             this.btnSignIn.Text = "Sign In";
             this.btnSignIn.UseVisualStyleBackColor = false;
             this.btnSignIn.Click += new System.EventHandler(this.btnSignIn_Click);
-            // 
-            // lblSignUpPrompt
-            // 
-            this.lblSignUpPrompt.AutoSize = true;
-            this.lblSignUpPrompt.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblSignUpPrompt.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblSignUpPrompt.Location = new System.Drawing.Point(95, 385);
-            this.lblSignUpPrompt.Name = "lblSignUpPrompt";
-            this.lblSignUpPrompt.Size = new System.Drawing.Size(134, 15);
-            this.lblSignUpPrompt.TabIndex = 12;
-            this.lblSignUpPrompt.Text = "Don\'t have an account? ";
-            // 
-            // lnkCreateAccount
-            // 
-            this.lnkCreateAccount.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(79)))), ((int)(((byte)(70)))), ((int)(((byte)(229)))));
-            this.lnkCreateAccount.AutoSize = true;
-            this.lnkCreateAccount.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lnkCreateAccount.LinkBehavior = System.Windows.Forms.LinkBehavior.NeverUnderline;
-            this.lnkCreateAccount.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(108)))), ((int)(((byte)(56)))), ((int)(((byte)(232)))));
-            this.lnkCreateAccount.Location = new System.Drawing.Point(224, 385);
-            this.lnkCreateAccount.Name = "lnkCreateAccount";
-            this.lnkCreateAccount.Size = new System.Drawing.Size(107, 15);
-            this.lnkCreateAccount.TabIndex = 13;
-            this.lnkCreateAccount.TabStop = true;
-            this.lnkCreateAccount.Text = "Create an account";
-            this.lnkCreateAccount.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkCreateAccount_LinkClicked);
             // 
             // lblDividerText
             // 
@@ -301,11 +240,7 @@
         private System.Windows.Forms.TextBox txtEmail;
         private System.Windows.Forms.Label lblPassword;
         private System.Windows.Forms.TextBox txtPassword;
-        private System.Windows.Forms.CheckBox chkRemember;
-        private System.Windows.Forms.LinkLabel lnkForgot;
         private System.Windows.Forms.Button btnSignIn;
-        private System.Windows.Forms.Label lblSignUpPrompt;
-        private System.Windows.Forms.LinkLabel lnkCreateAccount;
         private System.Windows.Forms.Panel pnlDividerLine;
         private System.Windows.Forms.Label lblDividerText;
         private System.Windows.Forms.Label lblFooterSystem;

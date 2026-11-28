@@ -1,26 +1,17 @@
 ﻿
 using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Data.SQLite;
-using System.Drawing;
 using System.Windows.Forms;
 
 namespace LoginApp
 {
-    public partial class Form2 : Form
+    public partial class Form2 : AppForm
     {
-        private Button btnMenu;
-        private bool sidebarCollapsed = false;
-
-        private readonly Dictionary<Button, string> buttonLabels =
-            new Dictionary<Button, string>();
-
         public Form2()
         {
             InitializeComponent();
 
-            InitializeMenuButton();
             InitializeNavigation();
 
             this.Load += Form2_Load;
@@ -199,28 +190,6 @@ namespace LoginApp
                 DataGridViewAutoSizeColumnsMode.Fill;
         }
 
-        // Sidebar menu button
-        private void InitializeMenuButton()
-        {
-            btnMenu = new Button();
-
-            btnMenu.Text = "☰";
-            btnMenu.Font = new Font("Segoe UI", 15F);
-            btnMenu.ForeColor = Color.FromArgb(30, 41, 59);
-            btnMenu.BackColor = Color.White;
-            btnMenu.FlatStyle = FlatStyle.Flat;
-            btnMenu.FlatAppearance.BorderSize = 0;
-            btnMenu.Size = new Size(40, 40);
-            btnMenu.Location = new Point(12, 18);
-
-            btnMenu.Click += btnMenu_Click;
-
-            headerPanel.Controls.Add(btnMenu);
-            btnMenu.BringToFront();
-
-            lblPageTitle.Location = new Point(65, 12);
-        }
-
         // Sidebar navigation
         private void InitializeNavigation()
         {
@@ -276,23 +245,6 @@ namespace LoginApp
                     this.Hide();
                 }
             };
-
-            Button[] navButtons =
-            {
-                btnDashboard,
-                btnStudents,
-                btnStaff,
-                btnEquipment,
-                btnBorrow,
-                button2,
-                button3,
-                btnLogout
-            };
-
-            foreach (Button button in navButtons)
-            {
-                buttonLabels[button] = button.Text;
-            }
         }
 
         // Open another form
@@ -300,58 +252,6 @@ namespace LoginApp
         {
             form.Show();
             this.Hide();
-        }
-
-        // Collapse or expand sidebar
-        private void btnMenu_Click(object sender, EventArgs e)
-        {
-            sidebarCollapsed = !sidebarCollapsed;
-
-            if (sidebarCollapsed)
-            {
-                sidebar.Width = 70;
-
-                lblSystemName.Visible = false;
-                lblSubtitle.Visible = false;
-
-                foreach (var item in buttonLabels)
-                {
-                    item.Key.Width = 50;
-                    item.Key.Text = GetIcon(item.Key);
-                    item.Key.Padding = new Padding(0);
-                    item.Key.TextAlign = ContentAlignment.MiddleCenter;
-                }
-            }
-            else
-            {
-                sidebar.Width = 225;
-
-                lblSystemName.Visible = true;
-                lblSubtitle.Visible = true;
-
-                foreach (var item in buttonLabels)
-                {
-                    item.Key.Width = 195;
-                    item.Key.Text = item.Value;
-                    item.Key.Padding = new Padding(12, 0, 0, 0);
-                    item.Key.TextAlign = ContentAlignment.MiddleLeft;
-                }
-            }
-        }
-
-        // Sidebar icons
-        private string GetIcon(Button button)
-        {
-            if (button == btnDashboard) return "▦";
-            if (button == btnStudents) return "♙";
-            if (button == btnStaff) return "♙";
-            if (button == btnEquipment) return "▣";
-            if (button == btnBorrow) return "↗";
-            if (button == button2) return "▤";
-            if (button == button3) return "⚙";
-            if (button == btnLogout) return "⇥";
-
-            return "?";
         }
 
         private void button1_Click(object sender, EventArgs e)
