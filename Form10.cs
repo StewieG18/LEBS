@@ -1,7 +1,7 @@
 ﻿
 using System;
 using System.Data;
-using System.Data.SQLite;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -82,7 +82,7 @@ namespace LoginApp
         {
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -102,8 +102,8 @@ namespace LoginApp
                         FROM Users
                         ORDER BY UserID DESC;";
 
-                    using (SQLiteDataAdapter adapter =
-                        new SQLiteDataAdapter(query, connection))
+                    using (SqlDataAdapter adapter =
+                        new SqlDataAdapter(query, connection))
                     {
                         DataTable table = new DataTable();
                         adapter.Fill(table);
@@ -179,7 +179,7 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -192,8 +192,8 @@ namespace LoginApp
                         (@Username, @PasswordHash, @FullName,
                          @Email, @Role, @IsActive);";
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue(
                             "@Username", username);
@@ -232,7 +232,7 @@ namespace LoginApp
                 LoadUsers();
                 ClearFields();
             }
-            catch (SQLiteException ex)
+            catch (SqlException ex)
             {
                 if (ex.Message.Contains("UNIQUE"))
                 {
@@ -330,7 +330,7 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -361,8 +361,8 @@ namespace LoginApp
                             WHERE UserID = @UserID;";
                     }
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue(
                             "@Username", username);
@@ -407,7 +407,7 @@ namespace LoginApp
                 LoadUsers();
                 ClearFields();
             }
-            catch (SQLiteException ex)
+            catch (SqlException ex)
             {
                 if (ex.Message.Contains("UNIQUE"))
                 {
@@ -463,7 +463,7 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -476,8 +476,8 @@ namespace LoginApp
                           AND IsActive = 1
                           AND UserID <> @UserID;";
 
-                    using (SQLiteCommand checkCommand =
-                        new SQLiteCommand(checkQuery, connection))
+                    using (SqlCommand checkCommand =
+                        new SqlCommand(checkQuery, connection))
                     {
                         checkCommand.Parameters.AddWithValue(
                             "@UserID", selectedUserID);
@@ -492,8 +492,8 @@ namespace LoginApp
 
                         string selectedRole;
 
-                        using (SQLiteCommand roleCommand =
-                            new SQLiteCommand(roleQuery, connection))
+                        using (SqlCommand roleCommand =
+                            new SqlCommand(roleQuery, connection))
                         {
                             roleCommand.Parameters.AddWithValue(
                                 "@UserID", selectedUserID);
@@ -518,8 +518,8 @@ namespace LoginApp
                     string query =
                         "DELETE FROM Users WHERE UserID = @UserID;";
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue(
                             "@UserID", selectedUserID);
@@ -596,7 +596,7 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -619,14 +619,14 @@ namespace LoginApp
                            OR Email LIKE @Search
                         ORDER BY UserID DESC;";
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue(
                             "@Search", "%" + search + "%");
 
-                        using (SQLiteDataAdapter adapter =
-                            new SQLiteDataAdapter(command))
+                        using (SqlDataAdapter adapter =
+                            new SqlDataAdapter(command))
                         {
                             DataTable table = new DataTable();
                             adapter.Fill(table);
@@ -847,21 +847,20 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
 
                     string query = @"
-                        SELECT PasswordHash
+                        SELECT TOP (1) PasswordHash
                         FROM Users
                         WHERE Username = @Username
                           AND Role = 'Admin'
-                          AND IsActive = 1
-                        LIMIT 1;";
+                          AND IsActive = 1;";
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue(
                             "@Username", username);

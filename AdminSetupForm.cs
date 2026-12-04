@@ -1,6 +1,6 @@
 ﻿
 using System;
-using System.Data.SQLite;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -132,17 +132,17 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
 
-                    using (SQLiteTransaction transaction =
+                    using (SqlTransaction transaction =
                         connection.BeginTransaction())
                     {
                         // Only allow the first account to be created here.
-                        using (SQLiteCommand checkCommand =
-                            new SQLiteCommand(
+                        using (SqlCommand checkCommand =
+                            new SqlCommand(
                                 "SELECT COUNT(*) FROM Users;",
                                 connection,
                                 transaction))
@@ -185,8 +185,8 @@ namespace LoginApp
                                 1
                             );";
 
-                        using (SQLiteCommand command =
-                            new SQLiteCommand(
+                        using (SqlCommand command =
+                            new SqlCommand(
                                 query, connection, transaction))
                         {
                             command.Parameters.AddWithValue(

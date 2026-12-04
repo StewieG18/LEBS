@@ -1,6 +1,6 @@
 ﻿
 using System;
-using System.Data.SQLite;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -117,21 +117,20 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
 
                     string query = @"
-                        SELECT PasswordHash
+                        SELECT TOP (1) PasswordHash
                         FROM Users
                         WHERE Username = @Username
                           AND Role = 'Admin'
-                          AND IsActive = 1
-                        LIMIT 1;";
+                          AND IsActive = 1;";
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue(
                             "@Username", username);

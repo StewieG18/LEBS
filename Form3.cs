@@ -1,7 +1,7 @@
 ﻿
 using System;
 using System.Data;
-using System.Data.SQLite;
+using System.Data.SqlClient;
 using System.Windows.Forms;
 
 namespace LoginApp
@@ -219,7 +219,7 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -234,8 +234,8 @@ namespace LoginApp
                            OR LastName LIKE @search
                         ORDER BY StudentID DESC";
 
-                    using (SQLiteDataAdapter adapter =
-                        new SQLiteDataAdapter(query, connection))
+                    using (SqlDataAdapter adapter =
+                        new SqlDataAdapter(query, connection))
                     {
                         adapter.SelectCommand.Parameters.AddWithValue(
                             "@search", "%" + search + "%");
@@ -278,7 +278,7 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -291,8 +291,8 @@ namespace LoginApp
                         (@number, @first, @last, @middle,
                          @course, @year, @section, @contact, @email)";
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         AddStudentParameters(command);
 
@@ -336,7 +336,7 @@ namespace LoginApp
                     dgvStudents.SelectedRows[0]
                     .Cells["dbStudentID"].Value);
 
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -354,8 +354,8 @@ namespace LoginApp
                         Email = @email
                         WHERE StudentID = @id";
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         AddStudentParameters(command);
 
@@ -401,7 +401,7 @@ namespace LoginApp
                     dgvStudents.SelectedRows[0]
                     .Cells["dbStudentID"].Value);
 
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -409,8 +409,8 @@ namespace LoginApp
                     string query =
                         "DELETE FROM Students WHERE StudentID = @id";
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@id", id);
                         command.ExecuteNonQuery();
@@ -474,15 +474,15 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(
-                            "SELECT StudentNumber FROM Students " +
-                            "ORDER BY StudentID DESC LIMIT 1",
+                    using (SqlCommand command =
+                        new SqlCommand(
+                            "SELECT TOP (1) StudentNumber FROM Students " +
+                            "ORDER BY StudentID DESC",
                             connection))
                     {
                         object result = command.ExecuteScalar();
@@ -572,7 +572,7 @@ namespace LoginApp
         }
 
         // REUSABLE STUDENT PARAMETERS
-        private void AddStudentParameters(SQLiteCommand command)
+        private void AddStudentParameters(SqlCommand command)
         {
             command.Parameters.AddWithValue(
                 "@number", txtStudentID.Text.Trim());

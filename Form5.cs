@@ -1,7 +1,7 @@
 ﻿
 using System;
 using System.Data;
-using System.Data.SQLite;
+using System.Data.SqlClient;
 using System.Windows.Forms;
 
 namespace LoginApp
@@ -67,7 +67,7 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -89,14 +89,14 @@ namespace LoginApp
                            OR Category LIKE @search
                         ORDER BY EquipmentID DESC";
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue(
                             "@search", "%" + search + "%");
 
-                        using (SQLiteDataAdapter adapter =
-                            new SQLiteDataAdapter(command))
+                        using (SqlDataAdapter adapter =
+                            new SqlDataAdapter(command))
                         {
                             DataTable table = new DataTable();
                             adapter.Fill(table);
@@ -204,7 +204,7 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -233,8 +233,8 @@ namespace LoginApp
                             @location
                         )";
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         AddEquipmentParameters(command);
 
@@ -251,9 +251,9 @@ namespace LoginApp
                 LoadEquipment();
                 ClearFields();
             }
-            catch (SQLiteException ex)
+            catch (SqlException ex)
             {
-                if (ex.Message.Contains("UNIQUE"))
+                if (DatabaseHelper.IsDuplicateKey(ex))
                 {
                     MessageBox.Show(
                         "This Equipment ID already exists.");
@@ -292,7 +292,7 @@ namespace LoginApp
                     dgvEquipment.SelectedRows[0]
                     .Cells["dbEquipmentID"].Value);
 
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -310,8 +310,8 @@ namespace LoginApp
                             Location = @location
                         WHERE EquipmentID = @id";
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         AddEquipmentParameters(command);
 
@@ -331,9 +331,9 @@ namespace LoginApp
                 LoadEquipment();
                 ClearFields();
             }
-            catch (SQLiteException ex)
+            catch (SqlException ex)
             {
-                if (ex.Message.Contains("UNIQUE"))
+                if (DatabaseHelper.IsDuplicateKey(ex))
                 {
                     MessageBox.Show(
                         "This Equipment ID is already being used.");
@@ -378,7 +378,7 @@ namespace LoginApp
                     dgvEquipment.SelectedRows[0]
                     .Cells["dbEquipmentID"].Value);
 
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -386,8 +386,8 @@ namespace LoginApp
                     string query =
                         "DELETE FROM Equipment WHERE EquipmentID = @id";
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue(
                             "@id", databaseID);
@@ -405,7 +405,7 @@ namespace LoginApp
                 LoadEquipment();
                 ClearFields();
             }
-            catch (SQLiteException ex)
+            catch (SqlException ex)
             {
                 MessageBox.Show(
                     "This equipment cannot be deleted because it may " +
@@ -474,15 +474,15 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(
-                            "SELECT EquipmentCode FROM Equipment " +
-                            "ORDER BY EquipmentID DESC LIMIT 1",
+                    using (SqlCommand command =
+                        new SqlCommand(
+                            "SELECT TOP (1) EquipmentCode FROM Equipment " +
+                            "ORDER BY EquipmentID DESC",
                             connection))
                     {
                         object result = command.ExecuteScalar();
@@ -576,7 +576,7 @@ namespace LoginApp
         // EQUIPMENT PARAMETERS
         // =====================================
 
-        private void AddEquipmentParameters(SQLiteCommand command)
+        private void AddEquipmentParameters(SqlCommand command)
         {
             command.Parameters.AddWithValue(
                 "@code", txtEquipmentID.Text.Trim());

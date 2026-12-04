@@ -1,7 +1,7 @@
 ﻿
 using System;
 using System.Data;
-using System.Data.SQLite;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Drawing.Printing;
 using System.IO;
@@ -50,7 +50,7 @@ namespace LoginApp
         {
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -90,11 +90,11 @@ namespace LoginApp
         }
 
         private int ExecuteCount(
-            SQLiteConnection connection,
+            SqlConnection connection,
             string query)
         {
-            using (SQLiteCommand command =
-                new SQLiteCommand(query, connection))
+            using (SqlCommand command =
+                new SqlCommand(query, connection))
             {
                 return Convert.ToInt32(command.ExecuteScalar());
             }
@@ -128,7 +128,7 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -150,7 +150,7 @@ namespace LoginApp
                     SELECT
                         B.BorrowID AS TransactionID,
                         S.StudentNumber AS StudentID,
-                        S.FirstName || ' ' || S.LastName AS StudentName,
+                        CONCAT(S.FirstName, ' ', S.LastName) AS StudentName,
                         E.EquipmentName AS EquipmentName,
                         B.Quantity AS Quantity,
                         B.BorrowDate AS BorrowDate,
@@ -181,8 +181,8 @@ namespace LoginApp
                             query += @"
                         AND B.Status IN
                         ('Borrowed', 'Partially Returned')
-                        AND date(B.ExpectedReturnDate) <
-                            date('now', 'localtime')";
+                        AND CAST(B.ExpectedReturnDate AS date) <
+                            CAST(GETDATE() AS date)";
                         }
                     }
 
@@ -196,7 +196,7 @@ namespace LoginApp
                     SELECT
                         R.ReturnID AS TransactionID,
                         S.StudentNumber AS StudentID,
-                        S.FirstName || ' ' || S.LastName AS StudentName,
+                        CONCAT(S.FirstName, ' ', S.LastName) AS StudentName,
                         E.EquipmentName AS EquipmentName,
                         R.QuantityReturned AS Quantity,
                         B.BorrowDate AS BorrowDate,
@@ -267,8 +267,8 @@ namespace LoginApp
                     // ----------------------------------
 
                     query += @"
-                AND date(" + dateColumn + @") >= date(@startDate)
-                AND date(" + dateColumn + @") < date(@endDate)";
+                AND CAST(" + dateColumn + @" AS date) >= CAST(@startDate AS date)
+                AND CAST(" + dateColumn + @" AS date) < CAST(@endDate AS date)";
 
                     // ----------------------------------
                     // OUTER SEARCH FILTER
@@ -280,8 +280,8 @@ namespace LoginApp
                     " + query + @"
                 ) AS ReportData
                 WHERE
-                    CAST(TransactionID AS TEXT) LIKE @search
-                    OR CAST(StudentID AS TEXT) LIKE @search
+                    CAST(TransactionID AS NVARCHAR(20)) LIKE @search
+                    OR CAST(StudentID AS NVARCHAR(50)) LIKE @search
                     OR StudentName LIKE @search
                     OR EquipmentName LIKE @search
                     OR Status LIKE @search
@@ -291,17 +291,17 @@ namespace LoginApp
                     // EXECUTE QUERY
                     // ----------------------------------
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue(
                             "@startDate",
-                            dtpStartDate.Value.ToString("yyyy-MM-dd")
+                            dtpStartDate.Value.Date
                         );
 
                         command.Parameters.AddWithValue(
                             "@endDate",
-                            dtpEndDate.Value.Date.AddDays(1).ToString("yyyy-MM-dd")
+                            dtpEndDate.Value.Date.AddDays(1)
                         );
 
                         command.Parameters.AddWithValue(
@@ -311,8 +311,8 @@ namespace LoginApp
 
                         DataTable table = new DataTable();
 
-                        using (SQLiteDataAdapter adapter =
-                            new SQLiteDataAdapter(command))
+                        using (SqlDataAdapter adapter =
+                            new SqlDataAdapter(command))
                         {
                             adapter.Fill(table);
                         }

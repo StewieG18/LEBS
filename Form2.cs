@@ -1,7 +1,7 @@
 ﻿
 using System;
 using System.Data;
-using System.Data.SQLite;
+using System.Data.SqlClient;
 using System.Windows.Forms;
 
 namespace LoginApp
@@ -24,12 +24,12 @@ namespace LoginApp
             LoadDashboardData();
         }
 
-        // Load all dashboard information from SQLite
+        // Load all dashboard information from SQL Server
         private void LoadDashboardData()
         {
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -51,21 +51,19 @@ namespace LoginApp
                         SELECT COALESCE(SUM(
                             CASE
                                 WHEN b.Quantity -
-                                    COALESCE((
-                                        SELECT SUM(r.QuantityReturned)
-                                        FROM ReturnRecords r
-                                        WHERE r.BorrowID = b.BorrowID
-                                    ), 0) > 0
+                                    COALESCE(returned.TotalReturned, 0) > 0
                                 THEN b.Quantity -
-                                    COALESCE((
-                                        SELECT SUM(r.QuantityReturned)
-                                        FROM ReturnRecords r
-                                        WHERE r.BorrowID = b.BorrowID
-                                    ), 0)
+                                    COALESCE(returned.TotalReturned, 0)
                                 ELSE 0
                             END
                         ), 0)
                         FROM BorrowRecords b
+                        OUTER APPLY
+                        (
+                            SELECT SUM(r.QuantityReturned) AS TotalReturned
+                            FROM ReturnRecords r
+                            WHERE r.BorrowID = b.BorrowID
+                        ) AS returned
                         WHERE b.Status IN (
                             'Borrowed',
                             'Partially Returned',
@@ -82,8 +80,8 @@ namespace LoginApp
                             'Partially Returned',
                             'Overdue'
                         )
-                        AND date(b.ExpectedReturnDate) <
-                            date('now', 'localtime')
+                        AND CAST(b.ExpectedReturnDate AS date) <
+                            CAST(GETDATE() AS date)
                         AND b.Quantity >
                             COALESCE((
                                 SELECT SUM(r.QuantityReturned)
@@ -109,11 +107,11 @@ namespace LoginApp
 
         // Execute a count or sum query
         private int GetCount(
-            SQLiteConnection connection,
+            SqlConnection connection,
             string query)
         {
-            using (SQLiteCommand command =
-                new SQLiteCommand(query, connection))
+            using (SqlCommand command =
+                new SqlCommand(query, connection))
             {
                 return Convert.ToInt32(command.ExecuteScalar());
             }
@@ -121,18 +119,22 @@ namespace LoginApp
 
         // Load the latest borrowing records
         private void LoadRecentTransactions(
-            SQLiteConnection connection)
+            SqlConnection connection)
         {
             string query = @"
-                SELECT
+                SELECT TOP (10)
                     b.BorrowID AS [Borrow ID],
 
-                    s.StudentNumber || ' - ' ||
-                    s.FirstName || ' ' || s.LastName
+                    CONCAT(
+                        s.StudentNumber, ' - ',
+                        s.FirstName, ' ', s.LastName
+                    )
                     AS [Student],
 
-                    e.EquipmentCode || ' - ' ||
-                    e.EquipmentName
+                    CONCAT(
+                        e.EquipmentCode, ' - ',
+                        e.EquipmentName
+                    )
                     AS [Equipment],
 
                     b.Quantity AS [Quantity],
@@ -147,8 +149,8 @@ namespace LoginApp
                             'Partially Returned',
                             'Overdue'
                         )
-                        AND date(b.ExpectedReturnDate) <
-                            date('now', 'localtime')
+                        AND CAST(b.ExpectedReturnDate AS date) <
+                            CAST(GETDATE() AS date)
                         AND b.Quantity >
                             COALESCE((
                                 SELECT SUM(r.QuantityReturned)
@@ -167,15 +169,13 @@ namespace LoginApp
                 INNER JOIN Equipment e
                     ON b.EquipmentID = e.EquipmentID
 
-                ORDER BY b.CreatedAt DESC, b.BorrowID DESC
-
-                LIMIT 10;
+                ORDER BY b.CreatedAt DESC, b.BorrowID DESC;
             ";
 
             DataTable table = new DataTable();
 
-            using (SQLiteDataAdapter adapter =
-                new SQLiteDataAdapter(query, connection))
+            using (SqlDataAdapter adapter =
+                new SqlDataAdapter(query, connection))
             {
                 adapter.Fill(table);
             }

@@ -1,7 +1,7 @@
 ﻿
 using System;
 using System.Data;
-using System.Data.SQLite;
+using System.Data.SqlClient;
 using System.Windows.Forms;
 
 namespace LoginApp
@@ -61,7 +61,7 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -83,8 +83,8 @@ namespace LoginApp
                            OR LastName LIKE @search
                         ORDER BY StaffID DESC";
 
-                    using (SQLiteDataAdapter adapter =
-                        new SQLiteDataAdapter(query, connection))
+                    using (SqlDataAdapter adapter =
+                        new SqlDataAdapter(query, connection))
                     {
                         adapter.SelectCommand.Parameters.AddWithValue(
                             "@search", "%" + searchText + "%");
@@ -133,7 +133,7 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -146,8 +146,8 @@ namespace LoginApp
                         (@StaffNumber, @FirstName, @LastName, @MiddleName,
                          @Position, @Department, @Contact, @Email)";
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         AddStaffParameters(command);
 
@@ -164,9 +164,9 @@ namespace LoginApp
                 LoadStaff();
                 ClearFields();
             }
-            catch (SQLiteException ex)
+            catch (SqlException ex)
             {
-                if (ex.Message.Contains("UNIQUE"))
+                if (DatabaseHelper.IsDuplicateKey(ex))
                 {
                     MessageBox.Show(
                         "This Staff ID already exists. Please use another Staff ID.",
@@ -217,7 +217,7 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -234,8 +234,8 @@ namespace LoginApp
                             Email = @Email
                         WHERE StaffID = @StaffID";
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         AddStaffParameters(command);
 
@@ -255,9 +255,9 @@ namespace LoginApp
                 LoadStaff();
                 ClearFields();
             }
-            catch (SQLiteException ex)
+            catch (SqlException ex)
             {
-                if (ex.Message.Contains("UNIQUE"))
+                if (DatabaseHelper.IsDuplicateKey(ex))
                 {
                     MessageBox.Show(
                         "This Staff ID is already assigned to another staff member.",
@@ -304,7 +304,7 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
@@ -312,8 +312,8 @@ namespace LoginApp
                     string query =
                         "DELETE FROM Staff WHERE StaffID = @StaffID";
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue(
                             "@StaffID", staffID);
@@ -331,9 +331,9 @@ namespace LoginApp
                 LoadStaff();
                 ClearFields();
             }
-            catch (SQLiteException ex)
+            catch (SqlException ex)
             {
-                if (ex.Message.Contains("FOREIGN KEY"))
+                if (DatabaseHelper.IsForeignKeyViolation(ex))
                 {
                     MessageBox.Show(
                         "This staff member cannot be deleted because they are linked to existing borrowing or return records.",
@@ -397,15 +397,15 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(
-                            "SELECT StaffNumber FROM Staff " +
-                            "ORDER BY StaffID DESC LIMIT 1",
+                    using (SqlCommand command =
+                        new SqlCommand(
+                            "SELECT TOP (1) StaffNumber FROM Staff " +
+                            "ORDER BY StaffID DESC",
                             connection))
                     {
                         object result = command.ExecuteScalar();
@@ -488,7 +488,7 @@ namespace LoginApp
         }
 
         // STAFF INPUT PARAMETERS
-        private void AddStaffParameters(SQLiteCommand command)
+        private void AddStaffParameters(SqlCommand command)
         {
             command.Parameters.AddWithValue(
                 "@StaffNumber", txtStaffID.Text.Trim());

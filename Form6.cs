@@ -1,7 +1,7 @@
 ﻿
 using System;
 using System.Data;
-using System.Data.SQLite;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -106,12 +106,12 @@ namespace LoginApp
         {
             try
             {
-                using (SQLiteConnection connection = DatabaseHelper.GetConnection())
+                using (SqlConnection connection = DatabaseHelper.GetConnection())
                 {
                     connection.Open();
 
                     string query = @"
-                        SELECT
+                        SELECT TOP (8)
                             StudentID,
                             StudentNumber,
                             FirstName,
@@ -124,21 +124,21 @@ namespace LoginApp
                             OR FirstName LIKE @search
                             OR MiddleName LIKE @search
                             OR LastName LIKE @search
-                            OR (FirstName || ' ' || LastName) LIKE @search
-                            OR (FirstName || ' ' ||
-                                COALESCE(MiddleName || ' ', '') ||
+                            OR CONCAT(FirstName, ' ', LastName) LIKE @search
+                            OR CONCAT(
+                                FirstName, ' ',
+                                COALESCE(MiddleName + ' ', ''),
                                 LastName) LIKE @search
                         )
-                        ORDER BY FirstName
-                        LIMIT 8;";
+                        ORDER BY FirstName;";
 
-                    using (SQLiteCommand command = new SQLiteCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@search", "%" + search + "%");
 
                         DataTable table = new DataTable();
 
-                        using (SQLiteDataAdapter adapter = new SQLiteDataAdapter(command))
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                         {
                             adapter.Fill(table);
                         }
@@ -260,12 +260,12 @@ namespace LoginApp
         {
             try
             {
-                using (SQLiteConnection connection = DatabaseHelper.GetConnection())
+                using (SqlConnection connection = DatabaseHelper.GetConnection())
                 {
                     connection.Open();
 
                     string query = @"
-                SELECT
+                SELECT TOP (8)
                     EquipmentID,
                     EquipmentCode,
                     EquipmentName,
@@ -273,16 +273,15 @@ namespace LoginApp
                 FROM Equipment
                 WHERE EquipmentCode LIKE @search
                    OR EquipmentName LIKE @search
-                ORDER BY EquipmentName
-                LIMIT 8;";
+                ORDER BY EquipmentName;";
 
-                    using (SQLiteCommand command = new SQLiteCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@search", "%" + search + "%");
 
                         DataTable table = new DataTable();
 
-                        using (SQLiteDataAdapter adapter = new SQLiteDataAdapter(command))
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                         {
                             adapter.Fill(table);
                         }
@@ -390,11 +389,11 @@ namespace LoginApp
                 return;
             }
 
-            using (SQLiteConnection connection = DatabaseHelper.GetConnection())
+            using (SqlConnection connection = DatabaseHelper.GetConnection())
             {
                 connection.Open();
 
-                using (SQLiteTransaction transaction = connection.BeginTransaction())
+                using (SqlTransaction transaction = connection.BeginTransaction())
                 {
                     try
                     {
@@ -405,8 +404,8 @@ namespace LoginApp
                             FROM Equipment
                             WHERE EquipmentID = @equipmentID;";
 
-                        using (SQLiteCommand stockCommand =
-                            new SQLiteCommand(stockQuery, connection, transaction))
+                        using (SqlCommand stockCommand =
+                            new SqlCommand(stockQuery, connection, transaction))
                         {
                             stockCommand.Parameters.AddWithValue(
                                 "@equipmentID", selectedEquipmentID);
@@ -446,8 +445,8 @@ namespace LoginApp
                                 'Borrowed'
                             );";
 
-                        using (SQLiteCommand insertCommand =
-                            new SQLiteCommand(insertQuery, connection, transaction))
+                        using (SqlCommand insertCommand =
+                            new SqlCommand(insertQuery, connection, transaction))
                         {
                             insertCommand.Parameters.AddWithValue(
                                 "@studentID", selectedStudentID);
@@ -459,10 +458,10 @@ namespace LoginApp
                                 "@quantity", quantity);
 
                             insertCommand.Parameters.AddWithValue(
-                                "@borrowDate", dtpBorrowDate.Value.ToString("yyyy-MM-dd"));
+                                "@borrowDate", dtpBorrowDate.Value.Date);
 
                             insertCommand.Parameters.AddWithValue(
-                                "@returnDate", dtpReturnDate.Value.ToString("yyyy-MM-dd"));
+                                "@returnDate", dtpReturnDate.Value.Date);
 
                             insertCommand.ExecuteNonQuery();
                         }
@@ -472,8 +471,8 @@ namespace LoginApp
                             SET AvailableQuantity = AvailableQuantity - @quantity
                             WHERE EquipmentID = @equipmentID;";
 
-                        using (SQLiteCommand stockUpdate =
-                            new SQLiteCommand(updateStock, connection, transaction))
+                        using (SqlCommand stockUpdate =
+                            new SqlCommand(updateStock, connection, transaction))
                         {
                             stockUpdate.Parameters.AddWithValue("@quantity", quantity);
                             stockUpdate.Parameters.AddWithValue(
@@ -541,11 +540,11 @@ namespace LoginApp
                 return;
             }
 
-            using (SQLiteConnection connection = DatabaseHelper.GetConnection())
+            using (SqlConnection connection = DatabaseHelper.GetConnection())
             {
                 connection.Open();
 
-                using (SQLiteTransaction transaction = connection.BeginTransaction())
+                using (SqlTransaction transaction = connection.BeginTransaction())
                 {
                     try
                     {
@@ -558,12 +557,12 @@ namespace LoginApp
                             FROM BorrowRecords
                             WHERE BorrowID = @borrowID;";
 
-                        using (SQLiteCommand command =
-                            new SQLiteCommand(oldQuery, connection, transaction))
+                        using (SqlCommand command =
+                            new SqlCommand(oldQuery, connection, transaction))
                         {
                             command.Parameters.AddWithValue("@borrowID", selectedBorrowID);
 
-                            using (SQLiteDataReader reader = command.ExecuteReader())
+                            using (SqlDataReader reader = command.ExecuteReader())
                             {
                                 if (!reader.Read())
                                     throw new Exception("Borrowing record not found.");
@@ -585,8 +584,8 @@ namespace LoginApp
                             FROM ReturnRecords
                             WHERE BorrowID = @borrowID;";
 
-                        using (SQLiteCommand checkCommand =
-                            new SQLiteCommand(returnCheck, connection, transaction))
+                        using (SqlCommand checkCommand =
+                            new SqlCommand(returnCheck, connection, transaction))
                         {
                             checkCommand.Parameters.AddWithValue("@borrowID", selectedBorrowID);
 
@@ -600,8 +599,8 @@ namespace LoginApp
                             SET AvailableQuantity = AvailableQuantity + @quantity
                             WHERE EquipmentID = @equipmentID;";
 
-                        using (SQLiteCommand restoreCommand =
-                            new SQLiteCommand(restoreQuery, connection, transaction))
+                        using (SqlCommand restoreCommand =
+                            new SqlCommand(restoreQuery, connection, transaction))
                         {
                             restoreCommand.Parameters.AddWithValue("@quantity", oldQuantity);
                             restoreCommand.Parameters.AddWithValue("@equipmentID", oldEquipmentID);
@@ -616,8 +615,8 @@ namespace LoginApp
 
                         int available;
 
-                        using (SQLiteCommand availableCommand =
-                            new SQLiteCommand(availableQuery, connection, transaction))
+                        using (SqlCommand availableCommand =
+                            new SqlCommand(availableQuery, connection, transaction))
                         {
                             availableCommand.Parameters.AddWithValue(
                                 "@equipmentID", selectedEquipmentID);
@@ -642,16 +641,16 @@ namespace LoginApp
                                 ExpectedReturnDate = @returnDate
                             WHERE BorrowID = @borrowID;";
 
-                        using (SQLiteCommand updateCommand =
-                            new SQLiteCommand(updateQuery, connection, transaction))
+                        using (SqlCommand updateCommand =
+                            new SqlCommand(updateQuery, connection, transaction))
                         {
                             updateCommand.Parameters.AddWithValue("@studentID", selectedStudentID);
                             updateCommand.Parameters.AddWithValue("@equipmentID", selectedEquipmentID);
                             updateCommand.Parameters.AddWithValue("@quantity", newQuantity);
                             updateCommand.Parameters.AddWithValue(
-                                "@borrowDate", dtpBorrowDate.Value.ToString("yyyy-MM-dd"));
+                                "@borrowDate", dtpBorrowDate.Value.Date);
                             updateCommand.Parameters.AddWithValue(
-                                "@returnDate", dtpReturnDate.Value.ToString("yyyy-MM-dd"));
+                                "@returnDate", dtpReturnDate.Value.Date);
                             updateCommand.Parameters.AddWithValue("@borrowID", selectedBorrowID);
 
                             updateCommand.ExecuteNonQuery();
@@ -662,8 +661,8 @@ namespace LoginApp
                             SET AvailableQuantity = AvailableQuantity - @quantity
                             WHERE EquipmentID = @equipmentID;";
 
-                        using (SQLiteCommand deductCommand =
-                            new SQLiteCommand(deductQuery, connection, transaction))
+                        using (SqlCommand deductCommand =
+                            new SqlCommand(deductQuery, connection, transaction))
                         {
                             deductCommand.Parameters.AddWithValue("@quantity", newQuantity);
                             deductCommand.Parameters.AddWithValue(
@@ -716,11 +715,11 @@ namespace LoginApp
             if (answer != DialogResult.Yes)
                 return;
 
-            using (SQLiteConnection connection = DatabaseHelper.GetConnection())
+            using (SqlConnection connection = DatabaseHelper.GetConnection())
             {
                 connection.Open();
 
-                using (SQLiteTransaction transaction = connection.BeginTransaction())
+                using (SqlTransaction transaction = connection.BeginTransaction())
                 {
                     try
                     {
@@ -733,12 +732,12 @@ namespace LoginApp
                             FROM BorrowRecords
                             WHERE BorrowID = @borrowID;";
 
-                        using (SQLiteCommand command =
-                            new SQLiteCommand(query, connection, transaction))
+                        using (SqlCommand command =
+                            new SqlCommand(query, connection, transaction))
                         {
                             command.Parameters.AddWithValue("@borrowID", selectedBorrowID);
 
-                            using (SQLiteDataReader reader = command.ExecuteReader())
+                            using (SqlDataReader reader = command.ExecuteReader())
                             {
                                 if (!reader.Read())
                                     throw new Exception("Borrowing record not found.");
@@ -757,8 +756,8 @@ namespace LoginApp
                             FROM ReturnRecords
                             WHERE BorrowID = @borrowID;";
 
-                        using (SQLiteCommand checkCommand =
-                            new SQLiteCommand(returnCheck, connection, transaction))
+                        using (SqlCommand checkCommand =
+                            new SqlCommand(returnCheck, connection, transaction))
                         {
                             checkCommand.Parameters.AddWithValue("@borrowID", selectedBorrowID);
 
@@ -771,8 +770,8 @@ namespace LoginApp
                             SET Status = 'Rejected'
                             WHERE BorrowID = @borrowID;";
 
-                        using (SQLiteCommand command =
-                            new SQLiteCommand(updateStatus, connection, transaction))
+                        using (SqlCommand command =
+                            new SqlCommand(updateStatus, connection, transaction))
                         {
                             command.Parameters.AddWithValue("@borrowID", selectedBorrowID);
                             command.ExecuteNonQuery();
@@ -783,8 +782,8 @@ namespace LoginApp
                             SET AvailableQuantity = AvailableQuantity + @quantity
                             WHERE EquipmentID = @equipmentID;";
 
-                        using (SQLiteCommand command =
-                            new SQLiteCommand(restoreStock, connection, transaction))
+                        using (SqlCommand command =
+                            new SqlCommand(restoreStock, connection, transaction))
                         {
                             command.Parameters.AddWithValue("@quantity", quantity);
                             command.Parameters.AddWithValue("@equipmentID", equipmentID);
@@ -887,11 +886,11 @@ namespace LoginApp
 
             string condition = cmbCondition.SelectedItem.ToString();
 
-            using (SQLiteConnection connection = DatabaseHelper.GetConnection())
+            using (SqlConnection connection = DatabaseHelper.GetConnection())
             {
                 connection.Open();
 
-                using (SQLiteTransaction transaction = connection.BeginTransaction())
+                using (SqlTransaction transaction = connection.BeginTransaction())
                 {
                     try
                     {
@@ -913,13 +912,13 @@ namespace LoginApp
                             FROM BorrowRecords B
                             WHERE B.BorrowID = @borrowID;";
 
-                        using (SQLiteCommand command =
-                            new SQLiteCommand(borrowQuery, connection, transaction))
+                        using (SqlCommand command =
+                            new SqlCommand(borrowQuery, connection, transaction))
                         {
                             command.Parameters.AddWithValue(
                                 "@borrowID", selectedReturnBorrowID);
 
-                            using (SQLiteDataReader reader = command.ExecuteReader())
+                            using (SqlDataReader reader = command.ExecuteReader())
                             {
                                 if (!reader.Read())
                                     throw new Exception("Borrowing transaction not found.");
@@ -957,8 +956,8 @@ namespace LoginApp
                                 @remarks
                             );";
 
-                        using (SQLiteCommand command =
-                            new SQLiteCommand(insertReturn, connection, transaction))
+                        using (SqlCommand command =
+                            new SqlCommand(insertReturn, connection, transaction))
                         {
                             command.Parameters.AddWithValue(
                                 "@borrowID", selectedReturnBorrowID);
@@ -967,7 +966,7 @@ namespace LoginApp
                                 "@quantity", quantityReturning);
 
                             command.Parameters.AddWithValue(
-                                "@returnDate", dtpActualReturnDate.Value.ToString("yyyy-MM-dd"));
+                                "@returnDate", dtpActualReturnDate.Value.Date);
 
                             command.Parameters.AddWithValue("@condition", condition);
 
@@ -988,8 +987,8 @@ namespace LoginApp
                                 SET AvailableQuantity = AvailableQuantity + @quantity
                                 WHERE EquipmentID = @equipmentID;";
 
-                            using (SQLiteCommand command =
-                                new SQLiteCommand(stockQuery, connection, transaction))
+                            using (SqlCommand command =
+                                new SqlCommand(stockQuery, connection, transaction))
                             {
                                 command.Parameters.AddWithValue("@quantity", quantityReturning);
                                 command.Parameters.AddWithValue("@equipmentID", equipmentID);
@@ -1009,8 +1008,8 @@ namespace LoginApp
                             SET Status = @status
                             WHERE BorrowID = @borrowID;";
 
-                        using (SQLiteCommand command =
-                            new SQLiteCommand(updateBorrow, connection, transaction))
+                        using (SqlCommand command =
+                            new SqlCommand(updateBorrow, connection, transaction))
                         {
                             command.Parameters.AddWithValue("@status", newStatus);
                             command.Parameters.AddWithValue("@borrowID", selectedReturnBorrowID);
@@ -1080,7 +1079,7 @@ namespace LoginApp
         {
             try
             {
-                using (SQLiteConnection connection = DatabaseHelper.GetConnection())
+                using (SqlConnection connection = DatabaseHelper.GetConnection())
                 {
                     connection.Open();
 
@@ -1089,7 +1088,7 @@ namespace LoginApp
                             B.BorrowID,
                             B.StudentID,
                             S.StudentNumber,
-                            S.FirstName || ' ' || S.LastName AS StudentName,
+                            S.FirstName + ' ' + S.LastName AS StudentName,
                             B.EquipmentID,
                             E.EquipmentCode,
                             E.EquipmentName,
@@ -1106,7 +1105,7 @@ namespace LoginApp
                         INNER JOIN Students S ON B.StudentID = S.StudentID
                         INNER JOIN Equipment E ON B.EquipmentID = E.EquipmentID
                         WHERE
-                            CAST(B.BorrowID AS TEXT) LIKE @search
+                            CAST(B.BorrowID AS NVARCHAR(20)) LIKE @search
                             OR S.StudentNumber LIKE @search
                             OR S.FirstName LIKE @search
                             OR S.LastName LIKE @search
@@ -1115,13 +1114,13 @@ namespace LoginApp
                             OR B.Status LIKE @search
                         ORDER BY B.BorrowID DESC;";
 
-                    using (SQLiteCommand command = new SQLiteCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@search", "%" + search + "%");
 
                         DataTable table = new DataTable();
 
-                        using (SQLiteDataAdapter adapter = new SQLiteDataAdapter(command))
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                         {
                             adapter.Fill(table);
                         }

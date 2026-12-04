@@ -1,6 +1,6 @@
 ﻿
 using System;
-using System.Data.SQLite;
+using System.Data.SqlClient;
 using System.Windows.Forms;
 
 namespace LoginApp
@@ -24,7 +24,10 @@ namespace LoginApp
                 if (!DatabaseHelper.TestConnection())
                 {
                     MessageBox.Show(
-                        "Database connection failed. Please check LEBS.db.",
+                        "Database connection failed.\n\n" +
+                        "Server: " + DatabaseHelper.GetConnectionDescription() + "\n\n" +
+                        "Please make sure the local SQL Server service is running " +
+                        "and that the connection string in App.config is correct.",
                         "Database Error",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error
@@ -73,7 +76,7 @@ namespace LoginApp
 
         private bool HasAdminAccount()
         {
-            using (SQLiteConnection connection =
+            using (SqlConnection connection =
                 DatabaseHelper.GetConnection())
             {
                 connection.Open();
@@ -81,8 +84,8 @@ namespace LoginApp
                 string query =
                     "SELECT COUNT(*) FROM Users WHERE Role = 'Admin'";
 
-                using (SQLiteCommand command =
-                    new SQLiteCommand(query, connection))
+                using (SqlCommand command =
+                    new SqlCommand(query, connection))
                 {
                     int count = Convert.ToInt32(command.ExecuteScalar());
                     return count > 0;
@@ -110,25 +113,24 @@ namespace LoginApp
 
             try
             {
-                using (SQLiteConnection connection =
+                using (SqlConnection connection =
                     DatabaseHelper.GetConnection())
                 {
                     connection.Open();
 
                     string query = @"
-                        SELECT PasswordHash, FullName, Role
+                        SELECT TOP (1) PasswordHash, FullName, Role
                         FROM Users
                         WHERE Username = @Username
-                        AND IsActive = 1
-                        LIMIT 1";
+                        AND IsActive = 1";
 
-                    using (SQLiteCommand command =
-                        new SQLiteCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue(
                             "@Username", username);
 
-                        using (SQLiteDataReader reader =
+                        using (SqlDataReader reader =
                             command.ExecuteReader())
                         {
                             if (reader.Read())
