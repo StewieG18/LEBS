@@ -19,9 +19,10 @@ namespace LoginApp
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.sidebar = new System.Windows.Forms.Panel();
+            this.btnUserMng = new System.Windows.Forms.Button();
             this.lblSystemName = new System.Windows.Forms.Label();
             this.lblSidebarSubtitle = new System.Windows.Forms.Label();
             this.btnDashboard = new System.Windows.Forms.Button();
@@ -30,7 +31,6 @@ namespace LoginApp
             this.btnEquipment = new System.Windows.Forms.Button();
             this.btnBorrow = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
             this.btnLogout = new System.Windows.Forms.Button();
             this.mainPanel = new System.Windows.Forms.Panel();
             this.contentPanel = new System.Windows.Forms.Panel();
@@ -88,7 +88,6 @@ namespace LoginApp
             this.btnClearReturn = new System.Windows.Forms.Button();
             this.headerPanel = new System.Windows.Forms.Panel();
             this.lblTitle = new System.Windows.Forms.Label();
-            this.btnUserMng = new System.Windows.Forms.Button();
             this.sidebar.SuspendLayout();
             this.mainPanel.SuspendLayout();
             this.contentPanel.SuspendLayout();
@@ -114,13 +113,28 @@ namespace LoginApp
             this.sidebar.Controls.Add(this.btnEquipment);
             this.sidebar.Controls.Add(this.btnBorrow);
             this.sidebar.Controls.Add(this.button1);
-            this.sidebar.Controls.Add(this.button2);
             this.sidebar.Controls.Add(this.btnLogout);
             this.sidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.sidebar.Location = new System.Drawing.Point(0, 0);
             this.sidebar.Name = "sidebar";
             this.sidebar.Size = new System.Drawing.Size(225, 800);
             this.sidebar.TabIndex = 1;
+            // 
+            // btnUserMng
+            // 
+            this.btnUserMng.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
+            this.btnUserMng.FlatAppearance.BorderSize = 0;
+            this.btnUserMng.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUserMng.ForeColor = System.Drawing.Color.White;
+            this.btnUserMng.Location = new System.Drawing.Point(10, 419);
+            this.btnUserMng.Name = "btnUserMng";
+            this.btnUserMng.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnUserMng.Size = new System.Drawing.Size(195, 43);
+            this.btnUserMng.TabIndex = 13;
+            this.btnUserMng.Text = "♙   Users Management";
+            this.btnUserMng.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnUserMng.UseVisualStyleBackColor = false;
+            this.btnUserMng.Click += new System.EventHandler(this.btnUserMng_Click);
             // 
             // lblSystemName
             // 
@@ -238,22 +252,6 @@ namespace LoginApp
             this.button1.UseVisualStyleBackColor = false;
             this.button1.Click += new System.EventHandler(this.btnReports_Click);
             // 
-            // button2
-            // 
-            this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
-            this.button2.FlatAppearance.BorderSize = 0;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.ForeColor = System.Drawing.Color.White;
-            this.button2.Location = new System.Drawing.Point(10, 468);
-            this.button2.Name = "button2";
-            this.button2.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.button2.Size = new System.Drawing.Size(195, 43);
-            this.button2.TabIndex = 8;
-            this.button2.Text = "⚙   Settings";
-            this.button2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button2.UseVisualStyleBackColor = false;
-            this.button2.Click += new System.EventHandler(this.btnSettings_Click);
-            // 
             // btnLogout
             // 
             this.btnLogout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
@@ -351,24 +349,24 @@ namespace LoginApp
             this.dgvBorrowRecords.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvBorrowRecords.BackgroundColor = System.Drawing.Color.White;
             this.dgvBorrowRecords.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvBorrowRecords.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvBorrowRecords.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvBorrowRecords.ColumnHeadersHeight = 38;
             this.dgvBorrowRecords.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(234)))), ((int)(((byte)(254)))));
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvBorrowRecords.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(234)))), ((int)(((byte)(254)))));
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvBorrowRecords.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvBorrowRecords.EnableHeadersVisualStyles = false;
             this.dgvBorrowRecords.Location = new System.Drawing.Point(20, 65);
             this.dgvBorrowRecords.MultiSelect = false;
@@ -873,22 +871,6 @@ namespace LoginApp
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Borrow & Return Management";
             // 
-            // btnUserMng
-            // 
-            this.btnUserMng.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
-            this.btnUserMng.FlatAppearance.BorderSize = 0;
-            this.btnUserMng.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnUserMng.ForeColor = System.Drawing.Color.White;
-            this.btnUserMng.Location = new System.Drawing.Point(10, 419);
-            this.btnUserMng.Name = "btnUserMng";
-            this.btnUserMng.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.btnUserMng.Size = new System.Drawing.Size(195, 43);
-            this.btnUserMng.TabIndex = 13;
-            this.btnUserMng.Text = "♙   Users Management";
-            this.btnUserMng.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnUserMng.UseVisualStyleBackColor = false;
-            this.btnUserMng.Click += new System.EventHandler(this.btnUserMng_Click);
-            // 
             // Form6
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -994,7 +976,6 @@ namespace LoginApp
         private System.Windows.Forms.Button btnRefresh;
         private System.Windows.Forms.DataGridView dgvBorrowRecords;
         private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button btnUserMng;
     }
 }

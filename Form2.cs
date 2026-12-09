@@ -214,9 +214,6 @@ namespace LoginApp
             button2.Click += (s, e) =>
                 OpenForm(new Form8());
 
-            button3.Click += (s, e) =>
-                OpenForm(new Form9());
-
             btnQuickBorrow.Click += (s, e) =>
                 OpenForm(new Form6());
 

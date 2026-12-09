@@ -95,7 +95,7 @@ namespace LoginApp
             StyleSidebarButton(btnBorrow, "↗   Borrow & Return", 321);
             StyleSidebarButton(btnReports, "▤   Reports", 370);
             StyleSidebarButton(btnUserMng, "♙   Users Management", 419);
-            StyleSidebarButton(btnSettings, "⚙   Settings", 468);
+            
 
             // Keep the current page highlighted.
             btnStudents.BackColor =
