@@ -32,6 +32,8 @@ namespace LoginApp
             txtEquipmentID.TextChanged += txtEquipmentID_TextChanged;
             txtEquipmentName.TextChanged += txtEquipmentName_TextChanged;
 
+            dtpBorrowDate.MinDate = DateTime.Today;
+
             LoadBorrowRecords();
             ClearBorrowFields();
             ClearReturnFields();
@@ -840,6 +842,7 @@ namespace LoginApp
 
             txtQuantity.Clear();
 
+            dtpBorrowDate.MinDate = DateTime.Today;
             dtpBorrowDate.Value = DateTime.Today;
             dtpReturnDate.Value = DateTime.Today.AddDays(7);
 
@@ -1229,8 +1232,10 @@ namespace LoginApp
 
             txtQuantity.Text = row.Cells["Quantity"].Value.ToString();
 
-            dtpBorrowDate.Value =
+            DateTime borrowDate =
                 Convert.ToDateTime(row.Cells["BorrowDate"].Value);
+            dtpBorrowDate.MinDate = borrowDate < DateTime.Today ? borrowDate : DateTime.Today;
+            dtpBorrowDate.Value = borrowDate;
 
             dtpReturnDate.Value =
                 Convert.ToDateTime(row.Cells["ExpectedReturnDate"].Value);

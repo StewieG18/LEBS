@@ -231,7 +231,7 @@ namespace LoginApp
             this.btnBorrow.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
             this.btnBorrow.Size = new System.Drawing.Size(195, 43);
             this.btnBorrow.TabIndex = 6;
-            this.btnBorrow.Text = "↗   Borrow & Return";
+            this.btnBorrow.Text = "↗   Borrow/Return";
             this.btnBorrow.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnBorrow.UseVisualStyleBackColor = false;
             this.btnBorrow.Click += new System.EventHandler(this.btnBorrow_Click);
@@ -869,7 +869,7 @@ namespace LoginApp
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(347, 32);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "Borrow & Return Management";
+            this.lblTitle.Text = "Borrow/Return Management";
             // 
             // Form6
             // 
@@ -883,7 +883,7 @@ namespace LoginApp
             this.MinimumSize = new System.Drawing.Size(1100, 700);
             this.Name = "Form6";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "LEBS - Borrow & Return";
+            this.Text = "LEBS - Borrow/Return";
             this.sidebar.ResumeLayout(false);
             this.mainPanel.ResumeLayout(false);
             this.contentPanel.ResumeLayout(false);

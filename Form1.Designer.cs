@@ -27,6 +27,7 @@
             this.txtEmail = new System.Windows.Forms.TextBox();
             this.lblPassword = new System.Windows.Forms.Label();
             this.txtPassword = new System.Windows.Forms.TextBox();
+            this.btnTogglePassword = new System.Windows.Forms.Button();
             this.btnSignIn = new System.Windows.Forms.Button();
             this.lblDividerText = new System.Windows.Forms.Label();
             this.pnlDividerLine = new System.Windows.Forms.Panel();
@@ -47,6 +48,7 @@
             this.pnlCard.Controls.Add(this.txtEmail);
             this.pnlCard.Controls.Add(this.lblPassword);
             this.pnlCard.Controls.Add(this.txtPassword);
+            this.pnlCard.Controls.Add(this.btnTogglePassword);
             this.pnlCard.Controls.Add(this.btnSignIn);
             this.pnlCard.Controls.Add(this.lblDividerText);
             this.pnlCard.Controls.Add(this.pnlDividerLine);
@@ -154,6 +156,25 @@
             this.txtPassword.TabIndex = 8;
             this.txtPassword.UseSystemPasswordChar = true;
             // 
+            // btnTogglePassword
+            // 
+            this.btnTogglePassword.BackColor = System.Drawing.Color.White;
+            this.btnTogglePassword.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTogglePassword.FlatAppearance.BorderSize = 0;
+            this.btnTogglePassword.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.btnTogglePassword.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.btnTogglePassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTogglePassword.Font = new System.Drawing.Font("Segoe MDL2 Assets", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTogglePassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.btnTogglePassword.Location = new System.Drawing.Point(352, 247);
+            this.btnTogglePassword.Name = "btnTogglePassword";
+            this.btnTogglePassword.Size = new System.Drawing.Size(26, 21);
+            this.btnTogglePassword.TabIndex = 9;
+            this.btnTogglePassword.TabStop = false;
+            this.btnTogglePassword.Text = "\uE7B3";
+            this.btnTogglePassword.UseVisualStyleBackColor = false;
+            this.btnTogglePassword.Click += new System.EventHandler(this.btnTogglePassword_Click);
+            // 
             // btnSignIn
             // 
             this.btnSignIn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(108)))), ((int)(((byte)(56)))), ((int)(((byte)(232)))));
@@ -240,6 +261,7 @@
         private System.Windows.Forms.TextBox txtEmail;
         private System.Windows.Forms.Label lblPassword;
         private System.Windows.Forms.TextBox txtPassword;
+        private System.Windows.Forms.Button btnTogglePassword;
         private System.Windows.Forms.Button btnSignIn;
         private System.Windows.Forms.Panel pnlDividerLine;
         private System.Windows.Forms.Label lblDividerText;

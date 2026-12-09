@@ -1,6 +1,8 @@
 ﻿
 using System;
 using System.Data.SqlClient;
+using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace LoginApp
@@ -9,12 +11,46 @@ namespace LoginApp
     {
         private const int WM_SYSCOMMAND = 0x0112;
         private const int SC_CLOSE = 0xF060;
+        private const int EM_SETMARGINS = 0xD3;
+        private const int EC_RIGHTMARGIN = 2;
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, int wParam, int lParam);
 
         public Form1()
         {
             InitializeComponent();
+            SetupPasswordToggle();
 
             this.Shown += Form1_Shown;
+        }
+
+        private void SetupPasswordToggle()
+        {
+            // Host the toggle button inside the textbox so it appears "in" the field.
+            btnTogglePassword.BackColor = Color.White;
+            btnTogglePassword.Size = new Size(26, txtPassword.ClientSize.Height - 2);
+            btnTogglePassword.Location = new Point(txtPassword.ClientSize.Width - btnTogglePassword.Width - 1, 1);
+            btnTogglePassword.FlatStyle = FlatStyle.Flat;
+            btnTogglePassword.FlatAppearance.BorderSize = 0;
+            btnTogglePassword.FlatAppearance.MouseOverBackColor = Color.White;
+            btnTogglePassword.FlatAppearance.MouseDownBackColor = Color.White;
+            btnTogglePassword.Cursor = Cursors.Hand;
+            btnTogglePassword.TabStop = false;
+            btnTogglePassword.Text = "\uE7B3";
+
+            txtPassword.Controls.Add(btnTogglePassword);
+            btnTogglePassword.BringToFront();
+
+            // Reserve space on the right so typed text doesn't go under the icon.
+            SendMessage(txtPassword.Handle, EM_SETMARGINS, EC_RIGHTMARGIN, (btnTogglePassword.Width << 16));
+        }
+
+        private void btnTogglePassword_Click(object sender, EventArgs e)
+        {
+            bool show = txtPassword.UseSystemPasswordChar;
+            txtPassword.UseSystemPasswordChar = !show;
+            btnTogglePassword.Text = show ? "\uE890" : "\uE7B3"; // E890 = hide, E7B3 = show
         }
 
         private void Form1_Shown(object sender, EventArgs e)

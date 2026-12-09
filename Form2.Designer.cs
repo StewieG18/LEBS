@@ -265,9 +265,10 @@ namespace LoginApp
             this.btnBorrow.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
             this.btnBorrow.Size = new System.Drawing.Size(195, 43);
             this.btnBorrow.TabIndex = 6;
-            this.btnBorrow.Text = "↗   Borrow & Return";
+            this.btnBorrow.Text = "↗   Borrow/Return";
             this.btnBorrow.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnBorrow.UseVisualStyleBackColor = false;
+            this.btnBorrow.Click += new System.EventHandler(this.btnBorrow_Click);
             // 
             // button2
             // 
@@ -531,7 +532,7 @@ namespace LoginApp
             this.btnQuickReturn.Name = "btnQuickReturn";
             this.btnQuickReturn.Size = new System.Drawing.Size(215, 48);
             this.btnQuickReturn.TabIndex = 1;
-            this.btnQuickReturn.Text = "↙  Return Equipment";
+            this.btnQuickReturn.Text = "?  Return Equipment";
             this.btnQuickReturn.UseVisualStyleBackColor = false;
             // 
             // btnQuickAdd
@@ -557,7 +558,7 @@ namespace LoginApp
             this.btnQuickReports.Name = "btnQuickReports";
             this.btnQuickReports.Size = new System.Drawing.Size(215, 48);
             this.btnQuickReports.TabIndex = 3;
-            this.btnQuickReports.Text = "▤  View Reports";
+            this.btnQuickReports.Text = "?  View Reports";
             this.btnQuickReports.UseVisualStyleBackColor = false;
             // 
             // lblRecent

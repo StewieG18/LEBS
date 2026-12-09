@@ -28,7 +28,6 @@
             this.btnStaff = new System.Windows.Forms.Button();
             this.btnEquipment = new System.Windows.Forms.Button();
             this.btnBorrow = new System.Windows.Forms.Button();
-            this.btnReturn = new System.Windows.Forms.Button();
             this.btnReports = new System.Windows.Forms.Button();
             this.btnLogout = new System.Windows.Forms.Button();
             this.mainPanel = new System.Windows.Forms.Panel();
@@ -50,8 +49,10 @@
             this.txtEmail = new System.Windows.Forms.TextBox();
             this.lblPassword = new System.Windows.Forms.Label();
             this.txtPassword = new System.Windows.Forms.TextBox();
+            this.btnTogglePassword = new System.Windows.Forms.Button();
             this.lblConfirmPassword = new System.Windows.Forms.Label();
             this.txtConfirmPassword = new System.Windows.Forms.TextBox();
+            this.btnToggleConfirmPassword = new System.Windows.Forms.Button();
             this.lblStatus = new System.Windows.Forms.Label();
             this.cboStatus = new System.Windows.Forms.ComboBox();
             this.btnAdd = new System.Windows.Forms.Button();
@@ -89,7 +90,6 @@
             this.sidebar.Controls.Add(this.btnStaff);
             this.sidebar.Controls.Add(this.btnEquipment);
             this.sidebar.Controls.Add(this.btnBorrow);
-            this.sidebar.Controls.Add(this.btnReturn);
             this.sidebar.Controls.Add(this.btnReports);
             this.sidebar.Controls.Add(this.btnLogout);
             this.sidebar.Dock = System.Windows.Forms.DockStyle.Left;
@@ -104,11 +104,11 @@
             this.button1.FlatAppearance.BorderSize = 0;
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(9, 406);
+            this.button1.Location = new System.Drawing.Point(9, 364);
             this.button1.Name = "button1";
             this.button1.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.button1.Size = new System.Drawing.Size(167, 37);
-            this.button1.TabIndex = 11;
+            this.button1.TabIndex = 8;
             this.button1.Text = "♙ User Management";
             this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button1.UseVisualStyleBackColor = false;
@@ -209,26 +209,10 @@
             this.btnBorrow.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.btnBorrow.Size = new System.Drawing.Size(167, 37);
             this.btnBorrow.TabIndex = 6;
-            this.btnBorrow.Text = "↗   Borrow Equipment";
+            this.btnBorrow.Text = "↗   Borrow/Return";
             this.btnBorrow.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnBorrow.UseVisualStyleBackColor = false;
             this.btnBorrow.Click += new System.EventHandler(this.btnBorrow_Click);
-            // 
-            // btnReturn
-            // 
-            this.btnReturn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(39)))), ((int)(((byte)(65)))));
-            this.btnReturn.FlatAppearance.BorderSize = 0;
-            this.btnReturn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReturn.ForeColor = System.Drawing.Color.White;
-            this.btnReturn.Location = new System.Drawing.Point(9, 321);
-            this.btnReturn.Name = "btnReturn";
-            this.btnReturn.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.btnReturn.Size = new System.Drawing.Size(167, 37);
-            this.btnReturn.TabIndex = 7;
-            this.btnReturn.Text = "↙   Return Equipment";
-            this.btnReturn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnReturn.UseVisualStyleBackColor = false;
-            this.btnReturn.Click += new System.EventHandler(this.btnReturn_Click);
             // 
             // btnReports
             // 
@@ -236,11 +220,11 @@
             this.btnReports.FlatAppearance.BorderSize = 0;
             this.btnReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReports.ForeColor = System.Drawing.Color.White;
-            this.btnReports.Location = new System.Drawing.Point(9, 363);
+            this.btnReports.Location = new System.Drawing.Point(9, 321);
             this.btnReports.Name = "btnReports";
             this.btnReports.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.btnReports.Size = new System.Drawing.Size(167, 37);
-            this.btnReports.TabIndex = 8;
+            this.btnReports.TabIndex = 7;
             this.btnReports.Text = "▤   Reports";
             this.btnReports.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnReports.UseVisualStyleBackColor = false;
@@ -343,8 +327,10 @@
             this.formPanel.Controls.Add(this.txtEmail);
             this.formPanel.Controls.Add(this.lblPassword);
             this.formPanel.Controls.Add(this.txtPassword);
+            this.formPanel.Controls.Add(this.btnTogglePassword);
             this.formPanel.Controls.Add(this.lblConfirmPassword);
             this.formPanel.Controls.Add(this.txtConfirmPassword);
+            this.formPanel.Controls.Add(this.btnToggleConfirmPassword);
             this.formPanel.Controls.Add(this.lblStatus);
             this.formPanel.Controls.Add(this.cboStatus);
             this.formPanel.Controls.Add(this.btnAdd);
@@ -459,6 +445,25 @@
             this.txtPassword.TabIndex = 5;
             this.txtPassword.UseSystemPasswordChar = true;
             // 
+            // btnTogglePassword
+            // 
+            this.btnTogglePassword.BackColor = System.Drawing.Color.White;
+            this.btnTogglePassword.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTogglePassword.FlatAppearance.BorderSize = 0;
+            this.btnTogglePassword.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.btnTogglePassword.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.btnTogglePassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTogglePassword.Font = new System.Drawing.Font("Segoe MDL2 Assets", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTogglePassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.btnTogglePassword.Location = new System.Drawing.Point(490, 96);
+            this.btnTogglePassword.Name = "btnTogglePassword";
+            this.btnTogglePassword.Size = new System.Drawing.Size(24, 19);
+            this.btnTogglePassword.TabIndex = 12;
+            this.btnTogglePassword.TabStop = false;
+            this.btnTogglePassword.Text = "\uE7B3";
+            this.btnTogglePassword.UseVisualStyleBackColor = false;
+            this.btnTogglePassword.Click += new System.EventHandler(this.btnTogglePassword_Click);
+            // 
             // lblConfirmPassword
             // 
             this.lblConfirmPassword.AutoSize = true;
@@ -475,6 +480,25 @@
             this.txtConfirmPassword.Size = new System.Drawing.Size(155, 23);
             this.txtConfirmPassword.TabIndex = 6;
             this.txtConfirmPassword.UseSystemPasswordChar = true;
+            // 
+            // btnToggleConfirmPassword
+            // 
+            this.btnToggleConfirmPassword.BackColor = System.Drawing.Color.White;
+            this.btnToggleConfirmPassword.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnToggleConfirmPassword.FlatAppearance.BorderSize = 0;
+            this.btnToggleConfirmPassword.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.btnToggleConfirmPassword.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.btnToggleConfirmPassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnToggleConfirmPassword.Font = new System.Drawing.Font("Segoe MDL2 Assets", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnToggleConfirmPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.btnToggleConfirmPassword.Location = new System.Drawing.Point(661, 96);
+            this.btnToggleConfirmPassword.Name = "btnToggleConfirmPassword";
+            this.btnToggleConfirmPassword.Size = new System.Drawing.Size(24, 19);
+            this.btnToggleConfirmPassword.TabIndex = 13;
+            this.btnToggleConfirmPassword.TabStop = false;
+            this.btnToggleConfirmPassword.Text = "\uE7B3";
+            this.btnToggleConfirmPassword.UseVisualStyleBackColor = false;
+            this.btnToggleConfirmPassword.Click += new System.EventHandler(this.btnToggleConfirmPassword_Click);
             // 
             // lblStatus
             // 
@@ -706,7 +730,6 @@
         private System.Windows.Forms.Button btnStaff;
         private System.Windows.Forms.Button btnEquipment;
         private System.Windows.Forms.Button btnBorrow;
-        private System.Windows.Forms.Button btnReturn;
         private System.Windows.Forms.Button btnReports;
         private System.Windows.Forms.Button btnLogout;
         private System.Windows.Forms.Panel mainPanel;
@@ -730,8 +753,10 @@
         private System.Windows.Forms.TextBox txtEmail;
         private System.Windows.Forms.Label lblPassword;
         private System.Windows.Forms.TextBox txtPassword;
+        private System.Windows.Forms.Button btnTogglePassword;
         private System.Windows.Forms.Label lblConfirmPassword;
         private System.Windows.Forms.TextBox txtConfirmPassword;
+        private System.Windows.Forms.Button btnToggleConfirmPassword;
         private System.Windows.Forms.Label lblStatus;
         private System.Windows.Forms.ComboBox cboStatus;
         private System.Windows.Forms.Button btnAdd;

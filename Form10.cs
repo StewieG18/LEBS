@@ -3,18 +3,26 @@ using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace LoginApp
 {
     public partial class Form10 : AppForm
     {
+        private const int EM_SETMARGINS = 0xD3;
+        private const int EC_RIGHTMARGIN = 2;
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, int wParam, int lParam);
+
         private int selectedUserID = 0;
         private bool authenticationPassed = false;
 
         public Form10()
         {
             InitializeComponent();
+            SetupPasswordToggles();
 
             // Match the actual Users table role values.
             cboRole.Items.Clear();
@@ -46,6 +54,33 @@ namespace LoginApp
             Role.DataPropertyName = "Role";
             Status.DataPropertyName = "Status";
             DateCreated.DataPropertyName = "DateCreated";
+        }
+
+        private void SetupPasswordToggles()
+        {
+            SetupPasswordToggle(txtPassword, btnTogglePassword);
+            SetupPasswordToggle(txtConfirmPassword, btnToggleConfirmPassword);
+        }
+
+        private void SetupPasswordToggle(TextBox textBox, Button button)
+        {
+            // Host the toggle button inside the textbox so it appears "in" the field.
+            button.BackColor = Color.White;
+            button.Size = new Size(24, textBox.ClientSize.Height - 2);
+            button.Location = new Point(textBox.ClientSize.Width - button.Width - 1, 1);
+            button.FlatStyle = FlatStyle.Flat;
+            button.FlatAppearance.BorderSize = 0;
+            button.FlatAppearance.MouseOverBackColor = Color.White;
+            button.FlatAppearance.MouseDownBackColor = Color.White;
+            button.Cursor = Cursors.Hand;
+            button.TabStop = false;
+            button.Text = "\uE7B3";
+
+            textBox.Controls.Add(button);
+            button.BringToFront();
+
+            // Reserve space on the right so typed text doesn't go under the icon.
+            SendMessage(textBox.Handle, EM_SETMARGINS, EC_RIGHTMARGIN, (button.Width << 16));
         }
 
         // ==========================================
@@ -666,12 +701,30 @@ namespace LoginApp
             txtEmail.Clear();
             txtPassword.Clear();
             txtConfirmPassword.Clear();
+            txtPassword.UseSystemPasswordChar = true;
+            txtConfirmPassword.UseSystemPasswordChar = true;
+            btnTogglePassword.Text = "\uE7B3";
+            btnToggleConfirmPassword.Text = "\uE7B3";
 
             cboRole.SelectedIndex = -1;
             cboStatus.SelectedIndex = -1;
 
             dgvUsers.ClearSelection();
             txtUsername.Focus();
+        }
+
+        private void btnTogglePassword_Click(object sender, EventArgs e)
+        {
+            bool show = txtPassword.UseSystemPasswordChar;
+            txtPassword.UseSystemPasswordChar = !show;
+            btnTogglePassword.Text = show ? "\uE890" : "\uE7B3";
+        }
+
+        private void btnToggleConfirmPassword_Click(object sender, EventArgs e)
+        {
+            bool show = txtConfirmPassword.UseSystemPasswordChar;
+            txtConfirmPassword.UseSystemPasswordChar = !show;
+            btnToggleConfirmPassword.Text = show ? "\uE890" : "\uE7B3";
         }
 
         // ==========================================
@@ -713,12 +766,6 @@ namespace LoginApp
         private void btnBorrow_Click(object sender, EventArgs e)
         {
             OpenForm(new Form6());
-        }
-
-        private void btnReturn_Click(object sender, EventArgs e)
-        {
-            Form6 form = new Form6();
-            OpenForm(form);
         }
 
         private void btnReports_Click(object sender, EventArgs e)
